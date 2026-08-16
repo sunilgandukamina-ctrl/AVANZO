@@ -1,0 +1,1361 @@
+// =========================================================================
+// AVANZO STREETWEAR — CLIENT APPLICATION ENGINE (Jnorss-Inspired)
+// =========================================================================
+
+(function () {
+  'use strict';
+
+  // Global State
+  const state = {
+    sessionId: localStorage.getItem('avanzo_session_id') || ('sess_' + Math.random().toString(36).substring(2, 11)),
+    products: [],
+    categories: ['ALL', 'JEANS', 'T-SHIRTS', 'OVERSHIRTS'],
+    filters: {
+      category: 'ALL',
+      wash: '',
+      size: '',
+      sortBy: 'newest',
+      search: ''
+    },
+    cart: {
+      items: [],
+      subtotal: 0,
+      itemCount: 0,
+      freeShippingThreshold: 1999.00,
+      appliedCoupon: null,
+      discountAmount: 0
+    },
+    wishlistIds: JSON.parse(localStorage.getItem('avanzo_wishlist') || '[]'),
+    pdpProduct: null,
+    pdpSelectedSize: null,
+    pdpSelectedImageIdx: 0,
+    pdpQuantity: 1
+  };
+
+  localStorage.setItem('avanzo_session_id', state.sessionId);
+
+  const API_BASE = '/api';
+
+  // -------------------------------------------------------------------------
+  // Fetch Helper with Session Management
+  // -------------------------------------------------------------------------
+  async function apiFetch(endpoint, options = {}) {
+    const headers = {
+      'Content-Type': 'application/json',
+      'x-session-id': state.sessionId,
+      ...(options.headers || {})
+    };
+
+    try {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        ...options,
+        headers
+      });
+      return await res.json();
+    } catch (err) {
+      console.error(`API Error [${endpoint}]:`, err);
+      showToast('Network error connecting to Drop Server', 'error');
+      return { success: false, error: err.message };
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Toast Notification System
+  // -------------------------------------------------------------------------
+  function showToast(message, type = 'info') {
+    const existing = document.getElementById('avanzo-toast');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.id = 'avanzo-toast';
+    const bgClass = type === 'error' ? 'bg-[#ba1a1a]' : (type === 'success' ? 'bg-[#00a859]' : 'bg-[#E11D2E]');
+    toast.className = `fixed bottom-6 right-6 z-[9999] ${bgClass} text-white px-5 py-3.5 font-mono font-bold text-xs uppercase tracking-wider border-2 border-black brutalist-shadow transition-all duration-300 transform translate-y-0 max-w-sm flex items-center gap-3`;
+    toast.innerHTML = `
+      <span class="material-symbols-outlined text-lg">${type === 'error' ? 'warning' : (type === 'success' ? 'check_circle' : 'bolt')}</span>
+      <span>${message}</span>
+    `;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.classList.add('opacity-0', 'translate-y-3');
+      setTimeout(() => toast.remove(), 350);
+    }, 3500);
+  }
+
+  // -------------------------------------------------------------------------
+  // 1. Product Catalog & Rendering
+  // -------------------------------------------------------------------------
+  async function loadProducts() {
+    const grid = document.getElementById('product-grid-container');
+    const countBadge = document.getElementById('catalog-item-count');
+    if (!grid) return;
+
+    grid.innerHTML = `
+      <div class="col-span-full py-16 text-center">
+        <span class="inline-block animate-spin text-4xl text-primary font-mono font-black mb-3">⚙</span>
+        <p class="font-mono text-xs font-bold uppercase text-neutral-500">SCANNING VAULT ARCHIVES...</p>
+      </div>
+    `;
+
+    const query = new URLSearchParams();
+    if (state.filters.category && state.filters.category !== 'ALL') {
+      query.append('category', state.filters.category);
+    }
+    if (state.filters.wash) query.append('wash', state.filters.wash);
+    if (state.filters.size) query.append('size', state.filters.size);
+    if (state.filters.sortBy) query.append('sortBy', state.filters.sortBy);
+    if (state.filters.search) query.append('search', state.filters.search);
+
+    const res = await apiFetch(`/products?${query.toString()}`);
+
+    if (res.success && res.data) {
+      state.products = res.data;
+      if (countBadge) {
+        countBadge.innerText = `[ ${res.data.length} SPECIMENS DETECTED ]`;
+      }
+      renderProducts();
+    } else {
+      grid.innerHTML = `
+        <div class="col-span-full py-16 text-center border-2 border-dashed border-primary p-8 bg-surface-card">
+          <p class="font-display font-black text-xl text-primary uppercase mb-2">NO SPECIMENS FOUND</p>
+          <p class="font-mono text-xs text-neutral-600 mb-4">NO DROPS MATCH THE APPLIED CRITERIA.</p>
+          <button id="reset-filters-btn" class="bg-black text-white font-mono text-xs font-black uppercase px-6 py-2.5 brutalist-shadow">
+            RESET ALL FILTERS
+          </button>
+        </div>
+      `;
+      document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+        state.filters.wash = '';
+        state.filters.size = '';
+        state.filters.category = 'ALL';
+        state.filters.search = '';
+        const washSelect = document.getElementById('wash-filter-select');
+        if (washSelect) washSelect.value = '';
+        updateCategoryPills();
+        loadProducts();
+      });
+    }
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('product-grid-container');
+    if (!grid) return;
+
+    if (state.products.length === 0) {
+      grid.innerHTML = `
+        <div class="col-span-full py-16 text-center">
+          <p class="font-mono text-xs text-neutral-500 font-bold uppercase">NO DROPS DETECTED IN THIS CATEGORY.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    state.products.forEach(product => {
+      const isWishlisted = state.wishlistIds.includes(product.id);
+      const discountPercent = product.original_price 
+        ? Math.round(((product.original_price - product.price) / product.original_price) * 100)
+        : null;
+
+      const images = Array.isArray(product.images) && product.images.length > 0
+        ? product.images
+        : [product.image_url];
+      
+      const primaryImage = images[0];
+      const hoverImage = images.length > 1 ? images[1] : primaryImage;
+
+      const card = document.createElement('div');
+      card.className = 'group relative flex flex-col bg-white border-2 border-black brutalist-shadow-hover transition-all duration-300';
+      
+      // Sizes array
+      const sizes = Array.isArray(product.available_sizes) ? product.available_sizes : [];
+      const sizeButtonsHtml = sizes.map(s => `
+        <button 
+          data-product-id="${product.id}" 
+          data-size="${s}" 
+          class="quick-add-size-btn border border-black bg-white hover:bg-black hover:text-white text-black font-mono text-[10px] font-black py-1 px-2 transition-colors uppercase"
+          title="Quick Add Size ${s}"
+        >
+          ${s}
+        </button>
+      `).join('');
+
+      card.innerHTML = `
+        <!-- Image Container (4:5 Aspect Ratio) -->
+        <div class="relative w-full aspect-4-5 overflow-hidden bg-neutral-100 border-b-2 border-black cursor-pointer product-click-target" data-product-id="${product.id}">
+          <img 
+            src="${primaryImage}" 
+            alt="${product.name}" 
+            class="main-card-img w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <img 
+            src="${hoverImage}" 
+            alt="${product.name} Alternate View" 
+            class="hover-card-img absolute inset-0 w-full h-full object-cover object-center opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            loading="lazy"
+          />
+
+          <!-- Badge Tag (Duct Tape Style) -->
+          <div class="absolute top-3 left-3 z-10">
+            <span class="${product.badge_style === 'duct-tape-red' ? 'duct-tape-red' : 'duct-tape'} px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider block">
+              ${product.tag || 'LIMITED DROP'}
+            </span>
+          </div>
+
+          <!-- Wishlist Toggle Button -->
+          <button 
+            data-product-id="${product.id}" 
+            class="wishlist-toggle-btn absolute top-3 right-3 z-10 w-8 h-8 bg-white border border-black flex items-center justify-center text-black hover:text-primary transition-all focus:outline-none brutalist-shadow"
+            title="Toggle Wishlist"
+          >
+            <span class="material-symbols-outlined text-lg ${isWishlisted ? 'text-primary fill-icon' : ''}">favorite</span>
+          </button>
+
+          <!-- Quick Size Add Bar (Reveals on Hover) -->
+          <div class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-sm border-t-2 border-black p-2.5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 z-10 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between font-mono text-[9px] font-bold text-neutral-600 uppercase">
+              <span>QUICK ADD SIZE:</span>
+              <span class="text-primary font-black">1-CLICK</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${sizeButtonsHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Content -->
+        <div class="p-4 flex flex-col justify-between flex-1 bg-white">
+          <div>
+            <!-- Category & Wash -->
+            <div class="flex items-center justify-between text-[10px] font-mono text-neutral-500 uppercase mb-1">
+              <span>${product.category}</span>
+              <span class="text-primary font-bold">★ ${product.rating || '4.9'}</span>
+            </div>
+
+            <!-- Title -->
+            <h3 class="font-display font-black text-sm uppercase tracking-tight text-black line-clamp-1 group-hover:text-primary transition-colors cursor-pointer product-click-target" data-product-id="${product.id}">
+              ${product.name}
+            </h3>
+
+            <!-- Fit / Wash Subtitle -->
+            <p class="font-mono text-[11px] text-neutral-600 uppercase mt-0.5 line-clamp-1">
+              ${product.wash || ''} // ${product.fit || ''}
+            </p>
+          </div>
+
+          <!-- Pricing & View Button -->
+          <div class="mt-4 pt-3 border-t border-neutral-200 flex items-center justify-between">
+            <div class="flex items-baseline gap-2">
+              <span class="font-mono font-black text-sm text-black">₹${product.price.toLocaleString('en-IN')}</span>
+              ${product.original_price ? `
+                <span class="font-mono text-xs text-neutral-400 line-through">₹${product.original_price.toLocaleString('en-IN')}</span>
+                <span class="font-mono text-[10px] font-black text-primary bg-red-50 px-1 py-0.5">${discountPercent}% OFF</span>
+              ` : ''}
+            </div>
+
+            <button 
+              data-product-id="${product.id}" 
+              class="quick-view-btn font-mono text-[10px] font-black uppercase text-black hover:text-primary flex items-center gap-1 border-b border-black hover:border-primary pb-0.5 transition-colors"
+            >
+              <span>VIEW FIT</span>
+              <span class="material-symbols-outlined text-xs">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      grid.appendChild(card);
+    });
+
+    bindProductCardEvents();
+  }
+
+  function bindProductCardEvents() {
+    // Click on card or title opens PDP Modal
+    document.querySelectorAll('.product-click-target, .quick-view-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.productId;
+        openProductModal(id);
+      });
+    });
+
+    // Quick Size Add
+    document.querySelectorAll('.quick-add-size-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const productId = btn.dataset.productId;
+        const size = btn.dataset.size;
+        
+        btn.innerHTML = `<span class="inline-block animate-spin">⚙</span>`;
+        await addToCart(productId, size, 1);
+        btn.innerText = size;
+      });
+    });
+
+    // Wishlist Toggle
+    document.querySelectorAll('.wishlist-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const productId = Number(btn.dataset.productId);
+        await toggleWishlist(productId);
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 2. Product Detail Modal (PDP Experience)
+  // -------------------------------------------------------------------------
+  async function openProductModal(productId) {
+    const modalBackdrop = document.getElementById('pdp-modal-backdrop');
+    const modalDialog = document.getElementById('pdp-modal-dialog');
+    const modalContent = document.getElementById('pdp-modal-content');
+    if (!modalBackdrop || !modalContent) return;
+
+    modalContent.innerHTML = `
+      <div class="col-span-full py-20 text-center">
+        <span class="inline-block animate-spin text-4xl text-primary font-mono font-black mb-3">⚙</span>
+        <p class="font-mono text-xs font-bold uppercase text-neutral-500">RETRIEVING SPECIMEN DETAILS...</p>
+      </div>
+    `;
+
+    modalBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+    modalDialog.classList.remove('scale-95');
+
+    const res = await apiFetch(`/products/${productId}`);
+    if (!res.success || !res.data) {
+      showToast('Could not load product details', 'error');
+      closeProductModal();
+      return;
+    }
+
+    const p = res.data;
+    state.pdpProduct = p;
+    state.pdpSelectedImageIdx = 0;
+    state.pdpQuantity = 1;
+
+    const sizes = Array.isArray(p.available_sizes) ? p.available_sizes : [];
+    state.pdpSelectedSize = sizes.length > 0 ? sizes[0] : null;
+
+    const images = Array.isArray(p.images) && p.images.length > 0 ? p.images : [p.image_url];
+    const discountPercent = p.original_price 
+      ? Math.round(((p.original_price - p.price) / p.original_price) * 100) 
+      : null;
+
+    renderProductModalContent(p, images, sizes, discountPercent);
+  }
+
+  function renderProductModalContent(p, images, sizes, discountPercent) {
+    const modalContent = document.getElementById('pdp-modal-content');
+    if (!modalContent) return;
+
+    const mainImage = images[state.pdpSelectedImageIdx] || images[0];
+
+    const thumbnailsHtml = images.map((img, idx) => `
+      <button 
+        class="pdp-thumb-btn w-16 h-20 border-2 ${idx === state.pdpSelectedImageIdx ? 'border-primary' : 'border-neutral-300'} overflow-hidden bg-neutral-100 flex-shrink-0 transition-all hover:border-black"
+        data-index="${idx}"
+      >
+        <img src="${img}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover object-center"/>
+      </button>
+    `).join('');
+
+    const sizePillsHtml = sizes.map(s => `
+      <button 
+        class="pdp-size-btn px-4 py-2 border-2 ${s === state.pdpSelectedSize ? 'border-primary bg-black text-white' : 'border-black bg-white text-black hover:bg-neutral-100'} font-mono text-xs font-black uppercase transition-all"
+        data-size="${s}"
+      >
+        ${s}
+      </button>
+    `).join('');
+
+    const details = p.details || {};
+    const specsHtml = Object.entries(details).map(([key, val]) => `
+      <div class="flex justify-between py-1.5 border-b border-neutral-200 text-xs font-mono">
+        <span class="text-neutral-500 uppercase">${key.replace('_', ' ')}:</span>
+        <span class="font-bold text-black uppercase text-right">${val}</span>
+      </div>
+    `).join('');
+
+    modalContent.innerHTML = `
+      <!-- Left: Image Gallery (Aspect 4:5 + Thumbnails) -->
+      <div class="md:col-span-6 flex flex-col gap-4">
+        <div class="relative w-full aspect-4-5 bg-neutral-100 border-2 border-black overflow-hidden brutalist-shadow">
+          <img 
+            id="pdp-main-image" 
+            src="${mainImage}" 
+            alt="${p.name}" 
+            class="w-full h-full object-cover object-center transition-all duration-300"
+          />
+          <div class="absolute top-3 left-3">
+            <span class="${p.badge_style === 'duct-tape-red' ? 'duct-tape-red' : 'duct-tape'} px-3 py-1 font-mono text-[10px] font-black uppercase">
+              ${p.tag || 'EXCLUSIVE ARCHIVE'}
+            </span>
+          </div>
+        </div>
+
+        <!-- Thumbnail Carousel -->
+        <div class="flex items-center gap-3 overflow-x-auto pb-2 hide-scrollbar">
+          ${thumbnailsHtml}
+        </div>
+      </div>
+
+      <!-- Right: Product Actions & Details -->
+      <div class="md:col-span-6 flex flex-col justify-between space-y-5">
+        <div>
+          <!-- Category & Review -->
+          <div class="flex items-center justify-between text-xs font-mono text-neutral-500 uppercase mb-1">
+            <span>${p.category} // VAULT SPECIMEN #${p.id}</span>
+            <span class="text-primary font-bold">★ ${p.rating || '4.9'} (120+ REVIEWS)</span>
+          </div>
+
+          <!-- Title -->
+          <h2 class="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-black mb-2">
+            ${p.name}
+          </h2>
+
+          <!-- Price Display -->
+          <div class="flex items-baseline gap-3 my-3">
+            <span class="font-mono font-black text-2xl text-primary">₹${p.price.toLocaleString('en-IN')}</span>
+            ${p.original_price ? `
+              <span class="font-mono text-base text-neutral-400 line-through">₹${p.original_price.toLocaleString('en-IN')}</span>
+              <span class="duct-tape px-2 py-0.5 font-mono text-xs font-black uppercase">${discountPercent}% OFF</span>
+            ` : ''}
+          </div>
+
+          <p class="font-body text-xs sm:text-sm text-neutral-700 leading-relaxed mb-4">
+            ${p.description}
+          </p>
+
+          <!-- Low Stock Urgency Alert -->
+          <div class="bg-red-50 border border-primary p-2.5 font-mono text-xs text-primary font-bold flex items-center gap-2 mb-4">
+            <span class="material-symbols-outlined text-base">local_fire_department</span>
+            <span>WARNING: ONLY 3 LEFT IN STOCK IN THIS DROP.</span>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-black uppercase text-black">SELECT FIT / SIZE:</span>
+              <button id="pdp-size-guide-btn" class="font-mono text-[11px] font-bold text-primary underline uppercase hover:text-black transition-colors">
+                📏 VIEW SIZE GUIDE
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${sizePillsHtml}
+            </div>
+          </div>
+
+          <!-- Quantity Stepper -->
+          <div class="flex items-center gap-4 mb-6">
+            <span class="font-mono text-xs font-black uppercase text-black">QTY:</span>
+            <div class="flex items-center border-2 border-black bg-white font-mono text-xs font-bold">
+              <button id="pdp-qty-minus" class="px-3 py-1.5 hover:bg-neutral-100 text-black font-black">-</button>
+              <span id="pdp-qty-val" class="px-4 py-1.5 border-x-2 border-black font-black">1</span>
+              <button id="pdp-qty-plus" class="px-3 py-1.5 hover:bg-neutral-100 text-black font-black">+</button>
+            </div>
+          </div>
+
+          <!-- Indian Pincode Delivery Estimator -->
+          <div class="p-3 bg-surface-gray border border-black mb-6">
+            <label class="block font-mono text-[11px] font-black uppercase mb-1.5 text-black">
+              CHECK PAN-INDIA DELIVERY & COD:
+            </label>
+            <div class="flex gap-2">
+              <input 
+                type="text" 
+                id="pincode-input" 
+                placeholder="ENTER 6-DIGIT PINCODE (e.g. 560038)" 
+                maxlength="6"
+                class="flex-1 px-3 py-1.5 font-mono text-xs uppercase font-bold border border-black focus:outline-none focus:border-primary"
+              />
+              <button id="pincode-check-btn" class="bg-black text-white font-mono text-xs font-black uppercase px-4 py-1.5 hover:bg-primary transition-colors">
+                CHECK
+              </button>
+            </div>
+            <p id="pincode-result" class="font-mono text-[11px] mt-2 hidden"></p>
+          </div>
+
+          <!-- Buy Buttons -->
+          <div class="space-y-2.5">
+            <!-- 1-Click Gokwik Style Instant Buy -->
+            <button id="pdp-express-buy-btn" class="w-full gokwik-btn-gradient text-white py-3.5 px-4 font-mono font-black text-xs uppercase tracking-wider flex flex-col items-center justify-center border-2 border-black brutalist-shadow-hover">
+              <span class="flex items-center gap-2 text-sm text-accent-yellow">
+                <span class="material-symbols-outlined text-lg">bolt</span>
+                <span>BUY NOW - EXTRA 10% OFF (UPI / COD)</span>
+              </span>
+              <span class="text-[10px] text-neutral-300 font-normal tracking-normal mt-0.5">
+                INSTANT CHECKOUT • FREE PAN-INDIA SHIPPING
+              </span>
+            </button>
+
+            <!-- Add to Cart Button -->
+            <button id="pdp-add-to-cart-btn" class="w-full bg-white text-black py-3 font-mono font-black text-xs uppercase tracking-wider border-2 border-black hover:bg-black hover:text-white transition-colors brutalist-shadow">
+              ADD TO DROP CART
+            </button>
+          </div>
+
+          <!-- Specifications Accordion -->
+          <div class="mt-6 pt-4 border-t-2 border-black space-y-2 font-mono text-xs">
+            <details class="group border border-neutral-300 p-2.5 bg-surface-card" open>
+              <summary class="font-black uppercase text-black cursor-pointer flex justify-between items-center">
+                <span>🧵 SPECIFICATIONS & GSM</span>
+                <span class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div class="mt-2.5 space-y-1">
+                ${specsHtml || '<p class="text-neutral-500">100% Heavyweight Japanese Selvedge Cotton</p>'}
+              </div>
+            </details>
+
+            <details class="group border border-neutral-300 p-2.5 bg-surface-card">
+              <summary class="font-black uppercase text-black cursor-pointer flex justify-between items-center">
+                <span>🧼 WASH & CARE INSTRUCTIONS</span>
+                <span class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="mt-2 text-neutral-600 font-body text-xs">
+                Machine wash cold inside-out with like colors. Do not bleach. Hang dry in shade to preserve raw denim indigo fading and heavyweight cotton elasticity.
+              </p>
+            </details>
+
+            <details class="group border border-neutral-300 p-2.5 bg-surface-card">
+              <summary class="font-black uppercase text-black cursor-pointer flex justify-between items-center">
+                <span>📦 7-DAY EXCHANGE GUARANTEE</span>
+                <span class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="mt-2 text-neutral-600 font-body text-xs">
+                Enjoy 7-day hassle-free doorstep size exchanges pan-India. If the fit isn't 100% perfect, our courier picks it up directly from your address.
+              </p>
+            </details>
+          </div>
+
+        </div>
+      </div>
+    `;
+
+    bindPdpEvents(p, images);
+  }
+
+  function bindPdpEvents(product, images) {
+    // Thumbnail Click
+    document.querySelectorAll('.pdp-thumb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.index);
+        state.pdpSelectedImageIdx = idx;
+        const mainImg = document.getElementById('pdp-main-image');
+        if (mainImg) mainImg.src = images[idx];
+        
+        document.querySelectorAll('.pdp-thumb-btn').forEach(b => b.classList.replace('border-primary', 'border-neutral-300'));
+        btn.classList.replace('border-neutral-300', 'border-primary');
+      });
+    });
+
+    // Size Pills Selection
+    document.querySelectorAll('.pdp-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.pdpSelectedSize = btn.dataset.size;
+        document.querySelectorAll('.pdp-size-btn').forEach(b => {
+          b.className = 'pdp-size-btn px-4 py-2 border-2 border-black bg-white text-black hover:bg-neutral-100 font-mono text-xs font-black uppercase transition-all';
+        });
+        btn.className = 'pdp-size-btn px-4 py-2 border-2 border-primary bg-black text-white font-mono text-xs font-black uppercase transition-all';
+      });
+    });
+
+    // Quantity Plus/Minus
+    document.getElementById('pdp-qty-minus')?.addEventListener('click', () => {
+      if (state.pdpQuantity > 1) {
+        state.pdpQuantity--;
+        document.getElementById('pdp-qty-val').innerText = state.pdpQuantity;
+      }
+    });
+
+    document.getElementById('pdp-qty-plus')?.addEventListener('click', () => {
+      state.pdpQuantity++;
+      document.getElementById('pdp-qty-val').innerText = state.pdpQuantity;
+    });
+
+    // Size Guide Opener
+    document.getElementById('pdp-size-guide-btn')?.addEventListener('click', () => {
+      openSizeGuideModal();
+    });
+
+    // Pincode Estimator
+    document.getElementById('pincode-check-btn')?.addEventListener('click', () => {
+      const pin = document.getElementById('pincode-input')?.value.trim();
+      const result = document.getElementById('pincode-result');
+      if (!pin || pin.length !== 6 || isNaN(pin)) {
+        if (result) {
+          result.className = 'font-mono text-[11px] mt-2 text-primary font-bold block';
+          result.innerText = '⚠️ Please enter a valid 6-digit Indian Pincode';
+        }
+        return;
+      }
+
+      const days = pin.startsWith('11') || pin.startsWith('40') || pin.startsWith('56') || pin.startsWith('70') ? '2-3 Days' : '3-5 Days';
+      if (result) {
+        result.className = 'font-mono text-[11px] mt-2 text-green-800 font-bold block';
+        result.innerHTML = `✅ <strong>Fast Delivery to ${pin} by ${days}</strong> • Cash on Delivery (COD) Available!`;
+      }
+    });
+
+    // Add to Cart
+    document.getElementById('pdp-add-to-cart-btn')?.addEventListener('click', async () => {
+      if (!state.pdpSelectedSize) {
+        showToast('Please select a size first', 'error');
+        return;
+      }
+      const btn = document.getElementById('pdp-add-to-cart-btn');
+      btn.innerHTML = `<span class="inline-block animate-spin">⚙</span> ADDING TO DROP CART...`;
+      await addToCart(product.id, state.pdpSelectedSize, state.pdpQuantity);
+      btn.innerText = 'ADD TO DROP CART';
+      closeProductModal();
+    });
+
+    // Express Buy Now
+    document.getElementById('pdp-express-buy-btn')?.addEventListener('click', async () => {
+      if (!state.pdpSelectedSize) {
+        showToast('Please select a size first', 'error');
+        return;
+      }
+      await addToCart(product.id, state.pdpSelectedSize, state.pdpQuantity, false);
+      closeProductModal();
+      openCheckoutModal();
+    });
+  }
+
+  function closeProductModal() {
+    const modalBackdrop = document.getElementById('pdp-modal-backdrop');
+    const modalDialog = document.getElementById('pdp-modal-dialog');
+    if (modalBackdrop && modalDialog) {
+      modalBackdrop.classList.add('opacity-0', 'pointer-events-none');
+      modalDialog.classList.add('scale-95');
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Cart Drawer Management
+  // -------------------------------------------------------------------------
+  async function fetchCart() {
+    const res = await apiFetch('/cart');
+    if (res.success && res.data) {
+      state.cart.items = res.data.items || [];
+      state.cart.subtotal = res.data.subtotal || 0;
+      state.cart.itemCount = res.data.itemCount || 0;
+      state.cart.freeShippingThreshold = res.data.freeShippingThreshold || 1999.00;
+      renderCart();
+    }
+  }
+
+  async function addToCart(productId, size, quantity = 1, openDrawer = true) {
+    const res = await apiFetch('/cart', {
+      method: 'POST',
+      body: JSON.stringify({
+        productId,
+        size,
+        quantity
+      })
+    });
+
+    if (res.success) {
+      showToast('Specimen secured in your Drop Bag! 🔥', 'success');
+      await fetchCart();
+      if (openDrawer) {
+        openCartDrawer();
+      }
+    } else {
+      showToast(res.error || 'Failed to add item', 'error');
+    }
+  }
+
+  async function updateCartQuantity(itemId, newQty) {
+    const res = await apiFetch(`/cart/${itemId}`, {
+      method: 'PUT',
+      body: JSON.stringify({ quantity: newQty })
+    });
+    if (res.success) {
+      await fetchCart();
+    }
+  }
+
+  async function removeCartItem(itemId) {
+    const res = await apiFetch(`/cart/${itemId}`, {
+      method: 'DELETE'
+    });
+    if (res.success) {
+      showToast('Item removed from cart', 'info');
+      await fetchCart();
+    }
+  }
+
+  function renderCart() {
+    const headerCount = document.getElementById('header-cart-count');
+    const drawerBadge = document.getElementById('drawer-cart-count-badge');
+    const itemsContainer = document.getElementById('cart-items-container');
+    const subtotalText = document.getElementById('cart-subtotal-text');
+    const discountRow = document.getElementById('cart-discount-row');
+    const discountText = document.getElementById('cart-discount-text');
+    const shippingText = document.getElementById('cart-shipping-text');
+    const totalText = document.getElementById('cart-total-text');
+    const progressBar = document.getElementById('shipping-progress-bar');
+    const progressText = document.getElementById('shipping-progress-text');
+    const progressPercent = document.getElementById('shipping-progress-percent');
+
+    if (headerCount) headerCount.innerText = state.cart.itemCount;
+    if (drawerBadge) drawerBadge.innerText = `[ ${state.cart.itemCount} ]`;
+
+    // Free Shipping Progress
+    const subtotal = state.cart.subtotal;
+    const threshold = state.cart.freeShippingThreshold;
+    const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+    
+    if (progressBar) progressBar.style.width = `${pct}%`;
+    if (progressPercent) progressPercent.innerText = `${pct}%`;
+
+    if (progressText) {
+      if (subtotal >= threshold) {
+        progressText.innerHTML = `🎉 <strong>YOU UNLOCKED FREE EXPRESS SHIPPING & STICKER PACK!</strong>`;
+      } else {
+        const remaining = (threshold - subtotal).toLocaleString('en-IN');
+        progressText.innerText = `ADD ₹${remaining} MORE FOR FREE PAN-INDIA SHIPPING`;
+      }
+    }
+
+    // Cart Items
+    if (!itemsContainer) return;
+
+    if (state.cart.items.length === 0) {
+      itemsContainer.innerHTML = `
+        <div class="text-center py-16">
+          <span class="material-symbols-outlined text-5xl text-neutral-300 mb-2">shopping_bag</span>
+          <p class="font-mono text-xs font-bold text-neutral-500 uppercase">YOUR DROP BAG IS EMPTY</p>
+          <button onclick="document.getElementById('close-cart-btn').click();" class="mt-4 bg-black text-white font-mono text-xs font-black uppercase px-6 py-2.5 brutalist-shadow">
+            EXPLORE THE VAULT
+          </button>
+        </div>
+      `;
+      if (subtotalText) subtotalText.innerText = '₹0.00';
+      if (totalText) totalText.innerText = '₹0.00';
+      if (shippingText) shippingText.innerText = 'FREE OVER ₹1,999';
+      return;
+    }
+
+    itemsContainer.innerHTML = '';
+
+    state.cart.items.forEach(item => {
+      const itemEl = document.createElement('div');
+      itemEl.className = 'flex gap-3 p-3 bg-surface-card border-2 border-black brutalist-shadow-hover relative';
+      itemEl.innerHTML = `
+        <!-- Thumbnail -->
+        <div class="w-20 h-24 bg-neutral-100 border border-black flex-shrink-0 overflow-hidden">
+          <img src="${item.imageUrl}" alt="${item.name}" class="w-full h-full object-cover"/>
+        </div>
+
+        <!-- Info -->
+        <div class="flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <h4 class="font-display font-black text-xs uppercase tracking-tight text-black line-clamp-1">${item.name}</h4>
+              <button data-item-id="${item.id}" class="cart-remove-btn text-neutral-400 hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-base">delete</span>
+              </button>
+            </div>
+            <div class="font-mono text-[10px] text-neutral-500 uppercase mt-0.5">
+              <span>SIZE: <strong class="text-black font-black">${item.size}</strong></span>
+              ${item.wash ? `<span class="ml-2">// ${item.wash}</span>` : ''}
+            </div>
+          </div>
+
+          <!-- Price & Stepper -->
+          <div class="flex items-center justify-between mt-2 pt-2 border-t border-neutral-200">
+            <span class="font-mono font-black text-xs text-primary">₹${item.total.toLocaleString('en-IN')}</span>
+
+            <div class="flex items-center border border-black bg-white font-mono text-xs">
+              <button data-item-id="${item.id}" data-qty="${item.quantity - 1}" class="cart-qty-btn px-2 py-0.5 hover:bg-neutral-100 text-black font-bold">-</button>
+              <span class="px-2.5 py-0.5 border-x border-black font-black text-[11px]">${item.quantity}</span>
+              <button data-item-id="${item.id}" data-qty="${item.quantity + 1}" class="cart-qty-btn px-2 py-0.5 hover:bg-neutral-100 text-black font-bold">+</button>
+            </div>
+          </div>
+        </div>
+      `;
+      itemsContainer.appendChild(itemEl);
+    });
+
+    // Calculate Totals & Discounts
+    let discount = 0;
+    if (state.cart.appliedCoupon === 'AVANZO10') {
+      discount = subtotal * 0.10;
+    } else if (state.cart.appliedCoupon === 'DROP500') {
+      discount = subtotal >= 2000 ? 500 : 0;
+    } else if (state.cart.appliedCoupon === 'SYNDICATE200') {
+      discount = 200;
+    }
+
+    state.cart.discountAmount = discount;
+    const shipping = subtotal >= threshold || state.cart.appliedCoupon === 'FREESHIP' ? 0 : 99;
+    const finalTotal = Math.max(0, subtotal - discount + shipping);
+
+    if (subtotalText) subtotalText.innerText = `₹${subtotal.toLocaleString('en-IN')}`;
+    
+    if (discountRow && discountText) {
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        discountText.innerText = `-₹${discount.toLocaleString('en-IN')}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+    }
+
+    if (shippingText) {
+      shippingText.innerText = shipping === 0 ? 'FREE' : `₹${shipping}`;
+    }
+
+    if (totalText) {
+      totalText.innerText = `₹${finalTotal.toLocaleString('en-IN')}`;
+    }
+
+    bindCartEvents();
+  }
+
+  function bindCartEvents() {
+    // Quantity Buttons
+    document.querySelectorAll('.cart-qty-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.dataset.itemId;
+        const qty = parseInt(btn.dataset.qty, 10);
+        updateCartQuantity(itemId, qty);
+      });
+    });
+
+    // Remove Buttons
+    document.querySelectorAll('.cart-remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const itemId = btn.dataset.itemId;
+        removeCartItem(itemId);
+      });
+    });
+  }
+
+  function openCartDrawer() {
+    const backdrop = document.getElementById('cart-drawer-backdrop');
+    const drawer = document.getElementById('cart-drawer');
+    if (backdrop && drawer) {
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      drawer.classList.remove('translate-x-full');
+    }
+  }
+
+  function closeCartDrawer() {
+    const backdrop = document.getElementById('cart-drawer-backdrop');
+    const drawer = document.getElementById('cart-drawer');
+    if (backdrop && drawer) {
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      drawer.classList.add('translate-x-full');
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 4. Wishlist Functionality
+  // -------------------------------------------------------------------------
+  async function toggleWishlist(productId) {
+    const res = await apiFetch('/wishlist/toggle', {
+      method: 'POST',
+      body: JSON.stringify({ productId })
+    });
+
+    if (res.success) {
+      if (res.isWishlisted) {
+        if (!state.wishlistIds.includes(productId)) state.wishlistIds.push(productId);
+        showToast('Saved to your Archive Wishlist ❤️', 'success');
+      } else {
+        state.wishlistIds = state.wishlistIds.filter(id => id !== productId);
+        showToast('Removed from Wishlist', 'info');
+      }
+      localStorage.setItem('avanzo_wishlist', JSON.stringify(state.wishlistIds));
+      updateWishlistBadge();
+      renderProducts();
+    }
+  }
+
+  function updateWishlistBadge() {
+    const badge = document.getElementById('wishlist-badge');
+    if (!badge) return;
+    const count = state.wishlistIds.length;
+    badge.innerText = count;
+    if (count > 0) {
+      badge.classList.remove('scale-0');
+      badge.classList.add('scale-100');
+    } else {
+      badge.classList.remove('scale-100');
+      badge.classList.add('scale-0');
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 5. Multi-Step Checkout Flow
+  // -------------------------------------------------------------------------
+  function openCheckoutModal() {
+    closeCartDrawer();
+    const backdrop = document.getElementById('checkout-modal-backdrop');
+    const dialog = document.getElementById('checkout-modal-dialog');
+    const step1 = document.getElementById('checkout-step-1');
+    const step2 = document.getElementById('checkout-step-2');
+    const successView = document.getElementById('checkout-success-view');
+
+    if (!backdrop || !dialog) return;
+
+    // Reset view to Step 1
+    step1?.classList.remove('hidden');
+    step2?.classList.add('hidden');
+    successView?.classList.add('hidden');
+    document.getElementById('checkout-step-num').innerText = 'STEP 1';
+    document.getElementById('checkout-step-title').innerText = 'SHIPPING & CONTACT';
+
+    // Update mini summary in Step 2
+    const total = document.getElementById('cart-total-text')?.innerText || '₹0.00';
+    const summaryTotal = document.getElementById('checkout-summary-total');
+    if (summaryTotal) summaryTotal.innerText = total;
+
+    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+    dialog.classList.remove('scale-95');
+  }
+
+  function closeCheckoutModal() {
+    const backdrop = document.getElementById('checkout-modal-backdrop');
+    const dialog = document.getElementById('checkout-modal-dialog');
+    if (backdrop && dialog) {
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      dialog.classList.add('scale-95');
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // 6. Live Order Tracking
+  // -------------------------------------------------------------------------
+  async function performOrderTrack(orderId) {
+    const resultsContainer = document.getElementById('track-results-container');
+    const errorMsg = document.getElementById('track-error-msg');
+    const idDisp = document.getElementById('track-disp-order-id');
+    const statusDisp = document.getElementById('track-disp-status');
+    const stepper = document.getElementById('timeline-stepper');
+
+    if (!resultsContainer || !stepper) return;
+
+    resultsContainer.classList.add('hidden');
+    errorMsg?.classList.add('hidden');
+
+    const res = await apiFetch(`/orders/${orderId.trim()}`);
+    if (res.success && res.data) {
+      const order = res.data;
+      if (idDisp) idDisp.innerText = order.id;
+      if (statusDisp) statusDisp.innerText = order.status.toUpperCase();
+
+      const timeline = order.timeline || [
+        { status: 'Order Confirmed & Payment Verified', completed: true, timestamp: order.created_at || 'Just now' },
+        { status: '100% Cotton & Hardware Quality Inspected', completed: true, timestamp: 'Same Day' },
+        { status: 'Dispatched via BlueDart Express Air', completed: true, timestamp: 'In Transit' },
+        { status: 'Out for Doorstep Delivery', completed: order.status === 'delivered', timestamp: 'Estimated in 2 Days' }
+      ];
+
+      stepper.innerHTML = timeline.map(step => `
+        <div class="relative flex items-start gap-3">
+          <div class="w-3.5 h-3.5 rounded-full ${step.completed ? 'bg-primary' : 'bg-neutral-300'} border-2 border-black -ml-[23px] flex-shrink-0 mt-0.5"></div>
+          <div>
+            <h5 class="font-mono font-black text-xs uppercase ${step.completed ? 'text-black' : 'text-neutral-400'}">${step.status}</h5>
+            <span class="text-[10px] text-neutral-500 font-normal">${step.timestamp}</span>
+          </div>
+        </div>
+      `).join('');
+
+      resultsContainer.classList.remove('hidden');
+    } else {
+      errorMsg?.classList.remove('hidden');
+    }
+  }
+
+  function openTrackModal(prefillOrderId = '') {
+    const backdrop = document.getElementById('track-modal-backdrop');
+    const dialog = document.getElementById('track-modal-dialog');
+    const input = document.getElementById('track-order-input');
+
+    if (prefillOrderId && input) {
+      input.value = prefillOrderId;
+      performOrderTrack(prefillOrderId);
+    }
+
+    backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+    dialog?.classList.remove('scale-95');
+  }
+
+  function closeTrackModal() {
+    const backdrop = document.getElementById('track-modal-backdrop');
+    const dialog = document.getElementById('track-modal-dialog');
+    backdrop?.classList.add('opacity-0', 'pointer-events-none');
+    dialog?.classList.add('scale-95');
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. Predictive Search Modal
+  // -------------------------------------------------------------------------
+  function openSearchModal() {
+    const backdrop = document.getElementById('search-modal-backdrop');
+    const dialog = document.getElementById('search-modal-dialog');
+    const input = document.getElementById('global-search-input');
+    backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+    dialog?.classList.remove('scale-95');
+    setTimeout(() => input?.focus(), 150);
+  }
+
+  function closeSearchModal() {
+    const backdrop = document.getElementById('search-modal-backdrop');
+    const dialog = document.getElementById('search-modal-dialog');
+    backdrop?.classList.add('opacity-0', 'pointer-events-none');
+    dialog?.classList.add('scale-95');
+  }
+
+  function handlePredictiveSearch(query) {
+    const container = document.getElementById('search-results-container');
+    if (!container) return;
+
+    if (!query.trim()) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const q = query.toLowerCase();
+    const matches = state.products.filter(p => 
+      p.name.toLowerCase().includes(q) || 
+      p.category.toLowerCase().includes(q) ||
+      (p.wash && p.wash.toLowerCase().includes(q)) ||
+      (p.fit && p.fit.toLowerCase().includes(q))
+    );
+
+    if (matches.length === 0) {
+      container.innerHTML = `
+        <div class="p-6 text-center border-2 border-dashed border-neutral-300">
+          <p class="font-mono text-xs font-bold text-neutral-500 uppercase">NO VAULT SPECIMENS MATCH "${query}"</p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = matches.map(p => `
+      <div 
+        data-product-id="${p.id}" 
+        class="search-result-item flex items-center justify-between p-2.5 bg-surface-card border border-black hover:border-primary cursor-pointer transition-colors"
+      >
+        <div class="flex items-center gap-3">
+          <img src="${p.image_url}" alt="${p.name}" class="w-12 h-14 object-cover border border-black"/>
+          <div>
+            <h4 class="font-display font-black text-xs uppercase text-black">${p.name}</h4>
+            <span class="font-mono text-[10px] text-neutral-500">${p.category} // ${p.wash || ''}</span>
+          </div>
+        </div>
+        <div class="font-mono font-black text-xs text-primary">
+          ₹${p.price.toLocaleString('en-IN')}
+        </div>
+      </div>
+    `).join('');
+
+    container.querySelectorAll('.search-result-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const id = item.dataset.productId;
+        closeSearchModal();
+        openProductModal(id);
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 8. Size Guide Modal
+  // -------------------------------------------------------------------------
+  function openSizeGuideModal() {
+    const backdrop = document.getElementById('size-modal-backdrop');
+    const dialog = document.getElementById('size-modal-dialog');
+    backdrop?.classList.remove('opacity-0', 'pointer-events-none');
+    dialog?.classList.remove('scale-95');
+  }
+
+  function closeSizeGuideModal() {
+    const backdrop = document.getElementById('size-modal-backdrop');
+    const dialog = document.getElementById('size-modal-dialog');
+    backdrop?.classList.add('opacity-0', 'pointer-events-none');
+    dialog?.classList.add('scale-95');
+  }
+
+  // -------------------------------------------------------------------------
+  // 9. Category Navigation Pill Updates
+  // -------------------------------------------------------------------------
+  function updateCategoryPills() {
+    document.querySelectorAll('.category-filter-btn').forEach(btn => {
+      const cat = btn.dataset.cat;
+      if (cat === state.filters.category) {
+        btn.className = 'category-filter-btn px-4 py-2.5 bg-black text-white border-2 border-black transition-all brutalist-shadow';
+      } else {
+        btn.className = 'category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all';
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // 10. Global Event Bindings & Initializers
+  // -------------------------------------------------------------------------
+  function initializeEventListeners() {
+    // Header Category Nav Links
+    document.querySelectorAll('.category-nav-link, .mobile-nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const cat = link.dataset.category || 'ALL';
+        state.filters.category = cat;
+        updateCategoryPills();
+        loadProducts();
+        document.getElementById('mobile-menu-drawer')?.classList.add('hidden');
+      });
+    });
+
+    // Category Filter Buttons
+    document.querySelectorAll('.category-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filters.category = btn.dataset.cat || 'ALL';
+        updateCategoryPills();
+        loadProducts();
+      });
+    });
+
+    // Wash Filter Select
+    document.getElementById('wash-filter-select')?.addEventListener('change', (e) => {
+      state.filters.wash = e.target.value;
+      loadProducts();
+    });
+
+    // Sort Select
+    document.getElementById('sort-select')?.addEventListener('change', (e) => {
+      state.filters.sortBy = e.target.value;
+      loadProducts();
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      drawer?.classList.toggle('hidden');
+    });
+
+    // Cart Drawer Triggers
+    document.getElementById('cart-drawer-trigger')?.addEventListener('click', openCartDrawer);
+    document.getElementById('close-cart-btn')?.addEventListener('click', closeCartDrawer);
+    document.getElementById('cart-drawer-backdrop')?.addEventListener('click', closeCartDrawer);
+
+    // Gokwik Buy Now & Standard Checkout
+    document.getElementById('gokwik-buy-now-btn')?.addEventListener('click', openCheckoutModal);
+    document.getElementById('proceed-checkout-btn')?.addEventListener('click', openCheckoutModal);
+    document.getElementById('close-checkout-modal-btn')?.addEventListener('click', closeCheckoutModal);
+
+    // Coupon Apply
+    document.getElementById('apply-coupon-btn')?.addEventListener('click', () => {
+      const input = document.getElementById('cart-coupon-input');
+      const msg = document.getElementById('coupon-feedback-msg');
+      const code = input?.value.trim().toUpperCase();
+
+      if (code === 'AVANZO10') {
+        state.cart.appliedCoupon = 'AVANZO10';
+        if (msg) {
+          msg.className = 'font-mono text-[11px] mt-1.5 text-green-700 font-bold block';
+          msg.innerText = '✅ CODE APPLIED: 10% DISCOUNT UNLOCKED!';
+        }
+        showToast('10% Coupon Applied! 💥', 'success');
+      } else if (code === 'DROP500') {
+        state.cart.appliedCoupon = 'DROP500';
+        if (msg) {
+          msg.className = 'font-mono text-[11px] mt-1.5 text-green-700 font-bold block';
+          msg.innerText = '✅ CODE APPLIED: ₹500 FLAT OFF ON ORDERS > ₹2,000!';
+        }
+        showToast('₹500 Discount Applied! 🔥', 'success');
+      } else if (code === 'FREESHIP') {
+        state.cart.appliedCoupon = 'FREESHIP';
+        if (msg) {
+          msg.className = 'font-mono text-[11px] mt-1.5 text-green-700 font-bold block';
+          msg.innerText = '✅ CODE APPLIED: FREE EXPRESS SHIPPING UNLOCKED!';
+        }
+        showToast('Free Express Shipping Applied!', 'success');
+      } else {
+        if (msg) {
+          msg.className = 'font-mono text-[11px] mt-1.5 text-primary font-bold block';
+          msg.innerText = '⚠️ INVALID COUPON CODE. TRY: AVANZO10';
+        }
+      }
+      renderCart();
+    });
+
+    // Checkout Step Transitions
+    document.getElementById('to-payment-step-btn')?.addEventListener('click', () => {
+      const name = document.getElementById('ship-name')?.value.trim();
+      const phone = document.getElementById('ship-phone')?.value.trim();
+      const email = document.getElementById('ship-email')?.value.trim();
+      const addr = document.getElementById('ship-address')?.value.trim();
+      const pin = document.getElementById('ship-pincode')?.value.trim();
+
+      if (!name || !phone || !email || !addr || !pin) {
+        showToast('Please fill all required shipping fields', 'error');
+        return;
+      }
+
+      document.getElementById('checkout-step-1')?.classList.add('hidden');
+      document.getElementById('checkout-step-2')?.classList.remove('hidden');
+      document.getElementById('checkout-step-num').innerText = 'STEP 2';
+      document.getElementById('checkout-step-title').innerText = 'PAYMENT GATEWAY';
+    });
+
+    document.getElementById('back-to-step1-btn')?.addEventListener('click', () => {
+      document.getElementById('checkout-step-2')?.classList.add('hidden');
+      document.getElementById('checkout-step-1')?.classList.remove('hidden');
+      document.getElementById('checkout-step-num').innerText = 'STEP 1';
+      document.getElementById('checkout-step-title').innerText = 'SHIPPING & CONTACT';
+    });
+
+    // Checkout Form Submit (Places Real Order)
+    document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('complete-order-btn');
+      submitBtn.innerHTML = `<span class="inline-block animate-spin">⚙</span> AUTHENTICATING ORDER...`;
+      submitBtn.disabled = true;
+
+      const name = document.getElementById('ship-name')?.value.trim();
+      const phone = document.getElementById('ship-phone')?.value.trim();
+      const email = document.getElementById('ship-email')?.value.trim();
+      const address = `${document.getElementById('ship-address')?.value.trim()}, ${document.getElementById('ship-city')?.value.trim()}, ${document.getElementById('ship-state')?.value.trim()} - ${document.getElementById('ship-pincode')?.value.trim()} (Phone: ${phone})`;
+      const paymentMethod = document.querySelector('input[name="payment_method"]:checked')?.value || 'UPI';
+
+      const payload = {
+        customerName: name,
+        customerEmail: email,
+        shippingAddress: address,
+        items: state.cart.items,
+        totalAmount: state.cart.subtotal - state.cart.discountAmount,
+        paymentMethod
+      };
+
+      const res = await apiFetch('/orders/checkout', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      if (res.success && res.data) {
+        showToast('Order confirmed! SMS & WhatsApp dispatched 🚀', 'success');
+        document.getElementById('checkout-step-2')?.classList.add('hidden');
+        const successView = document.getElementById('checkout-success-view');
+        successView?.classList.remove('hidden');
+
+        document.getElementById('success-order-id').innerText = res.data.orderId;
+        document.getElementById('success-order-eta').innerText = res.data.estimatedDelivery;
+
+        // Button to track this newly placed order
+        document.getElementById('track-success-order-btn').onclick = () => {
+          closeCheckoutModal();
+          openTrackModal(res.data.orderId);
+        };
+
+        // Clear client cart
+        await fetchCart();
+      } else {
+        showToast(res.error || 'Checkout failed', 'error');
+        submitBtn.innerHTML = 'CONFIRM & PLACE ORDER ⚡';
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Track Order Triggers
+    document.getElementById('track-order-trigger')?.addEventListener('click', () => openTrackModal());
+    document.getElementById('mobile-track-btn')?.addEventListener('click', () => {
+      document.getElementById('mobile-menu-drawer')?.classList.add('hidden');
+      openTrackModal();
+    });
+    document.getElementById('footer-track-btn')?.addEventListener('click', () => openTrackModal());
+    document.getElementById('close-track-modal-btn')?.addEventListener('click', closeTrackModal);
+    document.getElementById('track-modal-backdrop')?.addEventListener('click', closeTrackModal);
+
+    document.getElementById('track-submit-btn')?.addEventListener('click', () => {
+      const orderId = document.getElementById('track-order-input')?.value.trim();
+      if (orderId) performOrderTrack(orderId);
+    });
+
+    // Search Modal Triggers
+    document.getElementById('search-modal-trigger')?.addEventListener('click', openSearchModal);
+    document.getElementById('close-search-modal-btn')?.addEventListener('click', closeSearchModal);
+    document.getElementById('search-modal-backdrop')?.addEventListener('click', closeSearchModal);
+
+    let searchTimer;
+    document.getElementById('global-search-input')?.addEventListener('input', (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        handlePredictiveSearch(e.target.value);
+      }, 200);
+    });
+
+    document.querySelectorAll('.search-tag-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const query = pill.dataset.query;
+        const input = document.getElementById('global-search-input');
+        if (input) {
+          input.value = query;
+          handlePredictiveSearch(query);
+        }
+      });
+    });
+
+    // Size Modal Triggers
+    document.getElementById('size-guide-footer-btn')?.addEventListener('click', openSizeGuideModal);
+    document.getElementById('close-size-modal-btn')?.addEventListener('click', closeSizeGuideModal);
+    document.getElementById('size-modal-backdrop')?.addEventListener('click', closeSizeGuideModal);
+
+    // PDP Close Triggers
+    document.getElementById('close-pdp-modal-btn')?.addEventListener('click', closeProductModal);
+    document.getElementById('pdp-modal-backdrop')?.addEventListener('click', (e) => {
+      if (e.target.id === 'pdp-modal-backdrop') closeProductModal();
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletter-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email-input');
+      const status = document.getElementById('newsletter-status');
+      const email = input?.value.trim();
+      if (!email) return;
+
+      const res = await apiFetch('/newsletter/subscribe', {
+        method: 'POST',
+        body: JSON.stringify({ email })
+      });
+
+      if (res.success) {
+        showToast('Welcome to the Syndicate! Use code: SYNDICATE200 ⚡', 'success');
+        if (status) {
+          status.className = 'font-mono text-xs mt-3 text-accent-yellow font-black block';
+          status.innerHTML = `🔥 WELCOME TO THE SYNDICATE! USE CODE <strong class="underline">SYNDICATE200</strong> FOR ₹200 OFF!`;
+        }
+        input.value = '';
+      }
+    });
+
+    // Escape Key Handler for All Modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCartDrawer();
+        closeCheckoutModal();
+        closeTrackModal();
+        closeSearchModal();
+        closeSizeGuideModal();
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Initialization
+  // -------------------------------------------------------------------------
+  document.addEventListener('DOMContentLoaded', () => {
+    initializeEventListeners();
+    updateWishlistBadge();
+    loadProducts();
+    fetchCart();
+  });
+
+})();

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Database files (regenerated on deploy)
+avanzo.db
+
+# Data store (regenerated on deploy)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Dev-only scripts (not needed in production)
+process_images.js
+screen.png
+
+# Build artifacts
+dist/
+build/

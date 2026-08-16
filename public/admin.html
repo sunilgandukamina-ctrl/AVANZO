@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AVANZO // COMMAND CENTER (ADMIN)</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dark": "#0D0D0D",
+            "surface-sidebar": "#000000",
+            "surface-card": "#161616",
+            "surface-input": "#1F1F1F",
+            "primary": "#E11D2E",
+            "primary-hover": "#C0001F",
+            "accent-yellow": "#FFD700",
+            "accent-green": "#00A859",
+            "border-dark": "#262626",
+            "border-bold": "#333333"
+          },
+          fontFamily: {
+            "display": ["Anybody", "sans-serif"],
+            "body": ["Hanken Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .brutalist-border { border: 2px solid #262626; }
+    .brutalist-shadow-red { box-shadow: 4px 4px 0px #E11D2E; }
+    .brutalist-shadow-yellow { box-shadow: 4px 4px 0px #FFD700; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: #333333; }
+    ::-webkit-scrollbar-thumb:hover { background: #E11D2E; }
+    .duct-tape-admin {
+      background: #FFD700;
+      color: #000000;
+      font-weight: 800;
+      transform: rotate(-1deg);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #invoice-printable-area, #invoice-printable-area * { visibility: visible; }
+      #invoice-printable-area { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body class="bg-surface-dark text-neutral-200 font-body antialiased selection:bg-primary selection:text-white min-h-screen">
+
+  <!-- ========================================================================= -->
+  <!-- 1. AUTHENTICATION GATE (PIN Lock) -->
+  <!-- ========================================================================= -->
+  <div id="auth-gate-modal" class="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999] flex items-center justify-center p-4">
+    <div class="bg-surface-card border-2 border-primary brutalist-shadow-red max-w-md w-full p-8 text-center relative">
+      
+      <div class="inline-block p-3 bg-black border border-primary text-primary mb-4">
+        <span class="material-symbols-outlined text-3xl">shield_lock</span>
+      </div>
+
+      <span class="duct-tape-admin px-3 py-1 font-mono text-[10px] uppercase block max-w-max mx-auto mb-2">
+        RESTRICTED ARCHIVES ACCESS
+      </span>
+
+      <h2 class="font-display font-black text-2xl uppercase tracking-tight text-white mb-2">
+        AVANZO COMMAND CENTER
+      </h2>
+      <p class="font-mono text-xs text-neutral-400 mb-6">
+        ENTER SECURITY KEY TO ACCESS VAULT CONTROLS
+      </p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <input 
+            type="password" 
+            id="admin-pin-input" 
+            placeholder="ENTER SECURITY KEY (avanzo2026)" 
+            required 
+            autofocus
+            class="w-full px-4 py-3 bg-surface-input border-2 border-neutral-700 text-white font-mono text-center tracking-widest text-sm font-bold uppercase focus:outline-none focus:border-primary"
+          />
+        </div>
+
+        <button type="submit" class="w-full bg-primary text-white font-mono text-xs font-black uppercase py-3.5 tracking-wider hover:bg-white hover:text-black transition-colors brutalist-shadow-yellow">
+          AUTHENTICATE & ENTER ⚡
+        </button>
+
+        <button type="button" id="quick-fill-pin-btn" class="w-full bg-neutral-900 text-neutral-400 font-mono text-[11px] uppercase py-2 hover:text-white transition-colors border border-neutral-800">
+          AUTO-FILL DEMO KEY (avanzo2026)
+        </button>
+      </form>
+
+      <p id="auth-error-msg" class="font-mono text-xs text-primary font-bold mt-3 hidden"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN ADMIN DASHBOARD LAYOUT -->
+  <!-- ========================================================================= -->
+  <div id="admin-app-layout" class="flex min-h-screen">
+    
+    <!-- Sidebar -->
+    <aside class="w-64 bg-surface-sidebar border-r-2 border-border-dark flex flex-col justify-between hidden md:flex flex-shrink-0 sticky top-0 h-screen">
+      <div>
+        <!-- Brand Header -->
+        <div class="p-6 border-b border-border-dark">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 bg-primary rounded-full animate-ping"></span>
+            <span class="font-display font-black text-2xl tracking-tighter text-white">AVANZO</span>
+          </div>
+          <span class="font-mono text-[9px] font-extrabold text-accent-yellow uppercase tracking-[0.25em] block mt-0.5">
+            // COMMAND CENTER v1.0
+          </span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-4 space-y-1.5 font-mono text-xs font-bold uppercase tracking-wider">
+          <button data-tab="overview" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors bg-primary text-white border-l-4 border-accent-yellow">
+            <span class="material-symbols-outlined text-lg">dashboard</span>
+            <span>OVERVIEW</span>
+          </button>
+          
+          <button data-tab="products" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors text-neutral-400 hover:text-white hover:bg-neutral-900">
+            <span class="material-symbols-outlined text-lg">app_registration</span>
+            <span>PRODUCTS [VAULT]</span>
+          </button>
+
+          <button data-tab="orders" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors text-neutral-400 hover:text-white hover:bg-neutral-900">
+            <span class="material-symbols-outlined text-lg">local_shipping</span>
+            <span>ORDERS & DISPATCH</span>
+          </button>
+
+          <button data-tab="coupons" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors text-neutral-400 hover:text-white hover:bg-neutral-900">
+            <span class="material-symbols-outlined text-lg">confirmation_number</span>
+            <span>PROMO COUPONS</span>
+          </button>
+
+          <button data-tab="subscribers" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors text-neutral-400 hover:text-white hover:bg-neutral-900">
+            <span class="material-symbols-outlined text-lg">group</span>
+            <span>VIP SUBSCRIBERS</span>
+          </button>
+
+          <button data-tab="settings" class="admin-nav-tab w-full flex items-center gap-3 px-4 py-3 text-left transition-colors text-neutral-400 hover:text-white hover:bg-neutral-900">
+            <span class="material-symbols-outlined text-lg">tune</span>
+            <span>STOREFRONT CONFIG</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User & Live Store link -->
+      <div class="p-4 border-t border-border-dark space-y-2">
+        <a href="/" target="_blank" class="w-full flex items-center justify-center gap-2 bg-neutral-900 text-accent-yellow font-mono text-xs font-bold uppercase py-2.5 px-3 border border-neutral-700 hover:bg-neutral-800 transition-colors">
+          <span>VIEW LIVE STORE</span>
+          <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </a>
+
+        <button id="admin-logout-btn" class="w-full flex items-center justify-center gap-2 bg-surface-card text-neutral-400 font-mono text-[11px] font-bold uppercase py-2 hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-sm">logout</span>
+          <span>LOGOUT</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      
+      <!-- Top App Bar -->
+      <header class="bg-surface-sidebar border-b border-border-dark px-6 py-4 flex items-center justify-between sticky top-0 z-20">
+        <div class="flex items-center gap-4">
+          <button id="mobile-sidebar-toggle" class="md:hidden text-white">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+          <h1 id="admin-active-title" class="font-display font-black text-lg sm:text-xl uppercase text-white tracking-tight">
+            EXECUTIVE DASHBOARD // OVERVIEW
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="open-add-product-modal-btn" class="bg-primary text-white font-mono text-xs font-black uppercase px-4 py-2 hover:bg-white hover:text-black transition-colors flex items-center gap-1.5 brutalist-shadow-yellow">
+            <span class="material-symbols-outlined text-sm">add</span>
+            <span>NEW PRODUCT DROP</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="p-6 lg:p-8 space-y-8 flex-1">
+        
+        <!-- ========================================================================= -->
+        <!-- TAB 1: OVERVIEW & STATS -->
+        <!-- ========================================================================= -->
+        <section id="panel-overview" class="admin-panel space-y-8">
+          
+          <!-- KPI Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            
+            <div class="bg-surface-card p-5 border border-border-dark border-l-4 border-l-primary">
+              <span class="font-mono text-[11px] text-neutral-400 uppercase block mb-1">TOTAL GROSS REVENUE</span>
+              <h3 id="stat-revenue" class="font-display font-black text-2xl text-white">₹0</h3>
+              <span class="font-mono text-[10px] text-accent-green block mt-1">● REALTIME SYNCED</span>
+            </div>
+
+            <div class="bg-surface-card p-5 border border-border-dark border-l-4 border-l-accent-yellow">
+              <span class="font-mono text-[11px] text-neutral-400 uppercase block mb-1">TOTAL ORDERS PLACED</span>
+              <h3 id="stat-orders" class="font-display font-black text-2xl text-white">0</h3>
+              <span class="font-mono text-[10px] text-neutral-400 block mt-1">PAN-INDIA SHIPMENTS</span>
+            </div>
+
+            <div class="bg-surface-card p-5 border border-border-dark border-l-4 border-l-accent-green">
+              <span class="font-mono text-[11px] text-neutral-400 uppercase block mb-1">ACTIVE VAULT PRODUCTS</span>
+              <h3 id="stat-products" class="font-display font-black text-2xl text-white">0</h3>
+              <span class="font-mono text-[10px] text-neutral-400 block mt-1">JEANS • TEES • SHIRTS</span>
+            </div>
+
+            <div class="bg-surface-card p-5 border border-border-dark border-l-4 border-l-blue-500">
+              <span class="font-mono text-[11px] text-neutral-400 uppercase block mb-1">AVERAGE ORDER VALUE</span>
+              <h3 id="stat-aov" class="font-display font-black text-2xl text-white">₹0</h3>
+              <span class="font-mono text-[10px] text-neutral-400 block mt-1">PER CUSTOMER BASKET</span>
+            </div>
+
+            <div class="bg-surface-card p-5 border border-border-dark border-l-4 border-l-purple-500">
+              <span class="font-mono text-[11px] text-neutral-400 uppercase block mb-1">VIP SUBSCRIBERS</span>
+              <h3 id="stat-subscribers" class="font-display font-black text-2xl text-white">0</h3>
+              <span class="font-mono text-[10px] text-neutral-400 block mt-1">SYNDICATE LEADS</span>
+            </div>
+
+          </div>
+
+          <!-- Low Stock Alert Banner -->
+          <div id="low-stock-banner" class="p-4 bg-red-950/40 border border-primary text-primary font-mono text-xs flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">warning</span>
+              <span><strong>STOCK INVENTORY RADAR:</strong> <span id="low-stock-msg">All items stocked.</span></span>
+            </div>
+            <button onclick="switchAdminTab('products');" class="underline uppercase font-bold hover:text-white">CHECK INVENTORY →</button>
+          </div>
+
+          <!-- Recent Orders Stream -->
+          <div class="bg-surface-card border border-border-dark p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-border-dark pb-4">
+              <div>
+                <h3 class="font-display font-black text-lg uppercase text-white">RECENT DROP ORDERS</h3>
+                <p class="font-mono text-xs text-neutral-400">Incoming dispatch queue</p>
+              </div>
+              <button onclick="switchAdminTab('orders');" class="font-mono text-xs text-accent-yellow underline uppercase font-bold">
+                VIEW ALL ORDERS →
+              </button>
+            </div>
+
+            <div id="overview-recent-orders-container" class="space-y-3">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 2: PRODUCTS CATALOG (CRUD) -->
+        <!-- ========================================================================= -->
+        <section id="panel-products" class="admin-panel space-y-6 hidden">
+          
+          <!-- Controls Bar -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-card p-4 border border-border-dark">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <input 
+                type="text" 
+                id="product-search-input" 
+                placeholder="SEARCH VAULT PRODUCTS..." 
+                class="bg-surface-input border border-neutral-700 px-3.5 py-2 font-mono text-xs text-white uppercase focus:outline-none focus:border-primary w-full sm:w-64"
+              />
+              <select id="product-category-filter" class="bg-surface-input border border-neutral-700 px-3 py-2 font-mono text-xs text-white uppercase focus:outline-none focus:border-primary">
+                <option value="ALL">ALL CATEGORIES</option>
+                <option value="JEANS">BAGGY JEANS</option>
+                <option value="T-SHIRTS">GRAPHIC TEES</option>
+                <option value="OVERSHIRTS">OVERSHIRTS</option>
+              </select>
+            </div>
+
+            <button onclick="openCreateProductModal();" class="w-full sm:w-auto bg-primary text-white font-mono text-xs font-black uppercase px-5 py-2.5 hover:bg-white hover:text-black transition-colors brutalist-shadow-yellow flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-sm">add_circle</span>
+              <span>ADD NEW SPECIMEN</span>
+            </button>
+          </div>
+
+          <!-- Products Table -->
+          <div class="bg-surface-card border border-border-dark overflow-x-auto">
+            <table class="w-full font-mono text-xs text-left">
+              <thead class="bg-black text-neutral-400 uppercase text-[11px] border-b border-border-dark">
+                <tr>
+                  <th class="p-3.5">ITEM</th>
+                  <th class="p-3.5">CATEGORY</th>
+                  <th class="p-3.5">PRICE (₹)</th>
+                  <th class="p-3.5">MRP (₹)</th>
+                  <th class="p-3.5">STOCK</th>
+                  <th class="p-3.5">TAG / BADGE</th>
+                  <th class="p-3.5 text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body" class="divide-y divide-border-dark text-neutral-300">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 3: ORDERS & FULFILLMENT -->
+        <!-- ========================================================================= -->
+        <section id="panel-orders" class="admin-panel space-y-6 hidden">
+          
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-card p-4 border border-border-dark">
+            <input 
+              type="text" 
+              id="order-search-input" 
+              placeholder="SEARCH BY ORDER ID, CUSTOMER NAME, PHONE..." 
+              class="bg-surface-input border border-neutral-700 px-3.5 py-2 font-mono text-xs text-white uppercase focus:outline-none focus:border-primary w-full sm:w-80"
+            />
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <span class="text-neutral-400">FILTER STATUS:</span>
+              <select id="order-status-filter" class="bg-surface-input border border-neutral-700 px-3 py-2 font-mono text-xs text-white uppercase focus:outline-none focus:border-primary">
+                <option value="ALL">ALL STATUSES</option>
+                <option value="confirmed">CONFIRMED</option>
+                <option value="packed">PACKED</option>
+                <option value="shipped">SHIPPED</option>
+                <option value="delivered">DELIVERED</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Orders Queue Table -->
+          <div class="bg-surface-card border border-border-dark overflow-x-auto">
+            <table class="w-full font-mono text-xs text-left">
+              <thead class="bg-black text-neutral-400 uppercase text-[11px] border-b border-border-dark">
+                <tr>
+                  <th class="p-3.5">ORDER ID</th>
+                  <th class="p-3.5">CUSTOMER & CONTACT</th>
+                  <th class="p-3.5">ITEMS & SIZES</th>
+                  <th class="p-3.5">TOTAL</th>
+                  <th class="p-3.5">PAYMENT</th>
+                  <th class="p-3.5">STATUS</th>
+                  <th class="p-3.5 text-right">DISPATCH ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body" class="divide-y divide-border-dark text-neutral-300">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 4: COUPONS & DISCOUNTS -->
+        <!-- ========================================================================= -->
+        <section id="panel-coupons" class="admin-panel space-y-6 hidden">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Create Coupon Form -->
+            <div class="lg:col-span-4 bg-surface-card p-6 border border-border-dark space-y-4">
+              <h3 class="font-display font-black text-lg uppercase text-white border-b border-border-dark pb-3">
+                CREATE PROMO CODE
+              </h3>
+
+              <form id="create-coupon-form" class="space-y-4 font-mono text-xs">
+                <div>
+                  <label class="block font-bold uppercase mb-1 text-neutral-300">COUPON CODE *</label>
+                  <input type="text" id="coupon-code-input" required placeholder="e.g. FLASH25" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 uppercase text-white font-bold"/>
+                </div>
+
+                <div>
+                  <label class="block font-bold uppercase mb-1 text-neutral-300">DISCOUNT TYPE *</label>
+                  <select id="coupon-type-input" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold">
+                    <option value="percent">PERCENTAGE (%)</option>
+                    <option value="flat">FLAT AMOUNT (₹)</option>
+                    <option value="shipping">FREE EXPRESS SHIPPING</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block font-bold uppercase mb-1 text-neutral-300">DISCOUNT VALUE (%, ₹) *</label>
+                  <input type="number" id="coupon-val-input" required placeholder="e.g. 10 or 500" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold"/>
+                </div>
+
+                <div>
+                  <label class="block font-bold uppercase mb-1 text-neutral-300">MINIMUM ORDER AMOUNT (₹)</label>
+                  <input type="number" id="coupon-min-order-input" placeholder="0" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold"/>
+                </div>
+
+                <button type="submit" class="w-full bg-primary text-white font-mono text-xs font-black uppercase py-3 hover:bg-white hover:text-black transition-colors brutalist-shadow-yellow">
+                  ACTIVATE PROMO CODE ⚡
+                </button>
+              </form>
+            </div>
+
+            <!-- Active Coupons List -->
+            <div class="lg:col-span-8 bg-surface-card border border-border-dark p-6 space-y-4">
+              <h3 class="font-display font-black text-lg uppercase text-white border-b border-border-dark pb-3">
+                ACTIVE PROMO CODES
+              </h3>
+
+              <div class="overflow-x-auto">
+                <table class="w-full font-mono text-xs text-left">
+                  <thead class="bg-black text-neutral-400 uppercase text-[11px] border-b border-border-dark">
+                    <tr>
+                      <th class="p-3">CODE</th>
+                      <th class="p-3">DISCOUNT</th>
+                      <th class="p-3">MIN ORDER</th>
+                      <th class="p-3">STATUS</th>
+                      <th class="p-3 text-right">ACTION</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-coupons-table-body" class="divide-y divide-border-dark text-neutral-300">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 5: VIP SUBSCRIBERS -->
+        <!-- ========================================================================= -->
+        <section id="panel-subscribers" class="admin-panel space-y-6 hidden">
+          
+          <div class="flex items-center justify-between bg-surface-card p-4 border border-border-dark">
+            <div>
+              <h3 class="font-display font-black text-lg uppercase text-white">VIP SYNDICATE MEMBERS</h3>
+              <p class="font-mono text-xs text-neutral-400">Direct marketing subscriber database</p>
+            </div>
+
+            <button id="export-subscribers-csv-btn" class="bg-accent-green text-black font-mono text-xs font-black uppercase px-4 py-2.5 hover:bg-white transition-colors flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-sm">download</span>
+              <span>EXPORT TO CSV</span>
+            </button>
+          </div>
+
+          <div class="bg-surface-card border border-border-dark overflow-x-auto">
+            <table class="w-full font-mono text-xs text-left">
+              <thead class="bg-black text-neutral-400 uppercase text-[11px] border-b border-border-dark">
+                <tr>
+                  <th class="p-3.5">#</th>
+                  <th class="p-3.5">SUBSCRIBER EMAIL</th>
+                  <th class="p-3.5">DATE SUBSCRIBED</th>
+                  <th class="p-3.5">STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-subscribers-table-body" class="divide-y divide-border-dark text-neutral-300">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- TAB 6: STOREFRONT CONFIGURATION -->
+        <!-- ========================================================================= -->
+        <section id="panel-settings" class="admin-panel space-y-6 hidden">
+          
+          <div class="bg-surface-card p-6 border border-border-dark max-w-3xl space-y-6">
+            <h3 class="font-display font-black text-xl uppercase text-white border-b border-border-dark pb-3">
+              LIVE STOREFRONT CONTROLS
+            </h3>
+
+            <form id="store-settings-form" class="space-y-5 font-mono text-xs">
+              <div>
+                <label class="block font-bold uppercase mb-1.5 text-neutral-300">
+                  TOP MARQUEE TICKER ANNOUNCEMENT TEXT *
+                </label>
+                <textarea 
+                  id="setting-marquee-text" 
+                  rows="3" 
+                  class="w-full bg-surface-input border border-neutral-700 p-3 text-white font-semibold focus:outline-none focus:border-primary"
+                ></textarea>
+                <span class="text-[10px] text-neutral-500 mt-1 block">Appears across the top ticker on the live storefront.</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block font-bold uppercase mb-1.5 text-neutral-300">
+                    FREE PAN-INDIA SHIPPING THRESHOLD (₹) *
+                  </label>
+                  <input 
+                    type="number" 
+                    id="setting-shipping-threshold" 
+                    class="w-full bg-surface-input border border-neutral-700 px-3.5 py-2.5 text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label class="block font-bold uppercase mb-1.5 text-neutral-300">
+                    VAULT STATUS *
+                  </label>
+                  <select id="setting-vault-status" class="w-full bg-surface-input border border-neutral-700 px-3 py-2.5 text-white font-bold">
+                    <option value="OPEN">VAULT OPEN & DISPATCHING</option>
+                    <option value="LOCKED">VAULT LOCKED (PRIVATE DROP MODE)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="bg-primary text-white font-mono text-xs font-black uppercase px-8 py-3.5 hover:bg-white hover:text-black transition-colors brutalist-shadow-yellow">
+                SAVE & SYNC STOREFRONT PARAMETERS ⚡
+              </button>
+            </form>
+          </div>
+
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. ADD / EDIT PRODUCT MODAL -->
+  <!-- ========================================================================= -->
+  <div id="product-crud-modal-backdrop" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 overflow-y-auto">
+    <div id="product-crud-modal-dialog" class="bg-surface-card border-2 border-primary brutalist-shadow-red max-w-2xl w-full max-h-[92vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative my-auto p-6 sm:p-8">
+      
+      <button id="close-product-crud-modal-btn" class="absolute top-4 right-4 text-neutral-400 hover:text-white p-2 focus:outline-none">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <span class="duct-tape-admin px-2.5 py-0.5 font-mono text-[10px] uppercase">CATALOG EDITOR</span>
+      <h3 id="product-crud-modal-title" class="font-display font-black text-2xl uppercase text-white mt-1 mb-6">
+        ADD NEW PRODUCT SPECIMEN
+      </h3>
+
+      <form id="product-crud-form" class="space-y-4 font-mono text-xs">
+        <input type="hidden" id="crud-product-id" value=""/>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">PRODUCT NAME *</label>
+            <input type="text" id="crud-name" required placeholder="e.g. Acid Wash Cargo Jeans" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold focus:border-primary focus:outline-none"/>
+          </div>
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">CATEGORY *</label>
+            <select id="crud-category" required class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold focus:border-primary focus:outline-none">
+              <option value="JEANS">BAGGY JEANS</option>
+              <option value="T-SHIRTS">GRAPHIC TEES</option>
+              <option value="OVERSHIRTS">OVERSHIRTS</option>
+              <option value="ACCESSORIES">ACCESSORIES</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">PRICE (₹) *</label>
+            <input type="number" id="crud-price" required placeholder="1499" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold"/>
+          </div>
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">MRP (₹)</label>
+            <input type="number" id="crud-original-price" placeholder="2999" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold"/>
+          </div>
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">STOCK QTY *</label>
+            <input type="number" id="crud-stock" required placeholder="50" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white font-bold"/>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">WASH / COLOR</label>
+            <input type="text" id="crud-wash" placeholder="e.g. Vintage Indigo Whiskered" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white"/>
+          </div>
+          <div>
+            <label class="block font-bold uppercase mb-1 text-neutral-300">FIT SILHOUETTE</label>
+            <input type="text" id="crud-fit" placeholder="e.g. Super Baggy Skater" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase mb-1 text-neutral-300">PRIMARY IMAGE URL / PATH *</label>
+          <input type="text" id="crud-image-url" required placeholder="/assets/images/jeans-vintage-indigo.jpg" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white"/>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase mb-1 text-neutral-300">AVAILABLE SIZES (COMMA SEPARATED)</label>
+          <input type="text" id="crud-sizes" placeholder="28, 30, 32, 34, 36 OR S, M, L, XL, XXL" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white"/>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase mb-1 text-neutral-300">TAG BADGE TEXT</label>
+          <input type="text" id="crud-tag" placeholder="LIMITED DROP, BESTSELLER, VIRAL DROP" class="w-full bg-surface-input border border-neutral-700 px-3 py-2 text-white"/>
+        </div>
+
+        <div>
+          <label class="block font-bold uppercase mb-1 text-neutral-300">DESCRIPTION</label>
+          <textarea id="crud-description" rows="3" placeholder="Heavyweight Japanese selvedge denim..." class="w-full bg-surface-input border border-neutral-700 p-3 text-white"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-border-dark">
+          <button type="button" onclick="closeProductCrudModal();" class="px-5 py-2.5 bg-neutral-800 text-neutral-300 hover:text-white uppercase font-bold">
+            CANCEL
+          </button>
+          <button type="submit" id="save-product-btn" class="px-7 py-2.5 bg-primary text-white hover:bg-white hover:text-black transition-colors font-black uppercase brutalist-shadow-yellow">
+            SAVE PRODUCT DROP
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. PRINTABLE PACKING SLIP / INVOICE MODAL -->
+  <!-- ========================================================================= -->
+  <div id="invoice-modal-backdrop" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white text-black border-2 border-black max-w-2xl w-full p-8 relative my-auto">
+      
+      <button onclick="closeInvoiceModal();" class="absolute top-4 right-4 text-black hover:text-primary print:hidden">
+        <span class="material-symbols-outlined text-2xl">close</span>
+      </button>
+
+      <div id="invoice-printable-area" class="space-y-6">
+        <!-- Invoice Header -->
+        <div class="flex justify-between items-start border-b-2 border-black pb-4">
+          <div>
+            <h2 class="font-display font-black text-3xl tracking-tighter">AVANZO</h2>
+            <span class="font-mono text-[10px] font-bold text-neutral-600 block uppercase">STREETWEAR ARCHIVES // DISPATCH SLIP</span>
+          </div>
+          <div class="text-right font-mono text-xs">
+            <span class="text-neutral-500 block">ORDER IDENTIFIER:</span>
+            <strong id="inv-order-id" class="text-primary font-black text-sm">AVZ-2026-XXXXXX</strong>
+            <span id="inv-date" class="text-neutral-600 block text-[11px] mt-0.5">Aug 16, 2026</span>
+          </div>
+        </div>
+
+        <!-- Customer & Shipping Box -->
+        <div class="grid grid-cols-2 gap-4 font-mono text-xs bg-neutral-50 p-4 border border-black">
+          <div>
+            <span class="font-black text-neutral-500 uppercase block mb-1">SHIPPING DESTINATION:</span>
+            <h4 id="inv-cust-name" class="font-bold text-black text-sm">Customer Name</h4>
+            <p id="inv-cust-address" class="text-neutral-700 mt-1">123 Street Address, City, State - PIN</p>
+          </div>
+          <div>
+            <span class="font-black text-neutral-500 uppercase block mb-1">CONTACT & COURIER:</span>
+            <p id="inv-cust-phone" class="font-bold">Phone: +91 9876543210</p>
+            <p id="inv-cust-email" class="text-neutral-700">Email: customer@gmail.com</p>
+            <p class="mt-1 text-green-700 font-bold">Courier: BlueDart Air Express</p>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div class="border-2 border-black">
+          <table class="w-full font-mono text-xs text-left">
+            <thead class="bg-black text-white">
+              <tr>
+                <th class="p-2.5">SPECIMEN</th>
+                <th class="p-2.5">SIZE</th>
+                <th class="p-2.5">QTY</th>
+                <th class="p-2.5 text-right">TOTAL</th>
+              </tr>
+            </thead>
+            <tbody id="inv-items-body" class="divide-y divide-black">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Invoice Total -->
+        <div class="flex justify-between items-center pt-2 font-mono text-sm font-black">
+          <span>TOTAL AMOUNT COLLECTIBLE (COD / PREPAID):</span>
+          <span id="inv-total-amount" class="text-primary text-xl font-black">₹0.00</span>
+        </div>
+
+        <!-- Barcode Decorative Footer -->
+        <div class="border-t-2 border-black pt-4 text-center font-mono text-[10px] text-neutral-500">
+          <div class="tracking-[0.5em] font-black text-lg text-black mb-1">||||| | |||| ||| |||||| |||| | |||||</div>
+          <span>AUTHENTICATED BY AVANZO QUALITY VAULT • NO COMPROMISE QUALITY</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex justify-end gap-3 mt-6 print:hidden">
+        <button onclick="window.print();" class="bg-primary text-white font-mono text-xs font-black uppercase px-6 py-2.5 hover:bg-black transition-colors flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">print</span>
+          <span>PRINT PACKING SLIP</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Admin Scripts -->
+  <script src="/admin.js"></script>
+</body>
+</html>

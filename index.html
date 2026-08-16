@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>AVANZO // HEAVYWEIGHT STREETWEAR ARCHIVES</title>
+  <meta name="description" content="AVANZO — Premium High-Contrast Streetwear, 14.5oz Raw Japanese Baggy Denim, 300+ GSM Graphic Tees, Boxy Overshirts, and Exclusive Limited Drops."/>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#FFFFFF",
+            "surface-dark": "#0D0D0D",
+            "surface-gray": "#F6F6F6",
+            "surface-card": "#FAFAFA",
+            "primary": "#E11D2E",
+            "primary-hover": "#C0001F",
+            "accent-yellow": "#FFD700",
+            "accent-blue": "#2D5BFF",
+            "border-subtle": "#E5E5E5",
+            "border-bold": "#111111",
+            "text-main": "#111111",
+            "text-muted": "#666666",
+            "gokwik-green": "#00A859"
+          },
+          fontFamily: {
+            "display": ["Anybody", "sans-serif"],
+            "body": ["Hanken Grotesk", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          },
+          animation: {
+            "marquee": "marquee 22s linear infinite",
+            "marquee-fast": "marquee 14s linear infinite",
+            "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+            "shimmer": "shimmer 2s infinite"
+          },
+          keyframes: {
+            marquee: {
+              "0%": { transform: "translateX(0%)" },
+              "100%": { transform: "translateX(-50%)" }
+            },
+            shimmer: {
+              "0%": { backgroundPosition: "-200% 0" },
+              "100%": { backgroundPosition: "200% 0" }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    .brutalist-border {
+      border: 2px solid #111111;
+    }
+    .brutalist-shadow {
+      box-shadow: 4px 4px 0px #111111;
+    }
+    .brutalist-shadow-red {
+      box-shadow: 5px 5px 0px #E11D2E;
+    }
+    .brutalist-shadow-yellow {
+      box-shadow: 4px 4px 0px #FFD700;
+    }
+    .brutalist-shadow-hover {
+      transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .brutalist-shadow-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #111111;
+    }
+    .brutalist-shadow-red-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #E11D2E;
+    }
+    .duct-tape {
+      background: #FFD700;
+      color: #000000;
+      transform: rotate(-1.5deg);
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    }
+    .duct-tape-red {
+      background: #E11D2E;
+      color: #FFFFFF;
+      transform: rotate(1.5deg);
+      box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+    }
+    .gokwik-btn-gradient {
+      background: linear-gradient(135deg, #111111 0%, #1a1a1a 100%);
+      transition: all 0.2s ease;
+    }
+    .gokwik-btn-gradient:hover {
+      background: linear-gradient(135deg, #000000 0%, #222222 100%);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F1F1; }
+    ::-webkit-scrollbar-thumb { background: #111111; }
+    ::-webkit-scrollbar-thumb:hover { background: #E11D2E; }
+    
+    /* Noise texture overlay */
+    .noise-bg {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .aspect-4-5 {
+      aspect-ratio: 4 / 5;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-background text-text-main font-body antialiased selection:bg-primary selection:text-white noise-bg">
+
+  <!-- ========================================================================= -->
+  <!-- 1. TOP MARQUEE TICKER (Jnorss-Inspired) -->
+  <!-- ========================================================================= -->
+  <div class="bg-black text-white text-xs font-mono font-bold uppercase tracking-wider py-2.5 overflow-hidden border-b-2 border-primary select-none z-50 sticky top-0">
+    <div class="flex whitespace-nowrap animate-marquee">
+      <span class="inline-flex items-center gap-6 mx-4">
+        <span class="text-accent-yellow">⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS</span>
+        <span class="text-primary font-black">//</span>
+        <span>FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
+        <span class="text-primary font-black">//</span>
+        <span class="text-accent-yellow">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM & 300 GSM TEES</span>
+        <span class="text-primary font-black">//</span>
+        <span>CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
+        <span class="text-primary font-black">//</span>
+        <span class="text-accent-yellow">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
+        <span class="text-primary font-black">//</span>
+        <span>7-DAY HASSLE-FREE SIZE EXCHANGES</span>
+        <span class="text-primary font-black">//</span>
+      </span>
+      <span class="inline-flex items-center gap-6 mx-4">
+        <span class="text-accent-yellow">⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS</span>
+        <span class="text-primary font-black">//</span>
+        <span>FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
+        <span class="text-primary font-black">//</span>
+        <span class="text-accent-yellow">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM & 300 GSM TEES</span>
+        <span class="text-primary font-black">//</span>
+        <span>CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
+        <span class="text-primary font-black">//</span>
+        <span class="text-accent-yellow">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
+        <span class="text-primary font-black">//</span>
+        <span>7-DAY HASSLE-FREE SIZE EXCHANGES</span>
+        <span class="text-primary font-black">//</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 2. MAIN NAVIGATION HEADER -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-[38px] z-40 bg-white/95 backdrop-blur-md border-b-2 border-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- Left: Mobile Menu Toggle & Nav Links -->
+        <div class="flex items-center gap-6">
+          <button id="mobile-menu-btn" class="lg:hidden p-2 text-black hover:text-primary transition-colors focus:outline-none" aria-label="Toggle Navigation Menu">
+            <span class="material-symbols-outlined text-2xl">menu</span>
+          </button>
+          
+          <nav class="hidden lg:flex items-center gap-8 font-mono text-xs font-black uppercase tracking-widest">
+            <a href="#catalog-section" data-category="ALL" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">ALL DROPS</a>
+            <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">BAGGY JEANS</a>
+            <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">GRAPHIC TEES</a>
+            <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">OVERSHIRTS</a>
+            <a href="#lookbook-section" class="text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">LOOKBOOK</a>
+          </nav>
+        </div>
+
+        <!-- Center: AVANZO Wordmark Logo -->
+        <div class="flex items-center text-center">
+          <a href="/" class="group flex flex-col items-center">
+            <span class="font-display font-black text-2xl sm:text-3xl md:text-4xl tracking-tighter text-black group-hover:text-primary transition-colors leading-none">
+              AVANZO
+            </span>
+            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.3em] font-extrabold text-primary uppercase mt-0.5">
+              // ARCHIVE 2026
+            </span>
+          </a>
+        </div>
+
+        <!-- Right: Search, Track Order, Wishlist, Cart Drawer -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Search Trigger Button -->
+          <button id="search-modal-trigger" class="p-2 text-black hover:text-primary transition-colors flex items-center gap-1.5 focus:outline-none" title="Search Vault">
+            <span class="material-symbols-outlined text-2xl">search</span>
+            <span class="hidden xl:inline-block font-mono text-xs font-bold uppercase">SEARCH</span>
+          </button>
+
+          <!-- Track Order Link/Button -->
+          <button id="track-order-trigger" class="hidden sm:flex items-center gap-1 px-3 py-1.5 bg-surface-gray border border-black font-mono text-[11px] font-bold uppercase hover:bg-black hover:text-white transition-all brutalist-shadow-hover" title="Track Live Order">
+            <span class="material-symbols-outlined text-sm text-primary">local_shipping</span>
+            <span>TRACK ORDER</span>
+          </button>
+
+          <!-- Wishlist Trigger -->
+          <button id="wishlist-drawer-trigger" class="relative p-2 text-black hover:text-primary transition-colors focus:outline-none" title="Wishlist">
+            <span class="material-symbols-outlined text-2xl">favorite</span>
+            <span id="wishlist-badge" class="absolute top-1 right-1 bg-primary text-white text-[10px] font-mono font-bold rounded-full h-4 w-4 flex items-center justify-center scale-0 transition-transform">0</span>
+          </button>
+
+          <!-- Cart Drawer Trigger Button -->
+          <button id="cart-drawer-trigger" class="relative flex items-center gap-2 bg-black text-white px-3.5 sm:px-5 py-2 font-mono text-xs font-black uppercase tracking-wider hover:bg-primary transition-all brutalist-shadow-hover focus:outline-none">
+            <span class="material-symbols-outlined text-xl">shopping_bag</span>
+            <span class="hidden xs:inline-block">CART</span>
+            <span id="header-cart-count" class="bg-primary text-white font-mono px-1.5 py-0.5 text-[10px] font-black border border-white">0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-black text-white border-b-2 border-primary px-6 py-6 transition-all duration-300">
+      <div class="flex flex-col gap-4 font-mono text-sm font-black uppercase tracking-widest">
+        <a href="#catalog-section" data-category="ALL" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">⚡ ALL DROPS</a>
+        <a href="#catalog-section" data-category="JEANS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">👖 BAGGY JEANS</a>
+        <a href="#catalog-section" data-category="T-SHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">👕 GRAPHIC TEES</a>
+        <a href="#catalog-section" data-category="OVERSHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">🧥 OVERSHIRTS</a>
+        <a href="#lookbook-section" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">📸 LOOKBOOK ARCHIVES</a>
+        <button id="mobile-track-btn" class="text-left text-accent-yellow hover:text-white py-2 flex items-center gap-2">
+          <span class="material-symbols-outlined text-lg">local_shipping</span> TRACK YOUR ORDER
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- 3. HERO EDITORIAL SHOWCASE (Jnorss-Inspired) -->
+  <!-- ========================================================================= -->
+  <section class="relative bg-surface-dark text-white overflow-hidden border-b-2 border-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Hero Text & CTAs -->
+        <div class="lg:col-span-7 flex flex-col z-10">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest">
+              DROP 01 ARCHIVES
+            </span>
+            <span class="bg-neutral-800 text-neutral-300 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider border border-neutral-700">
+              LIMITED VAULT QUANTITY
+            </span>
+          </div>
+
+          <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tighter uppercase leading-[0.95] mb-6">
+            ENGINEERED<br/>
+            FOR THE<br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-400 to-accent-yellow">UNCONVENTIONAL</span>
+          </h1>
+
+          <p class="font-body text-neutral-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed mb-8">
+            14.5oz Heavyweight Japanese Denim, 300+ GSM Custom Combed Organic Cotton, and aggressive boxy silhouettes. Designed for effortless stacking, raw movement, and pure street energy.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#catalog-section" class="bg-primary text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-all brutalist-shadow-yellow text-center flex-1 sm:flex-none">
+              EXPLORE THE DROP [ 9 PIECES ]
+            </a>
+            <a href="#lookbook-section" class="bg-transparent text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-neutral-600 hover:border-white transition-all text-center flex-1 sm:flex-none">
+              VIEW LOOKBOOK 📸
+            </a>
+          </div>
+
+          <!-- Hero Ticker Stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-neutral-800 font-mono text-xs text-neutral-400">
+            <div>
+              <span class="block text-white font-display font-black text-xl sm:text-2xl text-primary">14.5 OZ</span>
+              <span>Raw Selvedge Denim</span>
+            </div>
+            <div>
+              <span class="block text-white font-display font-black text-xl sm:text-2xl text-accent-yellow">300+ GSM</span>
+              <span>Combed Cotton Terry</span>
+            </div>
+            <div>
+              <span class="block text-white font-display font-black text-xl sm:text-2xl text-white">48 HRS</span>
+              <span>Fast Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual / Lookbook Model Photo -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-none border-4 border-black brutalist-shadow-red overflow-hidden bg-neutral-900 aspect-4-5 group">
+            <img 
+              src="/assets/images/shirt-front-model.jpg" 
+              alt="AVANZO Streetwear Lookbook Model Shoot" 
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              loading="eager"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="duct-tape px-2 py-0.5 font-mono text-[10px] font-black uppercase">FEATURED LOOK</span>
+                  <p class="font-display font-black text-lg text-white uppercase mt-1">"NEW YORK / PARIS" ZIP OVERSHIRT</p>
+                  <p class="font-mono text-xs text-accent-yellow font-bold">₹1,899 <span class="line-through text-neutral-400 font-normal">₹3,499</span></p>
+                </div>
+                <button data-product-id="4" class="quick-view-btn bg-white text-black p-3 font-mono font-black text-xs uppercase hover:bg-primary hover:text-white transition-colors brutalist-shadow">
+                  VIEW FIT
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. BRAND USPs BAR (Jnorss Style) -->
+  <!-- ========================================================================= -->
+  <section class="bg-surface-gray border-b-2 border-black py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
+            <span class="material-symbols-outlined text-xl text-accent-yellow">local_shipping</span>
+          </div>
+          <div>
+            <h4 class="font-mono font-black text-xs uppercase">FREE PAN-INDIA DELIVERY</h4>
+            <p class="text-[11px] text-text-muted">On all orders above ₹1,999</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
+            <span class="material-symbols-outlined text-xl text-primary">verified</span>
+          </div>
+          <div>
+            <h4 class="font-mono font-black text-xs uppercase">300+ GSM HEAVY FABRIC</h4>
+            <p class="text-[11px] text-text-muted">14.5oz Japanese denim & cotton</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
+            <span class="material-symbols-outlined text-xl text-accent-yellow">payments</span>
+          </div>
+          <div>
+            <h4 class="font-mono font-black text-xs uppercase">COD & INSTANT UPI</h4>
+            <p class="text-[11px] text-text-muted">Extra 10% off on prepaid orders</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
+            <span class="material-symbols-outlined text-xl text-primary">sync_alt</span>
+          </div>
+          <div>
+            <h4 class="font-mono font-black text-xs uppercase">7-DAY EASY EXCHANGES</h4>
+            <p class="text-[11px] text-text-muted">Doorstep size pickup & exchange</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. PRODUCT CATALOG & FILTERS (Jnorss-Inspired Experience) -->
+  <!-- ========================================================================= -->
+  <section id="catalog-section" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b-2 border-black gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2.5 h-2.5 bg-primary animate-ping inline-block"></span>
+            <span class="font-mono text-xs font-black uppercase tracking-widest text-primary">CURRENT DROP ARCHIVES</span>
+          </div>
+          <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tighter uppercase">
+            THE VAULT COLLECTION
+          </h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="catalog-item-count" class="font-mono text-xs font-bold uppercase bg-black text-white px-3 py-1.5 border border-black">
+            [ 9 SPECIMENS DETECTED ]
+          </span>
+        </div>
+      </div>
+
+      <!-- Category Navigation Pills & Filters Toolbar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
+        
+        <!-- Category Buttons -->
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase">
+          <button data-cat="ALL" class="category-filter-btn px-4 py-2.5 bg-black text-white border-2 border-black transition-all brutalist-shadow">
+            ALL [9]
+          </button>
+          <button data-cat="JEANS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+            BAGGY JEANS [3]
+          </button>
+          <button data-cat="T-SHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+            GRAPHIC TEES [5]
+          </button>
+          <button data-cat="OVERSHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+            OVERSHIRTS [1]
+          </button>
+        </div>
+
+        <!-- Sort & Wash Filter Selectors -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Wash Filter -->
+          <div class="relative">
+            <select id="wash-filter-select" class="font-mono text-xs font-bold uppercase bg-white border-2 border-black px-3 py-2 pr-8 focus:outline-none focus:border-primary">
+              <option value="">FILTER BY WASH (ALL)</option>
+              <option value="Vintage">VINTAGE WHISKERED</option>
+              <option value="Sky Blue">SKY BLUE STONE</option>
+              <option value="Olive">MINERAL OLIVE</option>
+              <option value="Black">DEEP CARBON BLACK</option>
+              <option value="Cream">RAW ECRU CREAM</option>
+              <option value="Red">RACER RED</option>
+            </select>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="relative">
+            <select id="sort-select" class="font-mono text-xs font-bold uppercase bg-white border-2 border-black px-3 py-2 pr-8 focus:outline-none focus:border-primary">
+              <option value="newest">SORT: NEWEST FIRST</option>
+              <option value="price-asc">PRICE: LOW TO HIGH</option>
+              <option value="price-desc">PRICE: HIGH TO LOW</option>
+              <option value="rating">HIGHEST RATED (5★)</option>
+            </select>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dynamic Product Grid Container -->
+      <div id="product-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Products dynamically rendered here by app.js -->
+        <div class="col-span-full py-20 text-center">
+          <span class="inline-block animate-spin text-4xl text-primary font-mono font-black mb-3">⚙</span>
+          <p class="font-mono text-xs font-bold uppercase text-text-muted">INITIALIZING VAULT ARCHIVES...</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 6. STREETWEAR LOOKBOOK SECTION (Jnorss-Style Editorial) -->
+  <!-- ========================================================================= -->
+  <section id="lookbook-section" class="bg-surface-dark text-white py-16 sm:py-24 border-t-2 border-b-2 border-black overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-neutral-800 pb-8">
+        <div>
+          <span class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest">
+            STREET EDITORIAL // TOKYO NIGHTS
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase mt-3">
+            THE ARCHIVE LOOKBOOK
+          </h2>
+        </div>
+        <p class="font-body text-neutral-400 text-sm sm:text-base max-w-md">
+          Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.
+        </p>
+      </div>
+
+      <!-- Lookbook 4-Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Lookbook 1 -->
+        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
+          <img src="/assets/images/shirt-front-model.jpg" alt="Lookbook Shot 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 01</span>
+            <h4 class="font-display font-bold text-sm uppercase text-white">"NEW YORK" ZIP OVERSHIRT + VINTAGE DENIM</h4>
+            <button data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+              SHOP THIS FIT
+            </button>
+          </div>
+        </div>
+
+        <!-- Lookbook 2 -->
+        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
+          <img src="/assets/images/shirt-back-paris.jpg" alt="Lookbook Shot 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 02</span>
+            <h4 class="font-display font-bold text-sm uppercase text-white">"PARIS" BACK STATEMENT PRINT</h4>
+            <button data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+              SHOP THIS FIT
+            </button>
+          </div>
+        </div>
+
+        <!-- Lookbook 3 -->
+        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
+          <img src="/assets/images/shirt-model-sitting.jpg" alt="Lookbook Shot 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 03</span>
+            <h4 class="font-display font-bold text-sm uppercase text-white">SKY BLUE BAGGY SKATER DENIM POOLING</h4>
+            <button data-product-id="2" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+              SHOP THIS FIT
+            </button>
+          </div>
+        </div>
+
+        <!-- Lookbook 4 -->
+        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
+          <img src="/assets/images/tee-dragon-flame.jpg" alt="Lookbook Shot 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
+            <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 04</span>
+            <h4 class="font-display font-bold text-sm uppercase text-white">300 GSM DRAGON FLAME CONTRAST TEE</h4>
+            <button data-product-id="5" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+              SHOP THIS FIT
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. CUSTOMER REVIEWS & SOCIAL PROOF -->
+  <!-- ========================================================================= -->
+  <section class="py-16 sm:py-24 bg-surface-gray border-b-2 border-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-1 text-accent-yellow bg-black px-4 py-1.5 font-mono text-xs font-black uppercase border border-black mb-3">
+          <span>★★★★★</span> 4.9/5 RATED BY 480+ CUSTOMERS
+        </div>
+        <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tighter">
+          AUTHENTICATED STREET REPUTATION
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-primary font-bold">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+            </div>
+            <p class="font-body text-sm font-semibold mb-3">
+              "The weight of this Japanese denim is insane. The thigh whiskering looks straight out of an archive boutique. Fits baggy over my Dunk Lows exactly as pictured."
+            </p>
+          </div>
+          <div class="border-t pt-3 font-mono text-xs">
+            <span class="font-black text-black">AARAV SHARMA</span>
+            <span class="text-text-muted block text-[11px]">Mumbai • Bought: Vintage Indigo Baggy (Size 32)</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-primary font-bold">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+            </div>
+            <p class="font-body text-sm font-semibold mb-3">
+              "The Dragon Flame Tee is thick! 300 GSM combed cotton feels super premium and the contrast red stitching on the shoulders is an absolute head-turner."
+            </p>
+          </div>
+          <div class="border-t pt-3 font-mono text-xs">
+            <span class="font-black text-black">ROHAN VERMA</span>
+            <span class="text-text-muted block text-[11px]">Bengaluru • Bought: Dragon Flame Tee (Size XL)</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-primary font-bold">★★★★★</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+            </div>
+            <p class="font-body text-sm font-semibold mb-3">
+              "Got the NEW YORK zipper overshirt. The structured canvas and two-way zip make it the best layering piece I own. Dispatched in 24 hours too!"
+            </p>
+          </div>
+          <div class="border-t pt-3 font-mono text-xs">
+            <span class="font-black text-black">KABIR MEHTA</span>
+            <span class="text-text-muted block text-[11px]">Delhi NCR • Bought: Zipper Overshirt (Size L)</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 8. VIP DROP NEWSLETTER / SYNDICATE SIGNUP -->
+  <!-- ========================================================================= -->
+  <section class="bg-primary text-white py-16 sm:py-20 border-b-2 border-black">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="duct-tape px-3 py-1 font-mono text-xs font-black uppercase tracking-widest inline-block mb-3">
+        VIP SYNDICATE ACCESS
+      </span>
+      <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tighter mb-4">
+        NEVER MISS A LIMITED DROP
+      </h2>
+      <p class="font-body text-white/90 text-base max-w-xl mx-auto mb-8">
+        Subscribe to secret archive releases, private restocks, and get an instant <strong class="text-accent-yellow">₹200 DISCOUNT CODE</strong> on your first order.
+      </p>
+
+      <form id="newsletter-form" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto">
+        <input 
+          type="email" 
+          id="newsletter-email-input" 
+          placeholder="ENTER YOUR EMAIL FOR ₹200 OFF..." 
+          required 
+          class="w-full px-5 py-4 bg-white text-black font-mono text-xs font-bold uppercase placeholder:text-neutral-500 border-2 border-black focus:outline-none focus:ring-2 focus:ring-accent-yellow"
+        />
+        <button type="submit" class="w-full sm:w-auto bg-black text-white font-mono text-xs font-black uppercase tracking-widest px-8 py-4 border-2 border-black hover:bg-white hover:text-black transition-all brutalist-shadow flex-shrink-0">
+          CLAIM ₹200 OFF
+        </button>
+      </form>
+      <p id="newsletter-status" class="font-mono text-xs mt-3 hidden"></p>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 9. FOOTER (Complete & Brand Compliant) -->
+  <!-- ========================================================================= -->
+  <footer class="bg-black text-white pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
+        
+        <!-- Brand Manifesto -->
+        <div class="md:col-span-5 flex flex-col gap-4">
+          <span class="font-display font-black text-3xl tracking-tighter text-white">AVANZO</span>
+          <p class="font-body text-neutral-400 text-sm max-w-sm">
+            High-contrast brutalist streetwear conceived for the fearless generation. Engineered with 14.5oz raw Japanese denim, 300+ GSM terry cotton, and custom heavy hardware.
+          </p>
+          <div class="flex items-center gap-3 font-mono text-xs text-neutral-400">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+            <span>STORE STATUS: VAULT OPEN & DISPATCHING</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-2 flex flex-col gap-3 font-mono text-xs uppercase">
+          <h4 class="text-primary font-black tracking-wider mb-1">COLLECTIONS</h4>
+          <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Baggy Jeans</a>
+          <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Graphic Tees</a>
+          <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Boxy Overshirts</a>
+          <a href="#lookbook-section" class="text-neutral-400 hover:text-white transition-colors">Archive Lookbook</a>
+        </div>
+
+        <!-- Customer Care -->
+        <div class="md:col-span-2 flex flex-col gap-3 font-mono text-xs uppercase">
+          <h4 class="text-primary font-black tracking-wider mb-1">CUSTOMER CARE</h4>
+          <button id="footer-track-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase">Track Order</button>
+          <button id="size-guide-footer-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase">Size Guide Chart</button>
+          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors">Exchange Policy</a>
+          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors">Shipping Terms</a>
+        </div>
+
+        <!-- Payment & Socials -->
+        <div class="md:col-span-3 flex flex-col gap-3 font-mono text-xs">
+          <h4 class="text-primary font-black tracking-wider uppercase mb-1">PAYMENTS ACCEPTED</h4>
+          <div class="flex flex-wrap gap-2 text-neutral-300">
+            <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">UPI / QR</span>
+            <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">PHONEPE / GPAY</span>
+            <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">CASH ON DELIVERY</span>
+            <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">VISA / MASTERCARD</span>
+            <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">RUPAY / NETBANKING</span>
+          </div>
+          <p class="text-neutral-500 text-[11px] mt-2">
+            Support: drop@avanzo.style • Mon-Sat 10:00 - 19:00 IST
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-8 font-mono text-[11px] text-neutral-500 gap-4">
+        <span>© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.</span>
+        <span>DESIGNED FOR HIGH-FIDELITY STREET CULTURE.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- 10. SLIDE-OVER CART DRAWER (Gokwik-Style Fast Checkout) -->
+  <!-- ========================================================================= -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white border-l-2 border-black z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-5 border-b-2 border-black flex items-center justify-between bg-surface-gray">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-2xl text-primary">shopping_bag</span>
+        <h3 class="font-display font-black text-lg uppercase tracking-tight">YOUR DROP CART</h3>
+        <span id="drawer-cart-count-badge" class="bg-black text-white font-mono text-xs px-2 py-0.5 font-bold">[ 0 ]</span>
+      </div>
+      <button id="close-cart-btn" class="p-1.5 text-black hover:text-primary transition-colors focus:outline-none" aria-label="Close Cart">
+        <span class="material-symbols-outlined text-2xl font-bold">close</span>
+      </button>
+    </div>
+
+    <!-- Free Shipping & Free Gift Progress Bar -->
+    <div class="bg-black text-white p-3.5 border-b-2 border-primary font-mono text-xs">
+      <div class="flex items-center justify-between mb-1.5 font-bold text-[11px]">
+        <span id="shipping-progress-text">ADD ₹1,999 FOR FREE PAN-INDIA SHIPPING</span>
+        <span id="shipping-progress-percent" class="text-accent-yellow">0%</span>
+      </div>
+      <div class="w-full bg-neutral-800 h-2 overflow-hidden border border-neutral-700">
+        <div id="shipping-progress-bar" class="bg-primary h-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items Scrollable List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Items dynamically populated -->
+      <div class="text-center py-16">
+        <span class="material-symbols-outlined text-5xl text-neutral-300 mb-2">shopping_basket</span>
+        <p class="font-mono text-xs font-bold text-neutral-500 uppercase">YOUR DROP BAG IS EMPTY</p>
+        <button onclick="document.getElementById('close-cart-btn').click();" class="mt-4 bg-black text-white font-mono text-xs font-black uppercase px-6 py-2.5 brutalist-shadow">
+          EXPLORE DROPS
+        </button>
+      </div>
+    </div>
+
+    <!-- Coupon Input -->
+    <div class="p-4 bg-surface-gray border-t-2 border-black">
+      <div class="flex gap-2">
+        <input 
+          type="text" 
+          id="cart-coupon-input" 
+          placeholder="DISCOUNT CODE (e.g. AVANZO10)" 
+          class="flex-1 px-3 py-2 bg-white border border-black font-mono text-xs uppercase font-bold focus:outline-none focus:border-primary"
+        />
+        <button id="apply-coupon-btn" class="bg-black text-white font-mono text-xs font-black uppercase px-4 py-2 hover:bg-primary transition-colors">
+          APPLY
+        </button>
+      </div>
+      <p id="coupon-feedback-msg" class="font-mono text-[11px] mt-1.5 hidden"></p>
+    </div>
+
+    <!-- Financial Breakdown & 1-Click Buy Buttons -->
+    <div class="p-5 border-t-2 border-black bg-white space-y-3">
+      <div class="space-y-1.5 font-mono text-xs">
+        <div class="flex justify-between text-neutral-600">
+          <span>SUBTOTAL:</span>
+          <span id="cart-subtotal-text" class="font-bold text-black">₹0.00</span>
+        </div>
+        <div id="cart-discount-row" class="flex justify-between text-primary hidden">
+          <span>COUPON DISCOUNT:</span>
+          <span id="cart-discount-text" class="font-bold">-₹0.00</span>
+        </div>
+        <div class="flex justify-between text-neutral-600">
+          <span>SHIPPING (PAN-INDIA):</span>
+          <span id="cart-shipping-text" class="font-bold text-black">CALCULATING</span>
+        </div>
+        <div class="flex justify-between text-base font-black border-t pt-2 text-black">
+          <span>TOTAL:</span>
+          <span id="cart-total-text" class="text-primary text-lg">₹0.00</span>
+        </div>
+      </div>
+
+      <!-- Gokwik 1-Click Express Buy Now Button -->
+      <button id="gokwik-buy-now-btn" class="w-full gokwik-btn-gradient text-white py-3.5 px-4 font-mono font-black text-xs uppercase tracking-wider flex flex-col items-center justify-center border-2 border-black brutalist-shadow-hover">
+        <span class="flex items-center gap-2 text-sm text-accent-yellow">
+          <span class="material-symbols-outlined text-lg">bolt</span>
+          <span>1-CLICK EXPRESS CHECKOUT</span>
+        </span>
+        <span class="text-[10px] text-neutral-300 font-normal tracking-normal mt-0.5">
+          UPI • COD • ALL CARDS • EXTRA 10% OFF
+        </span>
+      </button>
+
+      <!-- Standard Proceed Button -->
+      <button id="proceed-checkout-btn" class="w-full bg-surface-gray text-black py-2.5 font-mono font-bold text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">
+        PROCEED TO MANUAL CHECKOUT →
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- 11. PRODUCT DETAIL MODAL (PDP - Complete Multi-Image & Pincode Check) -->
+  <!-- ========================================================================= -->
+  <div id="pdp-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="pdp-modal-dialog" class="bg-white border-2 border-black brutalist-shadow-red max-w-4xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative my-auto">
+      
+      <!-- Close Button -->
+      <button id="close-pdp-modal-btn" class="absolute top-4 right-4 z-20 bg-black text-white p-2 hover:bg-primary transition-colors border border-black focus:outline-none" aria-label="Close Product View">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <div id="pdp-modal-content" class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8">
+        <!-- Content populated dynamically by app.js -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 12. MULTI-STEP CHECKOUT MODAL (End-to-End Delivery & UPI/COD Payment) -->
+  <!-- ========================================================================= -->
+  <div id="checkout-modal-backdrop" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="checkout-modal-dialog" class="bg-white border-2 border-black brutalist-shadow-red max-w-2xl w-full max-h-[92vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative my-auto p-6 sm:p-8">
+      
+      <button id="close-checkout-modal-btn" class="absolute top-4 right-4 bg-black text-white p-2 hover:bg-primary transition-colors focus:outline-none">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <!-- Checkout Stepper -->
+      <div class="mb-6 pb-4 border-b-2 border-black flex items-center justify-between">
+        <div>
+          <span class="duct-tape-red px-2.5 py-0.5 font-mono text-[10px] font-black uppercase">SECURE CHECKOUT</span>
+          <h3 id="checkout-step-title" class="font-display font-black text-2xl uppercase mt-1">SHIPPING & CONTACT</h3>
+        </div>
+        <div class="font-mono text-xs font-black text-primary">
+          <span id="checkout-step-num">STEP 1</span> / 2
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form">
+        
+        <!-- STEP 1: Shipping Details -->
+        <div id="checkout-step-1" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">FULL NAME *</label>
+              <input type="text" id="ship-name" required placeholder="e.g. Aryan Malhotra" class="w-full px-3.5 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">WHATSAPP PHONE *</label>
+              <input type="tel" id="ship-phone" required placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">EMAIL ADDRESS *</label>
+            <input type="email" id="ship-email" required placeholder="e.g. aryan@gmail.com" class="w-full px-3.5 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+          </div>
+
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase mb-1">DELIVERY ADDRESS (HOUSE / STREET / AREA) *</label>
+            <input type="text" id="ship-address" required placeholder="Flat 402, Skyline Towers, Indiranagar" class="w-full px-3.5 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">CITY *</label>
+              <input type="text" id="ship-city" required placeholder="Bengaluru" class="w-full px-3 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">STATE *</label>
+              <select id="ship-state" required class="w-full px-2 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary">
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="West Bengal">West Bengal</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Other">Other State / UT</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold uppercase mb-1">PINCODE *</label>
+              <input type="text" id="ship-pincode" maxlength="6" required placeholder="560038" class="w-full px-3 py-2.5 border-2 border-black font-mono text-xs font-semibold focus:outline-none focus:border-primary"/>
+            </div>
+          </div>
+
+          <button type="button" id="to-payment-step-btn" class="w-full mt-4 bg-black text-white py-4 font-mono font-black text-xs uppercase tracking-widest hover:bg-primary transition-colors brutalist-shadow">
+            PROCEED TO PAYMENT METHOD →
+          </button>
+        </div>
+
+        <!-- STEP 2: Payment Gateway Selection -->
+        <div id="checkout-step-2" class="space-y-4 hidden">
+          
+          <div class="space-y-3">
+            <!-- UPI Option -->
+            <label class="flex items-start gap-3 p-4 border-2 border-black bg-surface-card hover:bg-red-50/50 cursor-pointer transition-colors">
+              <input type="radio" name="payment_method" value="UPI" checked class="mt-1 text-primary focus:ring-primary"/>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono font-black text-xs uppercase text-black">⚡ UPI / QR SCAN (PHONEPE, GPAY, PAYTM)</span>
+                  <span class="duct-tape px-2 py-0.5 font-mono text-[9px] font-black uppercase">EXTRA 10% OFF</span>
+                </div>
+                <p class="font-body text-xs text-text-muted mt-1">Instant payment via QR Code or Virtual UPI ID.</p>
+              </div>
+            </label>
+
+            <!-- COD Option -->
+            <label class="flex items-start gap-3 p-4 border-2 border-black bg-surface-card hover:bg-neutral-50 cursor-pointer transition-colors">
+              <input type="radio" name="payment_method" value="COD" class="mt-1 text-primary focus:ring-primary"/>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono font-black text-xs uppercase text-black">📦 CASH ON DELIVERY (COD)</span>
+                  <span class="font-mono text-[10px] bg-neutral-200 px-1.5 py-0.5 font-bold">VERIFIED</span>
+                </div>
+                <p class="font-body text-xs text-text-muted mt-1">Pay with cash or UPI at the time of doorstep delivery.</p>
+              </div>
+            </label>
+
+            <!-- Credit / Debit Cards -->
+            <label class="flex items-start gap-3 p-4 border-2 border-black bg-surface-card hover:bg-neutral-50 cursor-pointer transition-colors">
+              <input type="radio" name="payment_method" value="Card" class="mt-1 text-primary focus:ring-primary"/>
+              <div class="flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono font-black text-xs uppercase text-black">💳 CREDIT / DEBIT CARDS</span>
+                  <span class="font-mono text-[10px] text-text-muted">VISA / MC / RUPAY</span>
+                </div>
+                <p class="font-body text-xs text-text-muted mt-1">Encrypted 256-bit safe checkout.</p>
+              </div>
+            </label>
+          </div>
+
+          <!-- Order Summary Mini Box -->
+          <div class="p-4 bg-surface-gray border-2 border-black font-mono text-xs space-y-1.5">
+            <div class="flex justify-between text-neutral-600">
+              <span>ORDER TOTAL:</span>
+              <span id="checkout-summary-total" class="font-black text-black">₹0.00</span>
+            </div>
+            <div class="flex justify-between text-green-700">
+              <span>ESTIMATED DELIVERY:</span>
+              <span id="checkout-summary-eta" class="font-bold">2-4 BUSINESS DAYS</span>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" id="back-to-step1-btn" class="bg-surface-gray text-black px-5 py-3 font-mono font-bold text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">
+              ← BACK
+            </button>
+            <button type="submit" id="complete-order-btn" class="flex-1 bg-primary text-white py-3.5 font-mono font-black text-xs uppercase tracking-wider hover:bg-black transition-colors brutalist-shadow">
+              CONFIRM & PLACE ORDER ⚡
+            </button>
+          </div>
+
+        </div>
+
+      </form>
+
+      <!-- STEP 3: Order Success Screen -->
+      <div id="checkout-success-view" class="text-center py-6 hidden space-y-4">
+        <div class="w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto border-2 border-black brutalist-shadow">
+          <span class="material-symbols-outlined text-4xl">check</span>
+        </div>
+
+        <span class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest inline-block">
+          ORDER AUTHENTICATED & PLACED
+        </span>
+
+        <h3 class="font-display font-black text-3xl uppercase tracking-tight">
+          THANK YOU FOR SHOPPING AVANZO
+        </h3>
+
+        <div class="bg-surface-gray border-2 border-black p-5 text-left font-mono text-xs max-w-md mx-auto space-y-2">
+          <div class="flex justify-between border-b pb-2">
+            <span class="text-neutral-500">ORDER ID:</span>
+            <strong id="success-order-id" class="text-primary font-black">AVZ-2026-XXXXXX</strong>
+          </div>
+          <div class="flex justify-between border-b pb-2">
+            <span class="text-neutral-500">STATUS:</span>
+            <span class="text-green-700 font-bold">PROCESSING FOR DISPATCH</span>
+          </div>
+          <div class="flex justify-between border-b pb-2">
+            <span class="text-neutral-500">ESTIMATED DELIVERY:</span>
+            <span id="success-order-eta" class="font-bold">BY FRIDAY</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">NOTIFICATION:</span>
+            <span class="text-black">SMS & WHATSAPP SENT</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-4">
+          <button id="track-success-order-btn" class="bg-black text-white font-mono text-xs font-black uppercase px-6 py-3 border border-black hover:bg-primary transition-colors brutalist-shadow">
+            TRACK THIS ORDER 🚀
+          </button>
+          <button onclick="document.getElementById('close-checkout-modal-btn').click();" class="bg-white text-black font-mono text-xs font-bold uppercase px-6 py-3 border border-black hover:bg-neutral-100 transition-colors">
+            CONTINUE SHOPPING
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 13. LIVE ORDER TRACKING MODAL -->
+  <!-- ========================================================================= -->
+  <div id="track-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="track-modal-dialog" class="bg-white border-2 border-black brutalist-shadow-red max-w-xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative my-auto p-6 sm:p-8">
+      
+      <button id="close-track-modal-btn" class="absolute top-4 right-4 bg-black text-white p-2 hover:bg-primary transition-colors focus:outline-none">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <span class="duct-tape px-2.5 py-0.5 font-mono text-[10px] font-black uppercase">LIVE RADAR</span>
+      <h3 class="font-display font-black text-2xl uppercase mt-1 mb-4">TRACK YOUR ORDER</h3>
+
+      <div class="flex gap-2 mb-6">
+        <input 
+          type="text" 
+          id="track-order-input" 
+          placeholder="ENTER ORDER ID (e.g. AVZ-2026-351183)" 
+          class="flex-1 px-3.5 py-2.5 border-2 border-black font-mono text-xs font-bold uppercase focus:outline-none focus:border-primary"
+        />
+        <button id="track-submit-btn" class="bg-black text-white font-mono text-xs font-black uppercase px-6 py-2.5 hover:bg-primary transition-colors brutalist-shadow">
+          TRACK
+        </button>
+      </div>
+
+      <!-- Tracking Results Timeline Container -->
+      <div id="track-results-container" class="hidden space-y-6">
+        <div class="p-4 bg-surface-gray border-2 border-black font-mono text-xs flex justify-between items-center">
+          <div>
+            <span class="text-neutral-500 block text-[10px]">ORDER IDENTIFIER</span>
+            <strong id="track-disp-order-id" class="text-primary text-sm font-black">AVZ-2026-XXXX</strong>
+          </div>
+          <div class="text-right">
+            <span class="text-neutral-500 block text-[10px]">CURRENT STATUS</span>
+            <span id="track-disp-status" class="bg-green-100 text-green-800 px-2 py-0.5 font-bold uppercase">CONFIRMED</span>
+          </div>
+        </div>
+
+        <!-- 4-Stage Timeline -->
+        <div id="timeline-stepper" class="space-y-4 pl-4 border-l-2 border-black font-mono text-xs">
+          <!-- Timeline points dynamically populated -->
+        </div>
+      </div>
+
+      <div id="track-error-msg" class="hidden p-4 bg-red-50 text-primary border border-primary font-mono text-xs font-bold text-center">
+        No shipment detected with this Order ID. Please check and retry.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 14. SEARCH MODAL (Predictive Live Search) -->
+  <!-- ========================================================================= -->
+  <div id="search-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-start justify-center pt-20 p-4 overflow-y-auto">
+    <div id="search-modal-dialog" class="bg-white border-2 border-black brutalist-shadow-red max-w-2xl w-full max-h-[85vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative p-6">
+      
+      <button id="close-search-modal-btn" class="absolute top-4 right-4 bg-black text-white p-2 hover:bg-primary transition-colors focus:outline-none">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <span class="duct-tape-red px-2 py-0.5 font-mono text-[10px] font-black uppercase">VAULT SEARCH</span>
+      <h3 class="font-display font-black text-xl uppercase mt-1 mb-4">FIND YOUR SPECIMEN</h3>
+
+      <div class="relative mb-6">
+        <input 
+          type="text" 
+          id="global-search-input" 
+          placeholder="SEARCH BAGGY JEANS, DRAGON TEE, OVERSHIRTS, WASH..." 
+          class="w-full px-4 py-3.5 border-2 border-black font-mono text-xs font-bold uppercase focus:outline-none focus:border-primary pr-10"
+        />
+        <span class="material-symbols-outlined absolute right-3 top-3.5 text-neutral-400">search</span>
+      </div>
+
+      <!-- Quick Search Suggestions -->
+      <div class="mb-4">
+        <span class="font-mono text-[10px] font-black text-neutral-500 uppercase block mb-2">POPULAR SEARCHES:</span>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button class="search-tag-pill bg-surface-gray border border-black px-3 py-1 hover:bg-black hover:text-white transition-colors" data-query="Baggy">#BAGGY JEANS</button>
+          <button class="search-tag-pill bg-surface-gray border border-black px-3 py-1 hover:bg-black hover:text-white transition-colors" data-query="Dragon">#DRAGON TEE</button>
+          <button class="search-tag-pill bg-surface-gray border border-black px-3 py-1 hover:bg-black hover:text-white transition-colors" data-query="Overshirt">#ZIP OVERSHIRT</button>
+          <button class="search-tag-pill bg-surface-gray border border-black px-3 py-1 hover:bg-black hover:text-white transition-colors" data-query="Vintage">#VINTAGE WASH</button>
+        </div>
+      </div>
+
+      <!-- Search Results Container -->
+      <div id="search-results-container" class="space-y-3 max-h-80 overflow-y-auto">
+        <!-- Results dynamically populated -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 15. SIZE GUIDE MODAL -->
+  <!-- ========================================================================= -->
+  <div id="size-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div id="size-modal-dialog" class="bg-white border-2 border-black brutalist-shadow-red max-w-xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300 relative my-auto p-6 sm:p-8">
+      
+      <button id="close-size-modal-btn" class="absolute top-4 right-4 bg-black text-white p-2 hover:bg-primary transition-colors focus:outline-none">
+        <span class="material-symbols-outlined text-xl">close</span>
+      </button>
+
+      <span class="duct-tape px-2.5 py-0.5 font-mono text-[10px] font-black uppercase">SPECIFICATIONS</span>
+      <h3 class="font-display font-black text-2xl uppercase mt-1 mb-4">AVANZO FIT & SIZE GUIDE</h3>
+
+      <!-- Jeans Table -->
+      <div class="mb-6">
+        <h4 class="font-mono text-xs font-black uppercase text-primary mb-2">👖 BAGGY JEANS MEASUREMENTS (INCHES)</h4>
+        <div class="overflow-x-auto border-2 border-black">
+          <table class="w-full font-mono text-xs text-center">
+            <thead class="bg-black text-white">
+              <tr>
+                <th class="p-2 border-r border-neutral-700">SIZE</th>
+                <th class="p-2 border-r border-neutral-700">WAIST</th>
+                <th class="p-2 border-r border-neutral-700">HIP</th>
+                <th class="p-2 border-r border-neutral-700">INSEAM</th>
+                <th class="p-2">LEG OPENING</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black">
+              <tr><td class="p-2 font-bold bg-neutral-100">28</td><td>29"</td><td>42"</td><td>31"</td><td>18"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">30</td><td>31"</td><td>44"</td><td>31.5"</td><td>19"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">32</td><td>33"</td><td>46"</td><td>32"</td><td>20"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">34</td><td>35"</td><td>48"</td><td>32.5"</td><td>21"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">36</td><td>37"</td><td>50"</td><td>33"</td><td>22"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tees Table -->
+      <div>
+        <h4 class="font-mono text-xs font-black uppercase text-primary mb-2">👕 GRAPHIC TEES & OVERSHIRTS (INCHES)</h4>
+        <div class="overflow-x-auto border-2 border-black">
+          <table class="w-full font-mono text-xs text-center">
+            <thead class="bg-black text-white">
+              <tr>
+                <th class="p-2 border-r border-neutral-700">SIZE</th>
+                <th class="p-2 border-r border-neutral-700">CHEST</th>
+                <th class="p-2 border-r border-neutral-700">LENGTH</th>
+                <th class="p-2">SHOULDER</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black">
+              <tr><td class="p-2 font-bold bg-neutral-100">S</td><td>44"</td><td>28"</td><td>22"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">M</td><td>46"</td><td>29"</td><td>23"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">L</td><td>48"</td><td>30"</td><td>24"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">XL</td><td>50"</td><td>31"</td><td>25"</td></tr>
+              <tr><td class="p-2 font-bold bg-neutral-100">XXL</td><td>52"</td><td>32"</td><td>26"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="font-body text-xs text-text-muted mt-4">
+        * All items are intentionally tailored with an oversized drop-shoulder boxy silhouette. Order your standard size for the intended streetwear fit.
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Client Application Scripts -->
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "avanzo-streetwear",
+  "version": "1.0.0",
+  "description": "AVANZO — Heavyweight Streetwear Archives. Full-stack e-commerce platform with admin panel.",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node --watch server/app.js",
+    "seed": "node server/seed.js",
+    "test": "node test_api.js",
+    "verify": "node verify_all.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "uuid": "^9.0.1"
+  },
+  "keywords": [
+    "streetwear",
+    "ecommerce",
+    "avanzo",
+    "api",
+    "admin-panel"
+  ],
+  "author": "Avanzo",
+  "license": "ISC"
+}
