@@ -15,7 +15,7 @@
 - Live Order Tracking with 4-stage fulfillment timeline
 - VIP Newsletter signup with instant ₹200 discount
 
-### 🔧 Admin Control Center (`/admin`)
+### 🔧 Admin Control Center (`/ladkilekebhagofiradminbanoge`)
 - Executive Dashboard with live KPI counters (Revenue, Orders, AOV, Subscribers)
 - Full Product CRUD (Add / Edit / Delete drops)
 - Order Management with 1-click status transitions & printable packing slips
@@ -44,8 +44,8 @@ npm start
 open http://localhost:3000
 
 # Visit the admin panel
-open http://localhost:3000/admin
-# Login PIN: avanzo2026
+open http://localhost:3000/ladkilekebhagofiradminbanoge
+# Login PIN: absalejelljaoge
 ```
 
 ## 📁 Project Structure

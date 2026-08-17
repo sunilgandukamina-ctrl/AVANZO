@@ -34,6 +34,21 @@ app.use('/api/wishlist', require('./routes/wishlist'));
 app.use('/api/newsletter', require('./routes/newsletter'));
 app.use('/api/admin', require('./routes/admin'));
 
+// Public Site Settings for Dynamic Storefront Hydration
+app.get('/api/settings', (req, res) => {
+  try {
+    const { getDb } = require('./db');
+    const db = getDb();
+    const settings = db.getSettings();
+    res.json({
+      success: true,
+      data: settings
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // API Health Check
 app.get('/api/health', (req, res) => {
   res.json({
@@ -48,8 +63,8 @@ app.get('/api/health', (req, res) => {
 app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use(express.static(path.join(__dirname, '..')));
 
-// Dedicated Admin Panel Route
-app.get('/admin', (req, res) => {
+// Dedicated Admin Panel Route (Secret URL)
+app.get('/ladkilekebhagofiradminbanoge', (req, res) => {
   res.sendFile(path.join(__dirname, '..', 'public', 'admin.html'));
 });
 

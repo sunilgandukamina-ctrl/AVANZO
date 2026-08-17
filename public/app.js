@@ -8,6 +8,8 @@
   // Global State
   const state = {
     sessionId: localStorage.getItem('avanzo_session_id') || ('sess_' + Math.random().toString(36).substring(2, 11)),
+    theme: localStorage.getItem('avanzo_theme') || 'light',
+    language: localStorage.getItem('avanzo_lang') || 'en',
     products: [],
     categories: ['ALL', 'JEANS', 'T-SHIRTS', 'OVERSHIRTS'],
     filters: {
@@ -34,7 +36,478 @@
 
   localStorage.setItem('avanzo_session_id', state.sessionId);
 
+  // -------------------------------------------------------------------------
+  // Multi-Language i18n Dictionary
+  // -------------------------------------------------------------------------
+  const i18n = {
+    en: {
+      nav_all_drops: "ALL DROPS",
+      nav_jeans: "BAGGY JEANS",
+      nav_tees: "GRAPHIC TEES",
+      nav_overshirts: "OVERSHIRTS",
+      nav_lookbook: "LOOKBOOK",
+      nav_track_order: "TRACK ORDER",
+      nav_cart: "CART",
+      brand_tagline: "// ARCHIVE 2026",
+      theme_dark_btn: "DARK",
+      theme_light_btn: "LIGHT",
+      ticker_prepaid: "⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS",
+      ticker_shipping: "FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS > ₹1,999",
+      ticker_drop: "🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM & 300 GSM TEES",
+      ticker_cod: "CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA",
+      ticker_dispatch: "📦 SAME DAY DISPATCH BEFORE 2:00 PM",
+      ticker_exchange: "7-DAY HASSLE-FREE SIZE EXCHANGES",
+      hero_drop_badge: "DROP 01 ARCHIVES",
+      hero_vault_qty: "LIMITED VAULT QUANTITY",
+      hero_title_1: "ENGINEERED",
+      hero_title_2: "FOR THE",
+      hero_title_highlight: "UNCONVENTIONAL",
+      hero_desc: "14.5oz Heavyweight Japanese Denim, 300+ GSM Custom Combed Organic Cotton, and aggressive boxy silhouettes. Designed for effortless stacking, raw movement, and pure street energy.",
+      hero_explore_btn: "EXPLORE THE DROP [ 9 PIECES ]",
+      hero_lookbook_btn: "VIEW LOOKBOOK 📸",
+      hero_stat1: "Raw Selvedge Denim",
+      hero_stat2: "Combed Cotton Terry",
+      hero_stat3: "Fast Dispatch",
+      hero_featured_tag: "FEATURED LOOK",
+      hero_view_fit_btn: "VIEW FIT",
+      usp_shipping_title: "FREE PAN-INDIA DELIVERY",
+      usp_shipping_sub: "On all orders above ₹1,999",
+      usp_fabric_title: "300+ GSM HEAVY FABRIC",
+      usp_fabric_sub: "14.5oz Japanese denim & cotton",
+      usp_payment_title: "COD & INSTANT UPI",
+      usp_payment_sub: "Extra 10% off on prepaid orders",
+      usp_exchange_title: "7-DAY EASY EXCHANGES",
+      usp_exchange_sub: "Doorstep size pickup & exchange",
+      cat_badge: "CURRENT DROP ARCHIVES",
+      cat_heading: "THE VAULT COLLECTION",
+      filter_all: "ALL [9]",
+      filter_jeans: "BAGGY JEANS [3]",
+      filter_tees: "GRAPHIC TEES [5]",
+      filter_overshirts: "OVERSHIRTS [1]",
+      opt_wash_all: "FILTER BY WASH (ALL)",
+      opt_wash_vintage: "VINTAGE WHISKERED",
+      opt_wash_skyblue: "SKY BLUE STONE",
+      opt_wash_olive: "MINERAL OLIVE",
+      opt_wash_black: "DEEP CARBON BLACK",
+      opt_wash_cream: "RAW ECRU CREAM",
+      opt_wash_red: "RACER RED",
+      opt_sort_newest: "SORT: NEWEST FIRST",
+      opt_sort_low: "PRICE: LOW TO HIGH",
+      opt_sort_high: "PRICE: HIGH TO LOW",
+      opt_sort_rating: "HIGHEST RATED (5★)",
+      catalog_init: "INITIALIZING VAULT ARCHIVES...",
+      lb_badge: "STREET EDITORIAL // TOKYO NIGHTS",
+      lb_heading: "THE ARCHIVE LOOKBOOK",
+      lb_desc: "Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.",
+      btn_shop_fit: "SHOP THIS FIT",
+      reviews_rating: "4.9/5 RATED BY 480+ CUSTOMERS",
+      reviews_heading: "AUTHENTICATED STREET REPUTATION",
+      review_verified: "VERIFIED BUYER",
+      news_badge: "VIP SYNDICATE ACCESS",
+      news_heading: "NEVER MISS A LIMITED DROP",
+      news_desc: "Subscribe to secret archive releases, private restocks, and get an instant ₹200 DISCOUNT CODE on your first order.",
+      news_placeholder: "ENTER YOUR EMAIL FOR ₹200 OFF...",
+      news_claim_btn: "CLAIM ₹200 OFF",
+      ft_manifesto: "High-contrast brutalist streetwear conceived for the fearless generation. Engineered with 14.5oz raw Japanese denim, 300+ GSM terry cotton, and custom heavy hardware.",
+      ft_vault_status: "STORE STATUS: VAULT OPEN & DISPATCHING",
+      ft_collections_title: "COLLECTIONS",
+      ft_care_title: "CUSTOMER CARE",
+      ft_size_guide: "Size Guide Chart",
+      ft_exchange_policy: "Exchange Policy",
+      ft_shipping_terms: "Shipping Terms",
+      ft_payments_title: "PAYMENTS ACCEPTED",
+      ft_copyright: "© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.",
+      ft_tagline: "DESIGNED FOR HIGH-FIDELITY STREET CULTURE."
+    },
+    hi: {
+      nav_all_drops: "सभी ड्रॉप्स",
+      nav_jeans: "बैगी जीन्स",
+      nav_tees: "ग्राफिक टीज़",
+      nav_overshirts: "ओवरशर्ट्स",
+      nav_lookbook: "लुकबुक",
+      nav_track_order: "ऑर्डर ट्रैक करें",
+      nav_cart: "कार्ट",
+      brand_tagline: "// आर्काइव 2026",
+      theme_dark_btn: "डार्क",
+      theme_light_btn: "लाइट",
+      ticker_prepaid: "⚡ सभी प्रीपेड और यूपीआई ऑर्डर्स पर 10% अतिरिक्त छूट",
+      ticker_shipping: "₹1,999 से अधिक के ऑर्डर्स पर पूरे भारत में मुफ्त डिलीवरी",
+      ticker_drop: "🔥 ड्रॉप 01 लाइव: 14.5OZ जापानी रॉ डेनिम और 300 GSM टीज़",
+      ticker_cod: "कैश ऑन डिलीवरी (COD) पूरे भारत में उपलब्ध",
+      ticker_dispatch: "📦 दोपहर 2:00 बजे से पहले उसी दिन डिस्पैच",
+      ticker_exchange: "7-दिनों में आसान साइज़ एक्सचेंज",
+      hero_drop_badge: "ड्रॉप 01 आर्काइव",
+      hero_vault_qty: "सीमित वॉल्ट मात्रा",
+      hero_title_1: "अनूठे अंदाज़",
+      hero_title_2: "के लिए",
+      hero_title_highlight: "इंजीनियर्ड",
+      hero_desc: "14.5oz भारी जापानी डेनिम, 300+ GSM कॉम्बेड ऑर्गेनिक कॉटन और बेहतरीन बॉक्सी कट। बेहतरीन स्टाइल और शुद्ध स्ट्रीटवियर एनर्जी।",
+      hero_explore_btn: "कलेक्शन देखें [ 9 प्रोडक्ट्स ]",
+      hero_lookbook_btn: "लुकबुक देखें 📸",
+      hero_stat1: "रॉ सेल्वेज डेनिम",
+      hero_stat2: "कॉम्बेड कॉटन टेरी",
+      hero_stat3: "तेज़ डिस्पैच",
+      hero_featured_tag: "फीचर्ड लुक",
+      hero_view_fit_btn: "फिट देखें",
+      usp_shipping_title: "पूरे भारत में मुफ्त डिलीवरी",
+      usp_shipping_sub: "₹1,999 से ऊपर के सभी ऑर्डर्स पर",
+      usp_fabric_title: "300+ GSM भारी कपड़ा",
+      usp_fabric_sub: "14.5oz जापानी डेनिम और कॉटन",
+      usp_payment_title: "सीओडी और तुरंत यूपीआई",
+      usp_payment_sub: "प्रीपेड ऑर्डर्स पर 10% अतिरिक्त छूट",
+      usp_exchange_title: "7-दिन आसान एक्सचेंज",
+      usp_exchange_sub: "घर बैठे साइज़ पिकअप और एक्सचेंज",
+      cat_badge: "लाइव ड्रॉप आर्काइव",
+      cat_heading: "द वॉल्ट कलेक्शन",
+      filter_all: "सभी [9]",
+      filter_jeans: "बैगी जीन्स [3]",
+      filter_tees: "ग्राफिक टीज़ [5]",
+      filter_overshirts: "ओवरशर्ट्स [1]",
+      opt_wash_all: "वॉश अनुसार फिल्टर करें (सभी)",
+      opt_wash_vintage: "विंटेज विस्कर्ड",
+      opt_wash_skyblue: "स्काई ब्लू स्टोन",
+      opt_wash_olive: "मिनरल ऑलिव",
+      opt_wash_black: "डीप कार्बन ब्लैक",
+      opt_wash_cream: "रॉ एक्रू क्रीम",
+      opt_wash_red: "रेसर रेड",
+      opt_sort_newest: "सॉर्ट: नवीनतम पहले",
+      opt_sort_low: "कीमत: कम से ज्यादा",
+      opt_sort_high: "कीमत: ज्यादा से कम",
+      opt_sort_rating: "सर्वोच्च रेटेड (5★)",
+      catalog_init: "वॉल्ट आर्काइव लोड हो रहा है...",
+      lb_badge: "स्ट्रीट एडिटोरियल // टोक्यो नाइट्स",
+      lb_heading: "द आर्काइव लुकबुक",
+      lb_desc: "टोक्यो की गलियों से लाइव कैप्चर। स्नीकर्स पर शानदार स्टैकिंग और प्रीमियम स्ट्रीटवियर वाइब्स।",
+      btn_shop_fit: "यह लुक खरीदें",
+      reviews_rating: "480+ ग्राहकों द्वारा 4.9/5 रेटिंग",
+      reviews_heading: "प्रमाणित स्ट्रीट प्रतिष्ठा",
+      review_verified: "सत्यापित खरीदार",
+      news_badge: "वीआईपी सिंडिकेट एक्सेस",
+      news_heading: "कोई भी लिमिटेड ड्रॉप न चूकें",
+      news_desc: "सीक्रेट रिलीज़ और रीस्टॉक अपडेट्स पाएं, पहले ऑर्डर पर तुरंत ₹200 का डिस्काउंट कोड पाएं।",
+      news_placeholder: "₹200 छूट के लिए ईमेल दर्ज करें...",
+      news_claim_btn: "₹200 छूट पाएं",
+      ft_manifesto: "हाई-कंट्रास्ट ब्रूटलिस्ट स्ट्रीटवियर। 14.5oz रॉ जापानी डेनिम, 300+ GSM टेरी कॉटन और हैवी हार्डवेयर के साथ तैयार।",
+      ft_vault_status: "स्टोर स्थिति: वॉल्ट खुला है और डिस्पैच चालू है",
+      ft_collections_title: "कलेक्शन",
+      ft_care_title: "कस्टमर केयर",
+      ft_size_guide: "साइज़ गाइड चार्ट",
+      ft_exchange_policy: "एक्सचेंज पॉलिसी",
+      ft_shipping_terms: "शिपिंग नियम",
+      ft_payments_title: "स्वीकृत भुगतान",
+      ft_copyright: "© 2026 AVANZO STREETWEAR PVT LTD. सर्वाधिकार सुरक्षित।",
+      ft_tagline: "हाई-फिडेलिटी स्ट्रीट कल्चर के लिए डिज़ाइन किया गया।"
+    },
+    hn: {
+      nav_all_drops: "ALL DROPS",
+      nav_jeans: "BAGGY JEANS",
+      nav_tees: "GRAPHIC TEES",
+      nav_overshirts: "OVERSHIRTS",
+      nav_lookbook: "LOOKBOOK",
+      nav_track_order: "ORDER TRACK KARO",
+      nav_cart: "CART",
+      brand_tagline: "// ARCHIVE 2026",
+      theme_dark_btn: "DARK",
+      theme_light_btn: "WHITE",
+      ticker_prepaid: "⚡ PREPAID & UPI ORDERS PAR EXTRA 10% OFF",
+      ticker_shipping: "₹1,999 SE UPAR PAN-INDIA FREE DELIVERY",
+      ticker_drop: "🔥 DROP 01 LIVE: 14.5OZ RAW JAPANESE DENIM & 300 GSM TEES",
+      ticker_cod: "CASH ON DELIVERY (COD) POORE INDIA MEIN AVAILABLE",
+      ticker_dispatch: "📦 2:00 PM SE PEHLE SAME DAY DISPATCH",
+      ticker_exchange: "7-DAY EASY SIZE EXCHANGE",
+      hero_drop_badge: "DROP 01 ARCHIVES",
+      hero_vault_qty: "LIMITED VAULT QUANTITY",
+      hero_title_1: "ENGINEERED FOR",
+      hero_title_2: "PURE STREET",
+      hero_title_highlight: "STREETWEAR",
+      hero_desc: "14.5oz Heavyweight Japanese Denim, 300+ GSM Combed Organic Cotton, aur brutalist boxy fit. Sneaker stacking aur raw street energy ke liye designed.",
+      hero_explore_btn: "DROP EXPLORE KARO [ 9 PIECES ]",
+      hero_lookbook_btn: "LOOKBOOK DEKHO 📸",
+      hero_stat1: "Raw Selvedge Denim",
+      hero_stat2: "Combed Cotton Terry",
+      hero_stat3: "Fast Dispatch",
+      hero_featured_tag: "FEATURED LOOK",
+      hero_view_fit_btn: "FIT DEKHO",
+      usp_shipping_title: "FREE PAN-INDIA DELIVERY",
+      usp_shipping_sub: "₹1,999 se upar sabhi orders par",
+      usp_fabric_title: "300+ GSM HEAVY FABRIC",
+      usp_fabric_sub: "14.5oz Japanese denim & cotton",
+      usp_payment_title: "COD & INSTANT UPI",
+      usp_payment_sub: "Prepaid orders par extra 10% off",
+      usp_exchange_title: "7-DAY EASY EXCHANGES",
+      usp_exchange_sub: "Doorstep size pickup & exchange",
+      cat_badge: "CURRENT DROP ARCHIVES",
+      cat_heading: "THE VAULT COLLECTION",
+      filter_all: "ALL [9]",
+      filter_jeans: "BAGGY JEANS [3]",
+      filter_tees: "GRAPHIC TEES [5]",
+      filter_overshirts: "OVERSHIRTS [1]",
+      opt_wash_all: "WASH SE FILTER KARO (ALL)",
+      opt_wash_vintage: "VINTAGE WHISKERED",
+      opt_wash_skyblue: "SKY BLUE STONE",
+      opt_wash_olive: "MINERAL OLIVE",
+      opt_wash_black: "DEEP CARBON BLACK",
+      opt_wash_cream: "RAW ECRU CREAM",
+      opt_wash_red: "RACER RED",
+      opt_sort_newest: "SORT: NAYA PEHLE",
+      opt_sort_low: "PRICE: KAM SE JYADA",
+      opt_sort_high: "PRICE: JYADA SE KAM",
+      opt_sort_rating: "TOP RATED (5★)",
+      catalog_init: "VAULT ARCHIVES LOAD HO RAHA HAI...",
+      lb_badge: "STREET EDITORIAL // TOKYO NIGHTS",
+      lb_heading: "THE ARCHIVE LOOKBOOK",
+      lb_desc: "Tokyo backstreets se live shoot. Boxy cuts aur sneakers ke upar perfect stacking.",
+      btn_shop_fit: "YEH FIT KHARIDO",
+      reviews_rating: "480+ CUSTOMERS DWARA 4.9/5 RATED",
+      reviews_heading: "AUTHENTICATED STREET REPUTATION",
+      review_verified: "VERIFIED BUYER",
+      news_badge: "VIP SYNDICATE ACCESS",
+      news_heading: "LIMITED DROP KABHI MISS MAT KARO",
+      news_desc: "Secret releases aur private restocks ke alerts pao, aur pehle order par flat ₹200 OFF code pao.",
+      news_placeholder: "₹200 OFF KE LIYE EMAIL ENTER KARO...",
+      news_claim_btn: "₹200 OFF CLAIM KARO",
+      ft_manifesto: "High-contrast brutalist streetwear for fearless generation. 14.5oz raw Japanese denim aur 300+ GSM cotton se crafted.",
+      ft_vault_status: "STORE STATUS: VAULT OPEN HAI & ORDERS DISPATCH HO RAHE HAIN",
+      ft_collections_title: "COLLECTIONS",
+      ft_care_title: "CUSTOMER CARE",
+      ft_size_guide: "Size Guide Chart",
+      ft_exchange_policy: "Exchange Policy",
+      ft_shipping_terms: "Shipping Terms",
+      ft_payments_title: "ACCEPTED PAYMENTS",
+      ft_copyright: "© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.",
+      ft_tagline: "HIGH-FIDELITY STREET CULTURE KE LIYE DESIGNED."
+    }
+  };
+
+  // -------------------------------------------------------------------------
+  // Theme Engine (Dark / White Mode)
+  // -------------------------------------------------------------------------
+  function applyTheme(theme) {
+    state.theme = theme;
+    localStorage.setItem('avanzo_theme', theme);
+    const htmlEl = document.documentElement;
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+    const mobileThemeIcon = document.getElementById('mobile-theme-icon');
+    const mobileThemeText = document.getElementById('mobile-theme-text');
+
+    const dict = i18n[state.language] || i18n.en;
+
+    if (theme === 'dark') {
+      htmlEl.classList.add('dark');
+      if (themeIcon) themeIcon.innerText = '☀️';
+      if (themeText) themeText.innerText = dict.theme_light_btn || 'LIGHT';
+      if (mobileThemeIcon) mobileThemeIcon.innerText = '☀️';
+      if (mobileThemeText) mobileThemeText.innerText = dict.theme_light_btn || 'LIGHT';
+    } else {
+      htmlEl.classList.remove('dark');
+      if (themeIcon) themeIcon.innerText = '🌙';
+      if (themeText) themeText.innerText = dict.theme_dark_btn || 'DARK';
+      if (mobileThemeIcon) mobileThemeIcon.innerText = '🌙';
+      if (mobileThemeText) mobileThemeText.innerText = dict.theme_dark_btn || 'DARK';
+    }
+  }
+
+  function toggleTheme() {
+    const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    showToast(nextTheme === 'dark' ? '🌙 Dark Mode Activated' : '☀️ White / Light Mode Activated', 'info');
+  }
+
+  // -------------------------------------------------------------------------
+  // Multi-Language Translation Engine (English / Hindi / Hinglish)
+  // -------------------------------------------------------------------------
+  function applyLanguage(lang) {
+    if (!i18n[lang]) lang = 'en';
+    state.language = lang;
+    localStorage.setItem('avanzo_lang', lang);
+
+    const dict = i18n[lang];
+
+    // Update static elements with data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.innerHTML = dict[key];
+      }
+    });
+
+    // Update inputs with placeholder data-i18n-placeholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) {
+        el.setAttribute('placeholder', dict[key]);
+      }
+    });
+
+    // Update current lang label in header
+    const currentLangLabel = document.getElementById('current-lang-label');
+    if (currentLangLabel) {
+      currentLangLabel.innerText = lang.toUpperCase();
+    }
+
+    // Update checkmarks in dropdown
+    ['en', 'hi', 'hn'].forEach(l => {
+      const checkEl = document.getElementById(`lang-check-${l}`);
+      if (checkEl) {
+        if (l === lang) checkEl.classList.remove('hidden');
+        else checkEl.classList.add('hidden');
+      }
+    });
+
+    // Update mobile lang buttons active styles
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+      if (btn.dataset.lang === lang) {
+        btn.className = 'mobile-lang-btn px-2.5 py-1 text-xs font-mono font-black border border-neutral-700 bg-primary text-white';
+      } else {
+        btn.className = 'mobile-lang-btn px-2.5 py-1 text-xs font-mono font-black border border-neutral-700 bg-neutral-900 text-neutral-300';
+      }
+    });
+
+    // Re-sync theme button text for current language
+    applyTheme(state.theme);
+  }
+
+  function setLanguage(lang) {
+    applyLanguage(lang);
+    const langNames = { en: 'English 🇺🇸', hi: 'हिन्दी 🇮🇳', hn: 'Hinglish 🔥' };
+    showToast(`Language set to ${langNames[lang] || lang}`, 'info');
+  }
+
   const API_BASE = '/api';
+
+  // -------------------------------------------------------------------------
+  // Dynamic Storefront Hydration (No-Code Visual Customizer Engine)
+  // -------------------------------------------------------------------------
+  async function loadStoreSettings() {
+    const res = await apiFetch('/settings');
+    if (res.success && res.data) {
+      hydrateLiveSettings(res.data);
+    }
+  }
+
+  function hydrateLiveSettings(s) {
+    if (!s) return;
+    state.settings = s;
+
+    // 1. Dynamic Styling & Typography Studio
+    if (s.primary_color) {
+      document.documentElement.style.setProperty('--primary', s.primary_color);
+      document.documentElement.style.setProperty('--primary-hover', s.primary_color + 'E6');
+    }
+    if (s.font_heading) {
+      document.documentElement.style.setProperty('--font-display', `'${s.font_heading}', sans-serif`);
+    }
+    if (s.font_body) {
+      document.documentElement.style.setProperty('--font-body', `'${s.font_body}', sans-serif`);
+    }
+    if (s.card_aspect_ratio) {
+      document.documentElement.style.setProperty('--aspect-card', s.card_aspect_ratio);
+    }
+
+    // 2. Feature Visibility Toggles
+    const toggleEl = (id, isShown) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isShown === 'false' || isShown === false) {
+        el.classList.add('hidden');
+      } else {
+        el.classList.remove('hidden');
+      }
+    };
+
+    toggleEl('announcement-bar', s.show_marquee);
+    toggleEl('hero-section', s.show_hero);
+    toggleEl('usps-section', s.show_usps);
+    toggleEl('catalog-filters-toolbar', s.show_filters);
+    toggleEl('lookbook-section', s.show_lookbook);
+    toggleEl('nav-lookbook-link', s.show_lookbook);
+    toggleEl('mobile-lookbook-link', s.show_lookbook);
+    toggleEl('reviews-section', s.show_reviews);
+    toggleEl('newsletter-section', s.show_newsletter);
+    toggleEl('track-order-trigger', s.show_tracking);
+    toggleEl('mobile-track-btn', s.show_tracking);
+    toggleEl('wishlist-drawer-trigger', s.show_wishlist);
+
+    // 3. Dynamic Text & Content Hydration
+    // Marquee
+    if (s.marquee_text) {
+      const marqueeSpans = document.querySelectorAll('.marquee-track-span');
+      marqueeSpans.forEach(span => {
+        span.innerHTML = s.marquee_text.replace(/\/\//g, '<span class="text-primary font-black">//</span>');
+      });
+    }
+
+    // Hero Section
+    if (s.hero_badge && document.getElementById('hero-badge-el')) document.getElementById('hero-badge-el').innerText = s.hero_badge;
+    if (s.hero_vault_qty && document.getElementById('hero-vault-qty-el')) document.getElementById('hero-vault-qty-el').innerText = s.hero_vault_qty;
+    if (s.hero_title_1 && document.getElementById('hero-title-1-el')) document.getElementById('hero-title-1-el').innerText = s.hero_title_1;
+    if (s.hero_title_2 && document.getElementById('hero-title-2-el')) document.getElementById('hero-title-2-el').innerText = s.hero_title_2;
+    if (s.hero_title_highlight && document.getElementById('hero-title-highlight-el')) document.getElementById('hero-title-highlight-el').innerText = s.hero_title_highlight;
+    if (s.hero_desc && document.getElementById('hero-desc-el')) document.getElementById('hero-desc-el').innerText = s.hero_desc;
+    if (s.hero_explore_btn && document.getElementById('hero-explore-btn-el')) document.getElementById('hero-explore-btn-el').innerText = s.hero_explore_btn;
+    if (s.hero_lookbook_btn && document.getElementById('hero-lookbook-btn-el')) document.getElementById('hero-lookbook-btn-el').innerText = s.hero_lookbook_btn;
+    if (s.hero_stat1_num && document.getElementById('hero-stat1-num-el')) document.getElementById('hero-stat1-num-el').innerText = s.hero_stat1_num;
+    if (s.hero_stat1_label && document.getElementById('hero-stat1-label-el')) document.getElementById('hero-stat1-label-el').innerText = s.hero_stat1_label;
+    if (s.hero_stat2_num && document.getElementById('hero-stat2-num-el')) document.getElementById('hero-stat2-num-el').innerText = s.hero_stat2_num;
+    if (s.hero_stat2_label && document.getElementById('hero-stat2-label-el')) document.getElementById('hero-stat2-label-el').innerText = s.hero_stat2_label;
+    if (s.hero_stat3_num && document.getElementById('hero-stat3-num-el')) document.getElementById('hero-stat3-num-el').innerText = s.hero_stat3_num;
+    if (s.hero_stat3_label && document.getElementById('hero-stat3-label-el')) document.getElementById('hero-stat3-label-el').innerText = s.hero_stat3_label;
+    if (s.hero_featured_tag && document.getElementById('hero-featured-tag-el')) document.getElementById('hero-featured-tag-el').innerText = s.hero_featured_tag;
+    if (s.hero_featured_name && document.getElementById('hero-featured-name-el')) document.getElementById('hero-featured-name-el').innerText = s.hero_featured_name;
+    if (s.hero_featured_price && document.getElementById('hero-featured-price-el')) document.getElementById('hero-featured-price-el').innerText = s.hero_featured_price;
+    if (s.hero_featured_mrp && document.getElementById('hero-featured-mrp-el')) document.getElementById('hero-featured-mrp-el').innerText = s.hero_featured_mrp;
+    if (s.hero_featured_product_id) document.getElementById('hero-view-fit-btn-el')?.setAttribute('data-product-id', s.hero_featured_product_id);
+    if (s.hero_image_url) document.getElementById('hero-main-image-el')?.setAttribute('src', s.hero_image_url);
+
+    // USPs
+    for (let i = 1; i <= 4; i++) {
+      if (s[`usp${i}_icon`] && document.getElementById(`usp${i}-icon-el`)) document.getElementById(`usp${i}-icon-el`).innerText = s[`usp${i}_icon`];
+      if (s[`usp${i}_title`] && document.getElementById(`usp${i}-title-el`)) document.getElementById(`usp${i}-title-el`).innerText = s[`usp${i}_title`];
+      if (s[`usp${i}_sub`] && document.getElementById(`usp${i}-sub-el`)) document.getElementById(`usp${i}-sub-el`).innerText = s[`usp${i}_sub`];
+    }
+
+    // Lookbook
+    if (s.lookbook_badge && document.getElementById('lookbook-badge-el')) document.getElementById('lookbook-badge-el').innerText = s.lookbook_badge;
+    if (s.lookbook_title && document.getElementById('lookbook-title-el')) document.getElementById('lookbook-title-el').innerText = s.lookbook_title;
+    if (s.lookbook_desc && document.getElementById('lookbook-desc-el')) document.getElementById('lookbook-desc-el').innerText = s.lookbook_desc;
+    for (let i = 1; i <= 4; i++) {
+      if (s[`lookbook${i}_img`]) document.getElementById(`lb-img-${i}`)?.setAttribute('src', s[`lookbook${i}_img`]);
+      if (s[`lookbook${i}_title`] && document.getElementById(`lb-title-${i}`)) document.getElementById(`lb-title-${i}`).innerText = s[`lookbook${i}_title`];
+      if (s[`lookbook${i}_id`]) document.getElementById(`lb-btn-${i}`)?.setAttribute('data-product-id', s[`lookbook${i}_id`]);
+    }
+
+    // Reviews
+    if (s.reviews_badge && document.getElementById('reviews-badge-el')) document.getElementById('reviews-badge-el').innerHTML = `<span>★★★★★</span> ${s.reviews_badge}`;
+    if (s.reviews_heading && document.getElementById('reviews-heading-el')) document.getElementById('reviews-heading-el').innerText = s.reviews_heading;
+    for (let i = 1; i <= 3; i++) {
+      if (s[`review${i}_quote`] && document.getElementById(`review-quote-${i}`)) document.getElementById(`review-quote-${i}`).innerText = `"${s[`review${i}_quote`]}"`;
+      if (s[`review${i}_author`] && document.getElementById(`review-author-${i}`)) document.getElementById(`review-author-${i}`).innerText = s[`review${i}_author`];
+      if (s[`review${i}_loc`] && document.getElementById(`review-loc-${i}`)) document.getElementById(`review-loc-${i}`).innerText = s[`review${i}_loc`];
+    }
+
+    // Newsletter
+    if (s.newsletter_badge && document.getElementById('newsletter-badge-el')) document.getElementById('newsletter-badge-el').innerText = s.newsletter_badge;
+    if (s.newsletter_heading && document.getElementById('newsletter-heading-el')) document.getElementById('newsletter-heading-el').innerText = s.newsletter_heading;
+    if (s.newsletter_desc && document.getElementById('newsletter-desc-el')) document.getElementById('newsletter-desc-el').innerText = s.newsletter_desc;
+
+    // Footer
+    if (s.footer_manifesto && document.getElementById('footer-manifesto-el')) document.getElementById('footer-manifesto-el').innerText = s.footer_manifesto;
+    if (s.vault_status) {
+      const statusEl = document.getElementById('footer-vault-status-el');
+      if (statusEl) {
+        statusEl.innerText = s.vault_status === 'OPEN' 
+          ? 'STORE STATUS: VAULT OPEN & DISPATCHING' 
+          : 'STORE STATUS: VAULT LOCKED (PRIVATE DROP)';
+      }
+    }
+
+    // Business Rules
+    if (s.free_shipping_threshold) {
+      state.cart.freeShippingThreshold = Number(s.free_shipping_threshold) || 1999;
+      updateFreeShippingProgress();
+    }
+  }
 
   // -------------------------------------------------------------------------
   // Fetch Helper with Session Management
@@ -141,6 +614,23 @@
     const grid = document.getElementById('product-grid-container');
     if (!grid) return;
 
+    const layout = state.settings?.product_layout || 'hybrid';
+    const cols = state.settings?.grid_columns_desktop || '3';
+    const enableHoverSwap = state.settings?.enable_hover_swap !== 'false';
+
+    if (layout === 'swipe') {
+      grid.className = 'swipe-carousel-track -mx-4 px-4 sm:mx-0 sm:px-0';
+    } else if (layout === 'grid') {
+      grid.className = cols === '4' 
+        ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6' 
+        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8';
+    } else {
+      // Hybrid: Swipe on mobile, Grid on desktop!
+      grid.className = cols === '4'
+        ? 'swipe-carousel-track sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 -mx-4 px-4 sm:mx-0 sm:px-0'
+        : 'swipe-carousel-track sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 lg:gap-8 -mx-4 px-4 sm:mx-0 sm:px-0';
+    }
+
     if (state.products.length === 0) {
       grid.innerHTML = `
         <div class="col-span-full py-16 text-center">
@@ -163,10 +653,13 @@
         : [product.image_url];
       
       const primaryImage = images[0];
-      const hoverImage = images.length > 1 ? images[1] : primaryImage;
+      const hoverImage = (images.length > 1 && enableHoverSwap) ? images[1] : primaryImage;
 
       const card = document.createElement('div');
-      card.className = 'group relative flex flex-col bg-white border-2 border-black brutalist-shadow-hover transition-all duration-300';
+      const itemClass = (layout === 'swipe' || layout === 'hybrid') 
+        ? 'swipe-product-item sm:w-auto sm:max-w-none flex-shrink-0 group relative flex flex-col bg-white border-2 border-black brutalist-shadow-hover transition-all duration-300'
+        : 'group relative flex flex-col bg-white border-2 border-black brutalist-shadow-hover transition-all duration-300';
+      card.className = itemClass;
       
       // Sizes array
       const sizes = Array.isArray(product.available_sizes) ? product.available_sizes : [];
@@ -182,8 +675,8 @@
       `).join('');
 
       card.innerHTML = `
-        <!-- Image Container (4:5 Aspect Ratio) -->
-        <div class="relative w-full aspect-4-5 overflow-hidden bg-neutral-100 border-b-2 border-black cursor-pointer product-click-target" data-product-id="${product.id}">
+        <!-- Image Container (Custom Aspect Ratio) -->
+        <div class="relative w-full aspect-custom-card overflow-hidden bg-neutral-100 border-b-2 border-black cursor-pointer product-click-target" data-product-id="${product.id}">
           <img 
             src="${primaryImage}" 
             alt="${product.name}" 
@@ -1335,6 +1828,76 @@
       }
     });
 
+    // Theme Switcher Triggers
+    document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
+    document.getElementById('mobile-theme-toggle-btn')?.addEventListener('click', toggleTheme);
+
+    // Language Dropdown Triggers
+    const langBtn = document.getElementById('lang-dropdown-btn');
+    const langMenu = document.getElementById('lang-dropdown-menu');
+
+    langBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langMenu?.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.lang-select-opt').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const lang = opt.dataset.lang;
+        if (lang) {
+          setLanguage(lang);
+          langMenu?.classList.add('hidden');
+        }
+      });
+    });
+
+    // Mobile Language Selector Buttons
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        if (lang) setLanguage(lang);
+      });
+    });
+
+    // Click outside to close language dropdown
+    document.addEventListener('click', (e) => {
+      if (!document.getElementById('lang-dropdown-wrapper')?.contains(e.target)) {
+        langMenu?.classList.add('hidden');
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Smooth Horizontal Carousel Left/Right Scroll Controls
+    // -------------------------------------------------------------------------
+    const smoothScrollElement = (elId, distance) => {
+      const el = document.getElementById(elId);
+      if (el) {
+        el.scrollBy({ left: distance, behavior: 'smooth' });
+      }
+    };
+
+    document.getElementById('products-scroll-left')?.addEventListener('click', () => {
+      smoothScrollElement('product-grid-container', -340);
+    });
+    document.getElementById('products-scroll-right')?.addEventListener('click', () => {
+      smoothScrollElement('product-grid-container', 340);
+    });
+
+    document.getElementById('lookbook-scroll-left')?.addEventListener('click', () => {
+      smoothScrollElement('lookbook-track', -340);
+    });
+    document.getElementById('lookbook-scroll-right')?.addEventListener('click', () => {
+      smoothScrollElement('lookbook-track', 340);
+    });
+
+    document.getElementById('reviews-scroll-left')?.addEventListener('click', () => {
+      smoothScrollElement('reviews-track', -340);
+    });
+    document.getElementById('reviews-scroll-right')?.addEventListener('click', () => {
+      smoothScrollElement('reviews-track', 340);
+    });
+
     // Escape Key Handler for All Modals
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -1344,6 +1907,7 @@
         closeTrackModal();
         closeSearchModal();
         closeSizeGuideModal();
+        langMenu?.classList.add('hidden');
       }
     });
   }
@@ -1351,7 +1915,15 @@
   // -------------------------------------------------------------------------
   // Initialization
   // -------------------------------------------------------------------------
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
+    // 1. Initialize Theme & Language immediately
+    applyTheme(state.theme);
+    applyLanguage(state.language);
+
+    // 2. Fetch & Hydrate Dynamic Storefront Settings from Database
+    await loadStoreSettings();
+
+    // 3. Initialize App Listeners & Components
     initializeEventListeners();
     updateWishlistBadge();
     loadProducts();

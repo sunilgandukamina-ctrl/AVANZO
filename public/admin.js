@@ -560,19 +560,232 @@
   }
 
   // -------------------------------------------------------------------------
-  // 9. Tab 6: Storefront Settings
+  // 9. Tab 6: No-Code Visual Customizer Studio
   // -------------------------------------------------------------------------
   async function loadSettingsForm() {
     const res = await adminFetch('/settings');
     if (res.success && res.data) {
       state.settings = res.data;
-      const marquee = document.getElementById('setting-marquee-text');
-      const thresh = document.getElementById('setting-shipping-threshold');
-      const vault = document.getElementById('setting-vault-status');
+      const s = res.data;
 
-      if (marquee) marquee.value = res.data.marquee_text || '';
-      if (thresh) thresh.value = res.data.free_shipping_threshold || '1999';
-      if (vault) vault.value = res.data.vault_status || 'OPEN';
+      // 1. Branding & Typography
+      setVal('setting-primary-color', s.primary_color || '#E11D2E');
+      setVal('setting-primary-color-text', s.primary_color || '#E11D2E');
+      setVal('setting-font-heading', s.font_heading || 'Anybody');
+      setVal('setting-font-body', s.font_body || 'Hanken Grotesk');
+
+      // 2. Hero & Banner
+      setVal('setting-marquee-text', s.marquee_text || '');
+      setVal('setting-hero-badge', s.hero_badge || 'DROP 01 ARCHIVES');
+      setVal('setting-hero-vault-qty', s.hero_vault_qty || 'LIMITED VAULT QUANTITY');
+      setVal('setting-hero-title-1', s.hero_title_1 || 'ENGINEERED');
+      setVal('setting-hero-title-2', s.hero_title_2 || 'FOR THE');
+      setVal('setting-hero-title-highlight', s.hero_title_highlight || 'UNCONVENTIONAL');
+      setVal('setting-hero-desc', s.hero_desc || '');
+      setVal('setting-hero-explore-btn', s.hero_explore_btn || 'EXPLORE THE DROP [ 9 PIECES ]');
+      setVal('setting-hero-lookbook-btn', s.hero_lookbook_btn || 'VIEW LOOKBOOK 📸');
+      setVal('setting-hero-stat1-num', s.hero_stat1_num || '14.5 OZ');
+      setVal('setting-hero-stat1-label', s.hero_stat1_label || 'Raw Selvedge Denim');
+      setVal('setting-hero-stat2-num', s.hero_stat2_num || '300+ GSM');
+      setVal('setting-hero-stat2-label', s.hero_stat2_label || 'Combed Cotton Terry');
+      setVal('setting-hero-stat3-num', s.hero_stat3_num || '48 HRS');
+      setVal('setting-hero-stat3-label', s.hero_stat3_label || 'Fast Dispatch');
+      setVal('setting-hero-image-url', s.hero_image_url || '/assets/images/shirt-front-model.jpg');
+      setVal('setting-hero-featured-name', s.hero_featured_name || '"NEW YORK / PARIS" ZIP OVERSHIRT');
+
+      // 3. Feature Toggles (Checkboxes)
+      setCheck('setting-show-marquee', s.show_marquee !== 'false');
+      setCheck('setting-show-hero', s.show_hero !== 'false');
+      setCheck('setting-show-usps', s.show_usps !== 'false');
+      setCheck('setting-show-filters', s.show_filters !== 'false');
+      setCheck('setting-show-lookbook', s.show_lookbook !== 'false');
+      setCheck('setting-show-reviews', s.show_reviews !== 'false');
+      setCheck('setting-show-newsletter', s.show_newsletter !== 'false');
+      setCheck('setting-show-tracking', s.show_tracking !== 'false');
+      setCheck('setting-show-wishlist', s.show_wishlist !== 'false');
+
+      // 4. Layout & Swipe
+      setVal('setting-product-layout', s.product_layout || 'hybrid');
+      setVal('setting-grid-columns-desktop', s.grid_columns_desktop || '3');
+      setVal('setting-card-aspect-ratio', s.card_aspect_ratio || '4/5');
+      setCheck('setting-enable-hover-swap', s.enable_hover_swap !== 'false');
+
+      // 5. USPs
+      for (let i = 1; i <= 4; i++) {
+        setVal(`setting-usp${i}-icon`, s[`usp${i}_icon`] || '');
+        setVal(`setting-usp${i}-title`, s[`usp${i}_title`] || '');
+        setVal(`setting-usp${i}-sub`, s[`usp${i}_sub`] || '');
+      }
+
+      // 6. Lookbook
+      setVal('setting-lookbook-badge', s.lookbook_badge || 'STREET EDITORIAL // TOKYO NIGHTS');
+      setVal('setting-lookbook-title', s.lookbook_title || 'THE ARCHIVE LOOKBOOK');
+      setVal('setting-lookbook-desc', s.lookbook_desc || '');
+      for (let i = 1; i <= 4; i++) {
+        setVal(`setting-lookbook${i}-img`, s[`lookbook${i}_img`] || '');
+        setVal(`setting-lookbook${i}-title`, s[`lookbook${i}_title`] || '');
+        setVal(`setting-lookbook${i}-id`, s[`lookbook${i}_id`] || '4');
+      }
+
+      // 7. Reviews
+      setVal('setting-reviews-badge', s.reviews_badge || '4.9/5 RATED BY 480+ CUSTOMERS');
+      setVal('setting-reviews-heading', s.reviews_heading || 'AUTHENTICATED STREET REPUTATION');
+      for (let i = 1; i <= 3; i++) {
+        setVal(`setting-review${i}-quote`, s[`review${i}_quote`] || '');
+        setVal(`setting-review${i}-author`, s[`review${i}_author`] || '');
+        setVal(`setting-review${i}-loc`, s[`review${i}_loc`] || '');
+      }
+
+      // 8. Footer & Rules
+      setVal('setting-newsletter-heading', s.newsletter_heading || 'NEVER MISS A LIMITED DROP');
+      setVal('setting-newsletter-code', s.newsletter_code || 'SYNDICATE200');
+      setVal('setting-footer-manifesto', s.footer_manifesto || '');
+      setVal('setting-shipping-threshold', s.free_shipping_threshold || '1999');
+      setVal('setting-vault-status', s.vault_status || 'OPEN');
+      setVal('setting-support-email', s.support_email || 'drop@avanzo.style');
+    }
+  }
+
+  function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.value = val;
+  }
+
+  function getVal(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function setCheck(id, bool) {
+    const el = document.getElementById(id);
+    if (el) el.checked = Boolean(bool);
+  }
+
+  function getCheck(id) {
+    const el = document.getElementById(id);
+    return el ? (el.checked ? 'true' : 'false') : 'true';
+  }
+
+  function switchCmsTab(tabName) {
+    document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+      if (btn.dataset.cmsTab === tabName) {
+        btn.className = 'cms-tab-btn px-4 py-2.5 bg-primary text-white border-2 border-primary transition-all flex items-center gap-1.5 flex-shrink-0';
+      } else {
+        btn.className = 'cms-tab-btn px-4 py-2.5 bg-neutral-900 text-neutral-400 hover:text-white border-2 border-neutral-800 transition-all flex items-center gap-1.5 flex-shrink-0';
+      }
+    });
+
+    document.querySelectorAll('.cms-panel-content').forEach(p => p.classList.add('hidden'));
+    const target = document.getElementById(`cms-panel-${tabName}`);
+    if (target) target.classList.remove('hidden');
+  }
+
+  async function saveStoreSettings() {
+    const payload = {
+      // Branding & Fonts
+      primary_color: getVal('setting-primary-color') || getVal('setting-primary-color-text') || '#E11D2E',
+      font_heading: getVal('setting-font-heading') || 'Anybody',
+      font_body: getVal('setting-font-body') || 'Hanken Grotesk',
+
+      // Hero
+      marquee_text: getVal('setting-marquee-text'),
+      hero_badge: getVal('setting-hero-badge'),
+      hero_vault_qty: getVal('setting-hero-vault-qty'),
+      hero_title_1: getVal('setting-hero-title-1'),
+      hero_title_2: getVal('setting-hero-title-2'),
+      hero_title_highlight: getVal('setting-hero-title-highlight'),
+      hero_desc: getVal('setting-hero-desc'),
+      hero_explore_btn: getVal('setting-hero-explore-btn'),
+      hero_lookbook_btn: getVal('setting-hero-lookbook-btn'),
+      hero_stat1_num: getVal('setting-hero-stat1-num'),
+      hero_stat1_label: getVal('setting-hero-stat1-label'),
+      hero_stat2_num: getVal('setting-hero-stat2-num'),
+      hero_stat2_label: getVal('setting-hero-stat2-label'),
+      hero_stat3_num: getVal('setting-hero-stat3-num'),
+      hero_stat3_label: getVal('setting-hero-stat3-label'),
+      hero_image_url: getVal('setting-hero-image-url'),
+      hero_featured_name: getVal('setting-hero-featured-name'),
+
+      // Toggles
+      show_marquee: getCheck('setting-show-marquee'),
+      show_hero: getCheck('setting-show-hero'),
+      show_usps: getCheck('setting-show-usps'),
+      show_filters: getCheck('setting-show-filters'),
+      show_lookbook: getCheck('setting-show-lookbook'),
+      show_reviews: getCheck('setting-show-reviews'),
+      show_newsletter: getCheck('setting-show-newsletter'),
+      show_tracking: getCheck('setting-show-tracking'),
+      show_wishlist: getCheck('setting-show-wishlist'),
+
+      // Layout & Swipe
+      product_layout: getVal('setting-product-layout'),
+      grid_columns_desktop: getVal('setting-grid-columns-desktop'),
+      card_aspect_ratio: getVal('setting-card-aspect-ratio'),
+      enable_hover_swap: getCheck('setting-enable-hover-swap'),
+
+      // USPs
+      usp1_icon: getVal('setting-usp1-icon'),
+      usp1_title: getVal('setting-usp1-title'),
+      usp1_sub: getVal('setting-usp1-sub'),
+      usp2_icon: getVal('setting-usp2-icon'),
+      usp2_title: getVal('setting-usp2-title'),
+      usp2_sub: getVal('setting-usp2-sub'),
+      usp3_icon: getVal('setting-usp3-icon'),
+      usp3_title: getVal('setting-usp3-title'),
+      usp3_sub: getVal('setting-usp3-sub'),
+      usp4_icon: getVal('setting-usp4-icon'),
+      usp4_title: getVal('setting-usp4-title'),
+      usp4_sub: getVal('setting-usp4-sub'),
+
+      // Lookbook
+      lookbook_badge: getVal('setting-lookbook-badge'),
+      lookbook_title: getVal('setting-lookbook-title'),
+      lookbook_desc: getVal('setting-lookbook-desc'),
+      lookbook1_img: getVal('setting-lookbook1-img'),
+      lookbook1_title: getVal('setting-lookbook1-title'),
+      lookbook1_id: getVal('setting-lookbook1-id'),
+      lookbook2_img: getVal('setting-lookbook2-img'),
+      lookbook2_title: getVal('setting-lookbook2-title'),
+      lookbook2_id: getVal('setting-lookbook2-id'),
+      lookbook3_img: getVal('setting-lookbook3-img'),
+      lookbook3_title: getVal('setting-lookbook3-title'),
+      lookbook3_id: getVal('setting-lookbook3-id'),
+      lookbook4_img: getVal('setting-lookbook4-img'),
+      lookbook4_title: getVal('setting-lookbook4-title'),
+      lookbook4_id: getVal('setting-lookbook4-id'),
+
+      // Reviews
+      reviews_badge: getVal('setting-reviews-badge'),
+      reviews_heading: getVal('setting-reviews-heading'),
+      review1_quote: getVal('setting-review1-quote'),
+      review1_author: getVal('setting-review1-author'),
+      review1_loc: getVal('setting-review1-loc'),
+      review2_quote: getVal('setting-review2-quote'),
+      review2_author: getVal('setting-review2-author'),
+      review2_loc: getVal('setting-review2-loc'),
+      review3_quote: getVal('setting-review3-quote'),
+      review3_author: getVal('setting-review3-author'),
+      review3_loc: getVal('setting-review3-loc'),
+
+      // Footer & Business Rules
+      newsletter_heading: getVal('setting-newsletter-heading'),
+      newsletter_code: getVal('setting-newsletter-code'),
+      footer_manifesto: getVal('setting-footer-manifesto'),
+      free_shipping_threshold: getVal('setting-shipping-threshold') || '1999',
+      vault_status: getVal('setting-vault-status') || 'OPEN',
+      support_email: getVal('setting-support-email') || 'drop@avanzo.style'
+    };
+
+    const res = await adminFetch('/settings', {
+      method: 'PUT',
+      body: JSON.stringify(payload)
+    });
+
+    if (res.success) {
+      showAdminToast('All Storefront Parameters & Styles Synchronized! ⚡', 'success');
+      state.settings = res.data;
+    } else {
+      showAdminToast(res.error || 'Failed to update settings', 'error');
     }
   }
 
@@ -602,8 +815,8 @@
     // Quick fill
     document.getElementById('quick-fill-pin-btn')?.addEventListener('click', () => {
       const input = document.getElementById('admin-pin-input');
-      if (input) input.value = 'avanzo2026';
-      handleLogin('avanzo2026');
+      if (input) input.value = 'absalejelljaoge';
+      handleLogin('absalejelljaoge');
     });
 
     // Logout
@@ -614,6 +827,37 @@
       tab.addEventListener('click', () => {
         const t = tab.dataset.tab;
         if (t) switchAdminTab(t);
+      });
+    });
+
+    // CMS Sub-Tabs
+    document.querySelectorAll('.cms-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.cmsTab;
+        if (tab) switchCmsTab(tab);
+      });
+    });
+
+    // Color picker & text input synchronization
+    const colorPicker = document.getElementById('setting-primary-color');
+    const colorText = document.getElementById('setting-primary-color-text');
+    colorPicker?.addEventListener('input', (e) => {
+      if (colorText) colorText.value = e.target.value.toUpperCase();
+    });
+    colorText?.addEventListener('input', (e) => {
+      if (colorPicker && e.target.value.startsWith('#') && e.target.value.length === 7) {
+        colorPicker.value = e.target.value;
+      }
+    });
+
+    // Color preset buttons
+    document.querySelectorAll('.color-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = btn.dataset.color;
+        if (c) {
+          if (colorPicker) colorPicker.value = c;
+          if (colorText) colorText.value = c;
+        }
       });
     });
 
@@ -713,20 +957,14 @@
     document.getElementById('export-subscribers-csv-btn')?.addEventListener('click', exportSubscribersCSV);
 
     // Save Store Settings Form
-    document.getElementById('store-settings-form')?.addEventListener('submit', async (e) => {
+    document.getElementById('store-settings-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
-      const marquee_text = document.getElementById('setting-marquee-text')?.value.trim();
-      const free_shipping_threshold = document.getElementById('setting-shipping-threshold')?.value.trim();
-      const vault_status = document.getElementById('setting-vault-status')?.value;
+      saveStoreSettings();
+    });
 
-      const res = await adminFetch('/settings', {
-        method: 'PUT',
-        body: JSON.stringify({ marquee_text, free_shipping_threshold, vault_status })
-      });
-
-      if (res.success) {
-        showAdminToast('Storefront parameters synchronized! ⚡', 'success');
-      }
+    // Top Save Button
+    document.getElementById('cms-save-top-btn')?.addEventListener('click', () => {
+      saveStoreSettings();
     });
 
     // Escape Key Handler for Modals

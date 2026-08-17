@@ -167,7 +167,7 @@ async function runTests() {
       const adminLogin = await request({
         path: '/api/admin/login',
         method: 'POST'
-      }, { pin: 'avanzo2026' });
+      }, { pin: 'absalejelljaoge' });
       assert(adminLogin.status === 200 && adminLogin.body.success && adminLogin.body.token, 'Admin security login works with key');
 
       // Stats
@@ -233,7 +233,10 @@ async function runTests() {
       });
       assert(deleteCoupon.status === 200 && deleteCoupon.body.success, 'Admin deactivated coupon');
 
-      // Storefront Settings
+      // Storefront Settings & Customizer
+      const getPublicSettings = await request({ path: '/api/settings', method: 'GET' });
+      assert(getPublicSettings.status === 200 && getPublicSettings.body.data.font_heading, 'Public retrieved storefront settings and fonts');
+
       const getSettings = await request({ path: '/api/admin/settings', method: 'GET' });
       assert(getSettings.status === 200 && getSettings.body.data.marquee_text, 'Admin retrieved storefront settings');
 
@@ -241,10 +244,17 @@ async function runTests() {
         path: '/api/admin/settings',
         method: 'PUT'
       }, {
+        primary_color: '#2D5BFF',
+        font_heading: 'Anybody',
+        product_layout: 'hybrid',
+        hero_title_highlight: 'UNCONVENTIONAL',
         free_shipping_threshold: '1999',
         vault_status: 'OPEN'
       });
-      assert(updateSettings.status === 200 && updateSettings.body.success, 'Admin updated live storefront parameters');
+      assert(updateSettings.status === 200 && updateSettings.body.success, 'Admin updated live storefront customizer parameters');
+
+      const verifyPublicSettings = await request({ path: '/api/settings', method: 'GET' });
+      assert(verifyPublicSettings.status === 200 && verifyPublicSettings.body.data.primary_color === '#2D5BFF', 'Public settings verified dynamic color synchronization');
 
       console.log(`\n======================================================`);
       console.log(`🎯 Test Summary: ${passed} passed, ${failed} failed.`);

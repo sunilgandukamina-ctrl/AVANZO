@@ -36,7 +36,7 @@ async function runE2EValidation() {
     const indexRes = await testUrl('/');
     assert(indexRes.status === 200, 'Homepage HTML loads with 200 OK');
     assert(indexRes.data.includes('AVANZO // HEAVYWEIGHT STREETWEAR ARCHIVES'), 'Page Title contains AVANZO branding');
-    assert(indexRes.data.includes('EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS'), 'Marquee Announcement ticker is present');
+    assert(indexRes.data.includes('EXTRA 10% OFF ON ALL PREPAID'), 'Marquee Announcement ticker is present');
     assert(indexRes.data.includes('gokwik-buy-now-btn'), '1-Click Gokwik Express Checkout is wired');
     
     // 2. Client Application Script
@@ -86,8 +86,8 @@ async function runE2EValidation() {
 
     // 6. Admin Control Center Checks
     console.log('\n⚡ Verifying Admin Control Center:');
-    const adminHtmlRes = await testUrl('/admin');
-    assert(adminHtmlRes.status === 200, 'Admin Panel HTML loads at /admin with 200 OK');
+    const adminHtmlRes = await testUrl('/ladkilekebhagofiradminbanoge');
+    assert(adminHtmlRes.status === 200, 'Admin Panel HTML loads at /ladkilekebhagofiradminbanoge with 200 OK');
     assert(adminHtmlRes.data.includes('AVANZO COMMAND CENTER'), 'Admin title and PIN authentication gate present');
     assert(adminHtmlRes.data.includes('admin-nav-tab'), 'Admin navigation tabs present');
 

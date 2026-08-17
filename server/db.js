@@ -91,7 +91,120 @@ function initDatabase() {
       );
     `);
 
-    // Insert default coupons and settings if empty
+    const defaultSiteConfig = {
+      marquee_text: '⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS // FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS > ₹1,999 // 🔥 DROP 01 LIVE: 14.5OZ RAW JAPANESE DENIM & 300 GSM TEES // CASH ON DELIVERY (COD) AVAILABLE // 7-DAY HASSLE-FREE SIZE EXCHANGES',
+      free_shipping_threshold: '1999',
+      vault_status: 'OPEN',
+      support_email: 'drop@avanzo.style',
+      support_phone: '+91 98765 43210',
+      support_hours: 'Mon-Sat 10:00 - 19:00 IST',
+
+      // Theme & Styling Studio
+      primary_color: '#E11D2E',
+      accent_yellow: '#FFD700',
+      font_heading: 'Anybody',
+      font_body: 'Hanken Grotesk',
+      default_mode: 'light',
+      border_style: 'brutalist-2px',
+
+      // Hero Section Studio
+      hero_badge: 'DROP 01 ARCHIVES',
+      hero_vault_qty: 'LIMITED VAULT QUANTITY',
+      hero_title_1: 'ENGINEERED',
+      hero_title_2: 'FOR THE',
+      hero_title_highlight: 'UNCONVENTIONAL',
+      hero_desc: '14.5oz Heavyweight Japanese Denim, 300+ GSM Custom Combed Organic Cotton, and aggressive boxy silhouettes. Designed for effortless stacking, raw movement, and pure street energy.',
+      hero_explore_btn: 'EXPLORE THE DROP [ 9 PIECES ]',
+      hero_lookbook_btn: 'VIEW LOOKBOOK 📸',
+      hero_stat1_num: '14.5 OZ',
+      hero_stat1_label: 'Raw Selvedge Denim',
+      hero_stat2_num: '300+ GSM',
+      hero_stat2_label: 'Combed Cotton Terry',
+      hero_stat3_num: '48 HRS',
+      hero_stat3_label: 'Fast Dispatch',
+      hero_featured_tag: 'FEATURED LOOK',
+      hero_featured_name: '"NEW YORK / PARIS" ZIP OVERSHIRT',
+      hero_featured_price: '₹1,899',
+      hero_featured_mrp: '₹3,499',
+      hero_featured_product_id: '4',
+      hero_image_url: '/assets/images/shirt-front-model.jpg',
+
+      // Feature Visibility Toggles
+      show_marquee: 'true',
+      show_hero: 'true',
+      show_usps: 'true',
+      show_filters: 'true',
+      show_lookbook: 'true',
+      show_reviews: 'true',
+      show_newsletter: 'true',
+      show_tracking: 'true',
+      show_wishlist: 'true',
+      show_sizeguide: 'true',
+
+      // Layout & Media Experience
+      product_layout: 'hybrid', // 'swipe', 'grid', 'hybrid'
+      card_aspect_ratio: '4/5', // '4/5', '1/1', '3/4'
+      enable_hover_swap: 'true',
+      grid_columns_desktop: '3',
+
+      // USPs Bar
+      usp1_icon: 'local_shipping',
+      usp1_title: 'FREE PAN-INDIA DELIVERY',
+      usp1_sub: 'On all orders above ₹1,999',
+      usp2_icon: 'verified',
+      usp2_title: '300+ GSM HEAVY FABRIC',
+      usp2_sub: '14.5oz Japanese denim & cotton',
+      usp3_icon: 'payments',
+      usp3_title: 'COD & INSTANT UPI',
+      usp3_sub: 'Extra 10% off on prepaid orders',
+      usp4_icon: 'sync_alt',
+      usp4_title: '7-DAY EASY EXCHANGES',
+      usp4_sub: 'Doorstep size pickup & exchange',
+
+      // Lookbook Section
+      lookbook_badge: 'STREET EDITORIAL // TOKYO NIGHTS',
+      lookbook_title: 'THE ARCHIVE LOOKBOOK',
+      lookbook_desc: 'Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.',
+      lookbook1_img: '/assets/images/shirt-front-model.jpg',
+      lookbook1_title: '"NEW YORK" ZIP OVERSHIRT + VINTAGE DENIM',
+      lookbook1_id: '4',
+      lookbook2_img: '/assets/images/shirt-back-paris.jpg',
+      lookbook2_title: '"PARIS" BACK STATEMENT PRINT',
+      lookbook2_id: '4',
+      lookbook3_img: '/assets/images/shirt-model-sitting.jpg',
+      lookbook3_title: 'SKY BLUE BAGGY SKATER DENIM POOLING',
+      lookbook3_id: '2',
+      lookbook4_img: '/assets/images/tee-dragon-flame.jpg',
+      lookbook4_title: '300 GSM DRAGON FLAME CONTRAST TEE',
+      lookbook4_id: '5',
+
+      // Customer Reviews
+      reviews_badge: '4.9/5 RATED BY 480+ CUSTOMERS',
+      reviews_heading: 'AUTHENTICATED STREET REPUTATION',
+      review1_quote: 'The weight of this Japanese denim is insane. The thigh whiskering looks straight out of an archive boutique. Fits baggy over my Dunk Lows exactly as pictured.',
+      review1_author: 'AARAV SHARMA',
+      review1_loc: 'Mumbai • Bought: Vintage Indigo Baggy (Size 32)',
+      review2_quote: 'The Dragon Flame Tee is thick! 300 GSM combed cotton feels super premium and the contrast red stitching on the shoulders is an absolute head-turner.',
+      review2_author: 'ROHAN VERMA',
+      review2_loc: 'Bengaluru • Bought: Dragon Flame Tee (Size XL)',
+      review3_quote: 'Got the NEW YORK zipper overshirt. The structured canvas and two-way zip make it the best layering piece I own. Dispatched in 24 hours too!',
+      review3_author: 'KABIR MEHTA',
+      review3_loc: 'Delhi NCR • Bought: Zipper Overshirt (Size L)',
+
+      // Newsletter Section
+      newsletter_badge: 'VIP SYNDICATE ACCESS',
+      newsletter_heading: 'NEVER MISS A LIMITED DROP',
+      newsletter_desc: 'Subscribe to secret archive releases, private restocks, and get an instant ₹200 DISCOUNT CODE on your first order.',
+      newsletter_discount: '200',
+      newsletter_code: 'SYNDICATE200',
+
+      // Footer & Branding
+      footer_manifesto: 'High-contrast brutalist streetwear conceived for the fearless generation. Engineered with 14.5oz raw Japanese denim, 300+ GSM terry cotton, and custom heavy hardware.',
+      footer_copyright: '© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.',
+      footer_tagline: 'DESIGNED FOR HIGH-FIDELITY STREET CULTURE.'
+    };
+
+    // Insert default coupons and settings
     const couponCount = db.prepare('SELECT COUNT(*) as count FROM coupons').get();
     if (!couponCount || couponCount.count === 0) {
       db.prepare("INSERT OR IGNORE INTO coupons (code, discount_type, discount_value, min_order, is_active) VALUES ('AVANZO10', 'percent', 10, 0, 1)").run();
@@ -100,12 +213,9 @@ function initDatabase() {
       db.prepare("INSERT OR IGNORE INTO coupons (code, discount_type, discount_value, min_order, is_active) VALUES ('SYNDICATE200', 'flat', 200, 999, 1)").run();
     }
 
-    const settingsCount = db.prepare('SELECT COUNT(*) as count FROM store_settings').get();
-    if (!settingsCount || settingsCount.count === 0) {
-      db.prepare("INSERT OR IGNORE INTO store_settings (key, value) VALUES ('marquee_text', '⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS // FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS > ₹1,999 // DROP 01 LIVE // CASH ON DELIVERY AVAILABLE // 7-DAY HASSLE-FREE SIZE EXCHANGES')").run();
-      db.prepare("INSERT OR IGNORE INTO store_settings (key, value) VALUES ('free_shipping_threshold', '1999')").run();
-      db.prepare("INSERT OR IGNORE INTO store_settings (key, value) VALUES ('vault_status', 'OPEN')").run();
-      db.prepare("INSERT OR IGNORE INTO store_settings (key, value) VALUES ('support_email', 'drop@avanzo.style')").run();
+    const insertSettingStmt = db.prepare('INSERT OR IGNORE INTO store_settings (key, value) VALUES (?, ?)');
+    for (const [k, v] of Object.entries(defaultSiteConfig)) {
+      insertSettingStmt.run(k, String(v));
     }
 
     const query = (sql, params = []) => {
@@ -243,6 +353,101 @@ function initDatabase() {
 }
 
 function initJsonStore() {
+  const defaultSiteConfig = {
+    marquee_text: '⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS // FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS > ₹1,999 // 🔥 DROP 01 LIVE: 14.5OZ RAW JAPANESE DENIM & 300 GSM TEES // CASH ON DELIVERY (COD) AVAILABLE // 7-DAY HASSLE-FREE SIZE EXCHANGES',
+    free_shipping_threshold: '1999',
+    vault_status: 'OPEN',
+    support_email: 'drop@avanzo.style',
+    support_phone: '+91 98765 43210',
+    support_hours: 'Mon-Sat 10:00 - 19:00 IST',
+    primary_color: '#E11D2E',
+    accent_yellow: '#FFD700',
+    font_heading: 'Anybody',
+    font_body: 'Hanken Grotesk',
+    default_mode: 'light',
+    border_style: 'brutalist-2px',
+    hero_badge: 'DROP 01 ARCHIVES',
+    hero_vault_qty: 'LIMITED VAULT QUANTITY',
+    hero_title_1: 'ENGINEERED',
+    hero_title_2: 'FOR THE',
+    hero_title_highlight: 'UNCONVENTIONAL',
+    hero_desc: '14.5oz Heavyweight Japanese Denim, 300+ GSM Custom Combed Organic Cotton, and aggressive boxy silhouettes. Designed for effortless stacking, raw movement, and pure street energy.',
+    hero_explore_btn: 'EXPLORE THE DROP [ 9 PIECES ]',
+    hero_lookbook_btn: 'VIEW LOOKBOOK 📸',
+    hero_stat1_num: '14.5 OZ',
+    hero_stat1_label: 'Raw Selvedge Denim',
+    hero_stat2_num: '300+ GSM',
+    hero_stat2_label: 'Combed Cotton Terry',
+    hero_stat3_num: '48 HRS',
+    hero_stat3_label: 'Fast Dispatch',
+    hero_featured_tag: 'FEATURED LOOK',
+    hero_featured_name: '"NEW YORK / PARIS" ZIP OVERSHIRT',
+    hero_featured_price: '₹1,899',
+    hero_featured_mrp: '₹3,499',
+    hero_featured_product_id: '4',
+    hero_image_url: '/assets/images/shirt-front-model.jpg',
+    show_marquee: 'true',
+    show_hero: 'true',
+    show_usps: 'true',
+    show_filters: 'true',
+    show_lookbook: 'true',
+    show_reviews: 'true',
+    show_newsletter: 'true',
+    show_tracking: 'true',
+    show_wishlist: 'true',
+    show_sizeguide: 'true',
+    product_layout: 'hybrid',
+    card_aspect_ratio: '4/5',
+    enable_hover_swap: 'true',
+    grid_columns_desktop: '3',
+    usp1_icon: 'local_shipping',
+    usp1_title: 'FREE PAN-INDIA DELIVERY',
+    usp1_sub: 'On all orders above ₹1,999',
+    usp2_icon: 'verified',
+    usp2_title: '300+ GSM HEAVY FABRIC',
+    usp2_sub: '14.5oz Japanese denim & cotton',
+    usp3_icon: 'payments',
+    usp3_title: 'COD & INSTANT UPI',
+    usp3_sub: 'Extra 10% off on prepaid orders',
+    usp4_icon: 'sync_alt',
+    usp4_title: '7-DAY EASY EXCHANGES',
+    usp4_sub: 'Doorstep size pickup & exchange',
+    lookbook_badge: 'STREET EDITORIAL // TOKYO NIGHTS',
+    lookbook_title: 'THE ARCHIVE LOOKBOOK',
+    lookbook_desc: 'Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.',
+    lookbook1_img: '/assets/images/shirt-front-model.jpg',
+    lookbook1_title: '"NEW YORK" ZIP OVERSHIRT + VINTAGE DENIM',
+    lookbook1_id: '4',
+    lookbook2_img: '/assets/images/shirt-back-paris.jpg',
+    lookbook2_title: '"PARIS" BACK STATEMENT PRINT',
+    lookbook2_id: '4',
+    lookbook3_img: '/assets/images/shirt-model-sitting.jpg',
+    lookbook3_title: 'SKY BLUE BAGGY SKATER DENIM POOLING',
+    lookbook3_id: '2',
+    lookbook4_img: '/assets/images/tee-dragon-flame.jpg',
+    lookbook4_title: '300 GSM DRAGON FLAME CONTRAST TEE',
+    lookbook4_id: '5',
+    reviews_badge: '4.9/5 RATED BY 480+ CUSTOMERS',
+    reviews_heading: 'AUTHENTICATED STREET REPUTATION',
+    review1_quote: 'The weight of this Japanese denim is insane. The thigh whiskering looks straight out of an archive boutique. Fits baggy over my Dunk Lows exactly as pictured.',
+    review1_author: 'AARAV SHARMA',
+    review1_loc: 'Mumbai • Bought: Vintage Indigo Baggy (Size 32)',
+    review2_quote: 'The Dragon Flame Tee is thick! 300 GSM combed cotton feels super premium and the contrast red stitching on the shoulders is an absolute head-turner.',
+    review2_author: 'ROHAN VERMA',
+    review2_loc: 'Bengaluru • Bought: Dragon Flame Tee (Size XL)',
+    review3_quote: 'Got the NEW YORK zipper overshirt. The structured canvas and two-way zip make it the best layering piece I own. Dispatched in 24 hours too!',
+    review3_author: 'KABIR MEHTA',
+    review3_loc: 'Delhi NCR • Bought: Zipper Overshirt (Size L)',
+    newsletter_badge: 'VIP SYNDICATE ACCESS',
+    newsletter_heading: 'NEVER MISS A LIMITED DROP',
+    newsletter_desc: 'Subscribe to secret archive releases, private restocks, and get an instant ₹200 DISCOUNT CODE on your first order.',
+    newsletter_discount: '200',
+    newsletter_code: 'SYNDICATE200',
+    footer_manifesto: 'High-contrast brutalist streetwear conceived for the fearless generation. Engineered with 14.5oz raw Japanese denim, 300+ GSM terry cotton, and custom heavy hardware.',
+    footer_copyright: '© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.',
+    footer_tagline: 'DESIGNED FOR HIGH-FIDELITY STREET CULTURE.'
+  };
+
   const defaultData = {
     products: [],
     cart_items: [],
@@ -255,12 +460,7 @@ function initJsonStore() {
       { code: 'FREESHIP', discount_type: 'shipping', discount_value: 0, min_order: 0, is_active: 1 },
       { code: 'SYNDICATE200', discount_type: 'flat', discount_value: 200, min_order: 999, is_active: 1 }
     ],
-    store_settings: {
-      marquee_text: '⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS // FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS > ₹1,999 // DROP 01 LIVE // CASH ON DELIVERY AVAILABLE // 7-DAY HASSLE-FREE SIZE EXCHANGES',
-      free_shipping_threshold: '1999',
-      vault_status: 'OPEN',
-      support_email: 'drop@avanzo.style'
-    }
+    store_settings: defaultSiteConfig
   };
 
   if (!fs.existsSync(JSON_DB_FILE)) {

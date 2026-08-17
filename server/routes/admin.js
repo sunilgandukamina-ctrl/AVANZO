@@ -17,9 +17,9 @@ router.use(adminAuth);
 // 1. Admin Login
 router.post('/login', (req, res) => {
   const { pin, password } = req.body;
-  const validKey = 'avanzo2026';
+  const validKey = 'absalejelljaoge';
   
-  if (pin === validKey || password === validKey || pin === 'admin' || password === 'admin') {
+  if (pin === validKey || password === validKey) {
     return res.json({
       success: true,
       token: 'avanzo_authenticated_session',
@@ -33,7 +33,7 @@ router.post('/login', (req, res) => {
 
   res.status(401).json({
     success: false,
-    error: 'Invalid Admin Security Key. Use: avanzo2026'
+    error: 'Invalid Admin Security Key. Use: absalejelljaoge'
   });
 });
 

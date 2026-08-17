@@ -6,10 +6,10 @@
   <title>AVANZO // HEAVYWEIGHT STREETWEAR ARCHIVES</title>
   <meta name="description" content="AVANZO — Premium High-Contrast Streetwear, 14.5oz Raw Japanese Baggy Denim, 300+ GSM Graphic Tees, Boxy Overshirts, and Exclusive Limited Drops."/>
   
-  <!-- Fonts -->
+  <!-- Google Fonts Library -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Archivo:wght@400;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Oswald:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
   <!-- Tailwind CSS -->
@@ -24,8 +24,8 @@
             "surface-dark": "#0D0D0D",
             "surface-gray": "#F6F6F6",
             "surface-card": "#FAFAFA",
-            "primary": "#E11D2E",
-            "primary-hover": "#C0001F",
+            "primary": "var(--primary, #E11D2E)",
+            "primary-hover": "var(--primary-hover, #C0001F)",
             "accent-yellow": "#FFD700",
             "accent-blue": "#2D5BFF",
             "border-subtle": "#E5E5E5",
@@ -35,8 +35,8 @@
             "gokwik-green": "#00A859"
           },
           fontFamily: {
-            "display": ["Anybody", "sans-serif"],
-            "body": ["Hanken Grotesk", "sans-serif"],
+            "display": ["var(--font-display, 'Anybody')", "sans-serif"],
+            "body": ["var(--font-body, 'Hanken Grotesk')", "sans-serif"],
             "mono": ["JetBrains Mono", "monospace"]
           },
           animation: {
@@ -61,6 +61,17 @@
   </script>
 
   <style>
+    :root {
+      --primary: #E11D2E;
+      --primary-hover: #C0001F;
+      --font-display: 'Anybody', sans-serif;
+      --font-body: 'Hanken Grotesk', sans-serif;
+      --aspect-card: 4 / 5;
+    }
+
+    .font-display { font-family: var(--font-display) !important; }
+    .font-body { font-family: var(--font-body) !important; }
+
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
       display: inline-block;
@@ -77,7 +88,7 @@
       box-shadow: 4px 4px 0px #111111;
     }
     .brutalist-shadow-red {
-      box-shadow: 5px 5px 0px #E11D2E;
+      box-shadow: 5px 5px 0px var(--primary);
     }
     .brutalist-shadow-yellow {
       box-shadow: 4px 4px 0px #FFD700;
@@ -91,7 +102,7 @@
     }
     .brutalist-shadow-red-hover:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 6px 6px 0px #E11D2E;
+      box-shadow: 6px 6px 0px var(--primary);
     }
     .duct-tape {
       background: #FFD700;
@@ -100,7 +111,7 @@
       box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
     }
     .duct-tape-red {
-      background: #E11D2E;
+      background: var(--primary);
       color: #FFFFFF;
       transform: rotate(1.5deg);
       box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
@@ -113,56 +124,200 @@
       background: linear-gradient(135deg, #000000 0%, #222222 100%);
       box-shadow: 0 4px 16px rgba(0,0,0,0.3);
     }
+
+    /* ------------------------------------------------------------------------- */
+    /* JNorss-Style Smooth Right-Swipe Horizontal Carousel Classes */
+    /* ------------------------------------------------------------------------- */
+    .swipe-carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      gap: 1.25rem;
+      padding-bottom: 1.25rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .swipe-carousel-track::-webkit-scrollbar {
+      height: 4px;
+    }
+    .swipe-carousel-track::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.06);
+    }
+    .swipe-carousel-track::-webkit-scrollbar-thumb {
+      background: var(--primary);
+    }
+    
+    /* Swipe Card Item with Right-Peek */
+    .swipe-product-item {
+      flex: 0 0 78%;
+      max-width: 82%;
+      scroll-snap-align: start;
+    }
+    @media (min-width: 640px) {
+      .swipe-product-item {
+        flex: 0 0 calc(50% - 0.75rem);
+        max-width: 50%;
+      }
+    }
+    @media (min-width: 1024px) {
+      .swipe-product-item {
+        flex: 0 0 calc(33.333% - 0.85rem);
+        max-width: 33.333%;
+      }
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F1F1F1; }
     ::-webkit-scrollbar-thumb { background: #111111; }
-    ::-webkit-scrollbar-thumb:hover { background: #E11D2E; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
     
     /* Noise texture overlay */
     .noise-bg {
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    .aspect-custom-card {
+      aspect-ratio: var(--aspect-card, 4 / 5);
     }
     .aspect-4-5 {
       aspect-ratio: 4 / 5;
     }
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ========================================================================= */
+    /* DARK THEME RULES (Ultra High-Contrast Brutalist Dark Mode) */
+    /* ========================================================================= */
+    html.dark, html.dark body {
+      background-color: #0A0A0A !important;
+      color: #F5F5F5 !important;
+      color-scheme: dark;
+    }
+    html.dark header {
+      background-color: rgba(13, 13, 13, 0.95) !important;
+      border-color: #2D2D2D !important;
+    }
+    html.dark header a,
+    html.dark header button {
+      color: #F5F5F5;
+    }
+    html.dark .bg-white {
+      background-color: #161616 !important;
+    }
+    html.dark .bg-surface-gray {
+      background-color: #121212 !important;
+    }
+    html.dark .bg-surface-card {
+      background-color: #171717 !important;
+    }
+    html.dark .bg-neutral-100 {
+      background-color: #222222 !important;
+    }
+    html.dark .text-black,
+    html.dark .text-text-main {
+      color: #F5F5F5 !important;
+    }
+    html.dark .text-text-muted,
+    html.dark .text-neutral-600,
+    html.dark .text-neutral-500 {
+      color: #A3A3A3 !important;
+    }
+    html.dark .border-black,
+    html.dark .border-border-bold {
+      border-color: #333333 !important;
+    }
+    html.dark .border-neutral-200,
+    html.dark .border-neutral-300,
+    html.dark .border-subtle {
+      border-color: #2A2A2A !important;
+    }
+    html.dark select,
+    html.dark input,
+    html.dark textarea {
+      background-color: #1c1c1c !important;
+      color: #F5F5F5 !important;
+      border-color: #383838 !important;
+    }
+    html.dark select option {
+      background-color: #1a1a1a;
+      color: #ffffff;
+    }
+    html.dark .brutalist-shadow {
+      box-shadow: 4px 4px 0px #000000, 0 0 0 1px #333333 !important;
+    }
+    html.dark .brutalist-shadow-hover:hover {
+      box-shadow: 6px 6px 0px #000000, 0 0 0 1px #444444 !important;
+    }
+    html.dark table thead {
+      background-color: #000000 !important;
+    }
+    html.dark table tbody tr {
+      border-color: #262626 !important;
+    }
+    html.dark table tbody td {
+      color: #E5E5E5 !important;
+    }
+    html.dark table tbody td.bg-neutral-100 {
+      background-color: #1F1F1F !important;
+    }
+    html.dark #cart-drawer,
+    html.dark #wishlist-drawer,
+    html.dark #pdp-modal-dialog,
+    html.dark #checkout-modal-dialog,
+    html.dark #track-order-dialog,
+    html.dark #search-modal-dialog,
+    html.dark #size-guide-modal-dialog {
+      background-color: #141414 !important;
+      border-color: #333333 !important;
+    }
+    html.dark #lang-dropdown-menu {
+      background-color: #181818 !important;
+      border-color: #3a3a3a !important;
+    }
+    html.dark .lang-select-opt {
+      color: #eeeeee !important;
+    }
+    html.dark .lang-select-opt:hover {
+      background-color: #E11D2E !important;
+      color: #ffffff !important;
+    }
   </style>
 </head>
-<body class="bg-background text-text-main font-body antialiased selection:bg-primary selection:text-white noise-bg">
+<body class="bg-background text-text-main font-body antialiased selection:bg-primary selection:text-white noise-bg transition-colors duration-200">
 
   <!-- ========================================================================= -->
   <!-- 1. TOP MARQUEE TICKER (Jnorss-Inspired) -->
   <!-- ========================================================================= -->
-  <div class="bg-black text-white text-xs font-mono font-bold uppercase tracking-wider py-2.5 overflow-hidden border-b-2 border-primary select-none z-50 sticky top-0">
-    <div class="flex whitespace-nowrap animate-marquee">
-      <span class="inline-flex items-center gap-6 mx-4">
-        <span class="text-accent-yellow">⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS</span>
+  <div id="announcement-bar" class="bg-black text-white text-xs font-mono font-bold uppercase tracking-wider py-2.5 overflow-hidden border-b-2 border-primary select-none z-50 sticky top-0">
+    <div id="top-marquee-content" class="flex whitespace-nowrap animate-marquee">
+      <span class="inline-flex items-center gap-6 mx-4 marquee-track-span">
+        <span class="text-accent-yellow" data-i18n="ticker_prepaid">⚡ EXTRA 10% OFF ON ALL PREPAID &amp; UPI ORDERS</span>
         <span class="text-primary font-black">//</span>
-        <span>FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
+        <span data-i18n="ticker_shipping">FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
         <span class="text-primary font-black">//</span>
-        <span class="text-accent-yellow">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM & 300 GSM TEES</span>
+        <span class="text-accent-yellow" data-i18n="ticker_drop">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM &amp; 300 GSM TEES</span>
         <span class="text-primary font-black">//</span>
-        <span>CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
+        <span data-i18n="ticker_cod">CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
         <span class="text-primary font-black">//</span>
-        <span class="text-accent-yellow">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
+        <span class="text-accent-yellow" data-i18n="ticker_dispatch">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
         <span class="text-primary font-black">//</span>
-        <span>7-DAY HASSLE-FREE SIZE EXCHANGES</span>
+        <span data-i18n="ticker_exchange">7-DAY HASSLE-FREE SIZE EXCHANGES</span>
         <span class="text-primary font-black">//</span>
       </span>
-      <span class="inline-flex items-center gap-6 mx-4">
-        <span class="text-accent-yellow">⚡ EXTRA 10% OFF ON ALL PREPAID & UPI ORDERS</span>
+      <span class="inline-flex items-center gap-6 mx-4 marquee-track-span">
+        <span class="text-accent-yellow" data-i18n="ticker_prepaid">⚡ EXTRA 10% OFF ON ALL PREPAID &amp; UPI ORDERS</span>
         <span class="text-primary font-black">//</span>
-        <span>FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
+        <span data-i18n="ticker_shipping">FREE EXPRESS SHIPPING ALL OVER INDIA ON ORDERS &gt; ₹1,999</span>
         <span class="text-primary font-black">//</span>
-        <span class="text-accent-yellow">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM & 300 GSM TEES</span>
+        <span class="text-accent-yellow" data-i18n="ticker_drop">🔥 DROP 01 LIVE: 14.5OZ JAPANESE RAW DENIM &amp; 300 GSM TEES</span>
         <span class="text-primary font-black">//</span>
-        <span>CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
+        <span data-i18n="ticker_cod">CASH ON DELIVERY (COD) AVAILABLE PAN-INDIA</span>
         <span class="text-primary font-black">//</span>
-        <span class="text-accent-yellow">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
+        <span class="text-accent-yellow" data-i18n="ticker_dispatch">📦 SAME DAY DISPATCH BEFORE 2:00 PM</span>
         <span class="text-primary font-black">//</span>
-        <span>7-DAY HASSLE-FREE SIZE EXCHANGES</span>
+        <span data-i18n="ticker_exchange">7-DAY HASSLE-FREE SIZE EXCHANGES</span>
         <span class="text-primary font-black">//</span>
       </span>
     </div>
@@ -171,7 +326,7 @@
   <!-- ========================================================================= -->
   <!-- 2. MAIN NAVIGATION HEADER -->
   <!-- ========================================================================= -->
-  <header class="sticky top-[38px] z-40 bg-white/95 backdrop-blur-md border-b-2 border-black">
+  <header class="sticky top-[38px] z-40 bg-white/95 backdrop-blur-md border-b-2 border-black transition-colors duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
         
@@ -181,12 +336,12 @@
             <span class="material-symbols-outlined text-2xl">menu</span>
           </button>
           
-          <nav class="hidden lg:flex items-center gap-8 font-mono text-xs font-black uppercase tracking-widest">
-            <a href="#catalog-section" data-category="ALL" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">ALL DROPS</a>
-            <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">BAGGY JEANS</a>
-            <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">GRAPHIC TEES</a>
-            <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">OVERSHIRTS</a>
-            <a href="#lookbook-section" class="text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary">LOOKBOOK</a>
+          <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-mono text-xs font-black uppercase tracking-widest">
+            <a href="#catalog-section" data-category="ALL" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary" data-i18n="nav_all_drops">ALL DROPS</a>
+            <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary" data-i18n="nav_jeans">BAGGY JEANS</a>
+            <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary" data-i18n="nav_tees">GRAPHIC TEES</a>
+            <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary" data-i18n="nav_overshirts">OVERSHIRTS</a>
+            <a href="#lookbook-section" id="nav-lookbook-link" class="text-black hover:text-primary transition-colors py-2 border-b-2 border-transparent hover:border-primary" data-i18n="nav_lookbook">LOOKBOOK</a>
           </nav>
         </div>
 
@@ -196,36 +351,65 @@
             <span class="font-display font-black text-2xl sm:text-3xl md:text-4xl tracking-tighter text-black group-hover:text-primary transition-colors leading-none">
               AVANZO
             </span>
-            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.3em] font-extrabold text-primary uppercase mt-0.5">
+            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.3em] font-extrabold text-primary uppercase mt-0.5" data-i18n="brand_tagline">
               // ARCHIVE 2026
             </span>
           </a>
         </div>
 
-        <!-- Right: Search, Track Order, Wishlist, Cart Drawer -->
-        <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Right: Theme, Language, Search, Track Order, Wishlist, Cart Drawer -->
+        <div class="flex items-center gap-1.5 sm:gap-3">
+
+          <!-- Language Selector Dropdown -->
+          <div class="relative" id="lang-dropdown-wrapper">
+            <button id="lang-dropdown-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-surface-gray border border-black font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white transition-all brutalist-shadow-hover" title="Select Language / भाषा चुनें">
+              <span>🌐</span>
+              <span id="current-lang-label">EN</span>
+              <span class="material-symbols-outlined text-sm">expand_more</span>
+            </button>
+            <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-2 w-44 bg-white border-2 border-black brutalist-shadow z-50 py-1">
+              <button data-lang="en" class="lang-select-opt w-full text-left px-3 py-2 font-mono text-xs font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-between">
+                <span>🇺🇸 ENGLISH</span>
+                <span id="lang-check-en" class="lang-check text-xs font-black">✓</span>
+              </button>
+              <button data-lang="hi" class="lang-select-opt w-full text-left px-3 py-2 font-mono text-xs font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-between border-t border-neutral-200">
+                <span>🇮🇳 हिन्दी (HINDI)</span>
+                <span id="lang-check-hi" class="lang-check text-xs font-black hidden">✓</span>
+              </button>
+              <button data-lang="hn" class="lang-select-opt w-full text-left px-3 py-2 font-mono text-xs font-bold hover:bg-primary hover:text-white transition-colors flex items-center justify-between border-t border-neutral-200">
+                <span>🔥 HINGLISH</span>
+                <span id="lang-check-hn" class="lang-check text-xs font-black hidden">✓</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Theme Toggle Switcher (Dark / Light) -->
+          <button id="theme-toggle-btn" class="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 bg-surface-gray border border-black font-mono text-[11px] font-black uppercase hover:bg-black hover:text-white transition-all brutalist-shadow-hover" title="Toggle Theme (Dark / White)">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-text" class="hidden md:inline-block" data-i18n="theme_dark_btn">DARK</span>
+          </button>
+
           <!-- Search Trigger Button -->
-          <button id="search-modal-trigger" class="p-2 text-black hover:text-primary transition-colors flex items-center gap-1.5 focus:outline-none" title="Search Vault">
-            <span class="material-symbols-outlined text-2xl">search</span>
-            <span class="hidden xl:inline-block font-mono text-xs font-bold uppercase">SEARCH</span>
+          <button id="search-modal-trigger" class="p-1.5 sm:p-2 text-black hover:text-primary transition-colors flex items-center gap-1 focus:outline-none" title="Search Vault">
+            <span class="material-symbols-outlined text-xl sm:text-2xl">search</span>
           </button>
 
           <!-- Track Order Link/Button -->
-          <button id="track-order-trigger" class="hidden sm:flex items-center gap-1 px-3 py-1.5 bg-surface-gray border border-black font-mono text-[11px] font-bold uppercase hover:bg-black hover:text-white transition-all brutalist-shadow-hover" title="Track Live Order">
+          <button id="track-order-trigger" class="hidden sm:flex items-center gap-1 px-2.5 sm:px-3 py-1.5 bg-surface-gray border border-black font-mono text-[11px] font-bold uppercase hover:bg-black hover:text-white transition-all brutalist-shadow-hover" title="Track Live Order">
             <span class="material-symbols-outlined text-sm text-primary">local_shipping</span>
-            <span>TRACK ORDER</span>
+            <span data-i18n="nav_track_order">TRACK ORDER</span>
           </button>
 
           <!-- Wishlist Trigger -->
-          <button id="wishlist-drawer-trigger" class="relative p-2 text-black hover:text-primary transition-colors focus:outline-none" title="Wishlist">
-            <span class="material-symbols-outlined text-2xl">favorite</span>
-            <span id="wishlist-badge" class="absolute top-1 right-1 bg-primary text-white text-[10px] font-mono font-bold rounded-full h-4 w-4 flex items-center justify-center scale-0 transition-transform">0</span>
+          <button id="wishlist-drawer-trigger" class="relative p-1.5 sm:p-2 text-black hover:text-primary transition-colors focus:outline-none" title="Wishlist">
+            <span class="material-symbols-outlined text-xl sm:text-2xl">favorite</span>
+            <span id="wishlist-badge" class="absolute top-0.5 right-0.5 bg-primary text-white text-[10px] font-mono font-bold rounded-full h-4 w-4 flex items-center justify-center scale-0 transition-transform">0</span>
           </button>
 
           <!-- Cart Drawer Trigger Button -->
-          <button id="cart-drawer-trigger" class="relative flex items-center gap-2 bg-black text-white px-3.5 sm:px-5 py-2 font-mono text-xs font-black uppercase tracking-wider hover:bg-primary transition-all brutalist-shadow-hover focus:outline-none">
-            <span class="material-symbols-outlined text-xl">shopping_bag</span>
-            <span class="hidden xs:inline-block">CART</span>
+          <button id="cart-drawer-trigger" class="relative flex items-center gap-1.5 sm:gap-2 bg-black text-white px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-xs font-black uppercase tracking-wider hover:bg-primary transition-all brutalist-shadow-hover focus:outline-none">
+            <span class="material-symbols-outlined text-lg sm:text-xl">shopping_bag</span>
+            <span class="hidden xs:inline-block" data-i18n="nav_cart">CART</span>
             <span id="header-cart-count" class="bg-primary text-white font-mono px-1.5 py-0.5 text-[10px] font-black border border-white">0</span>
           </button>
         </div>
@@ -235,14 +419,28 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu-drawer" class="hidden lg:hidden bg-black text-white border-b-2 border-primary px-6 py-6 transition-all duration-300">
-      <div class="flex flex-col gap-4 font-mono text-sm font-black uppercase tracking-widest">
-        <a href="#catalog-section" data-category="ALL" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">⚡ ALL DROPS</a>
-        <a href="#catalog-section" data-category="JEANS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">👖 BAGGY JEANS</a>
-        <a href="#catalog-section" data-category="T-SHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">👕 GRAPHIC TEES</a>
-        <a href="#catalog-section" data-category="OVERSHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">🧥 OVERSHIRTS</a>
-        <a href="#lookbook-section" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800">📸 LOOKBOOK ARCHIVES</a>
+      
+      <!-- Mobile Theme & Language Controls Row -->
+      <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-neutral-800">
+        <div class="flex items-center gap-1">
+          <button data-lang="en" class="mobile-lang-btn px-2.5 py-1 text-xs font-mono font-black border border-neutral-700 bg-primary text-white">EN</button>
+          <button data-lang="hi" class="mobile-lang-btn px-2.5 py-1 text-xs font-mono font-black border border-neutral-700 bg-neutral-900 text-neutral-300">हिन्दी</button>
+          <button data-lang="hn" class="mobile-lang-btn px-2.5 py-1 text-xs font-mono font-black border border-neutral-700 bg-neutral-900 text-neutral-300">HN</button>
+        </div>
+        <button id="mobile-theme-toggle-btn" class="flex items-center gap-1.5 px-3 py-1 bg-neutral-900 border border-neutral-700 text-xs font-mono font-bold text-accent-yellow">
+          <span id="mobile-theme-icon">🌙</span>
+          <span id="mobile-theme-text" data-i18n="theme_dark_btn">DARK</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-3 font-mono text-sm font-black uppercase tracking-widest">
+        <a href="#catalog-section" data-category="ALL" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800" data-i18n="nav_all_drops">⚡ ALL DROPS</a>
+        <a href="#catalog-section" data-category="JEANS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800" data-i18n="nav_jeans">👖 BAGGY JEANS</a>
+        <a href="#catalog-section" data-category="T-SHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800" data-i18n="nav_tees">👕 GRAPHIC TEES</a>
+        <a href="#catalog-section" data-category="OVERSHIRTS" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800" data-i18n="nav_overshirts">🧥 OVERSHIRTS</a>
+        <a href="#lookbook-section" id="mobile-lookbook-link" class="mobile-nav-link text-white hover:text-accent-yellow py-2 border-b border-neutral-800" data-i18n="nav_lookbook">📸 LOOKBOOK ARCHIVES</a>
         <button id="mobile-track-btn" class="text-left text-accent-yellow hover:text-white py-2 flex items-center gap-2">
-          <span class="material-symbols-outlined text-lg">local_shipping</span> TRACK YOUR ORDER
+          <span class="material-symbols-outlined text-lg">local_shipping</span> <span data-i18n="nav_track_order">TRACK YOUR ORDER</span>
         </button>
       </div>
     </div>
@@ -251,37 +449,37 @@
   <!-- ========================================================================= -->
   <!-- 3. HERO EDITORIAL SHOWCASE (Jnorss-Inspired) -->
   <!-- ========================================================================= -->
-  <section class="relative bg-surface-dark text-white overflow-hidden border-b-2 border-black">
+  <section id="hero-section" class="relative bg-surface-dark text-white overflow-hidden border-b-2 border-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
         <!-- Hero Text & CTAs -->
         <div class="lg:col-span-7 flex flex-col z-10">
           <div class="flex flex-wrap items-center gap-3 mb-4">
-            <span class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest">
+            <span id="hero-badge-el" class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest" data-i18n="hero_drop_badge">
               DROP 01 ARCHIVES
             </span>
-            <span class="bg-neutral-800 text-neutral-300 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider border border-neutral-700">
+            <span id="hero-vault-qty-el" class="bg-neutral-800 text-neutral-300 px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider border border-neutral-700" data-i18n="hero_vault_qty">
               LIMITED VAULT QUANTITY
             </span>
           </div>
 
           <h1 class="font-display font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tighter uppercase leading-[0.95] mb-6">
-            ENGINEERED<br/>
-            FOR THE<br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-400 to-accent-yellow">UNCONVENTIONAL</span>
+            <span id="hero-title-1-el" data-i18n="hero_title_1">ENGINEERED</span><br/>
+            <span id="hero-title-2-el" data-i18n="hero_title_2">FOR THE</span><br/>
+            <span id="hero-title-highlight-el" class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-red-400 to-accent-yellow" data-i18n="hero_title_highlight">UNCONVENTIONAL</span>
           </h1>
 
-          <p class="font-body text-neutral-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed mb-8">
+          <p id="hero-desc-el" class="font-body text-neutral-300 text-base sm:text-lg max-w-xl font-normal leading-relaxed mb-8" data-i18n="hero_desc">
             14.5oz Heavyweight Japanese Denim, 300+ GSM Custom Combed Organic Cotton, and aggressive boxy silhouettes. Designed for effortless stacking, raw movement, and pure street energy.
           </p>
 
           <!-- CTAs -->
           <div class="flex flex-wrap items-center gap-4">
-            <a href="#catalog-section" class="bg-primary text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-all brutalist-shadow-yellow text-center flex-1 sm:flex-none">
+            <a id="hero-explore-btn-el" href="#catalog-section" class="bg-primary text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-white hover:bg-white hover:text-black transition-all brutalist-shadow-yellow text-center flex-1 sm:flex-none" data-i18n="hero_explore_btn">
               EXPLORE THE DROP [ 9 PIECES ]
             </a>
-            <a href="#lookbook-section" class="bg-transparent text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-neutral-600 hover:border-white transition-all text-center flex-1 sm:flex-none">
+            <a id="hero-lookbook-btn-el" href="#lookbook-section" class="bg-transparent text-white font-mono text-xs sm:text-sm font-black uppercase tracking-wider px-8 py-4 border-2 border-neutral-600 hover:border-white transition-all text-center flex-1 sm:flex-none" data-i18n="hero_lookbook_btn">
               VIEW LOOKBOOK 📸
             </a>
           </div>
@@ -289,16 +487,16 @@
           <!-- Hero Ticker Stats -->
           <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-neutral-800 font-mono text-xs text-neutral-400">
             <div>
-              <span class="block text-white font-display font-black text-xl sm:text-2xl text-primary">14.5 OZ</span>
-              <span>Raw Selvedge Denim</span>
+              <span id="hero-stat1-num-el" class="block text-white font-display font-black text-xl sm:text-2xl text-primary">14.5 OZ</span>
+              <span id="hero-stat1-label-el" data-i18n="hero_stat1">Raw Selvedge Denim</span>
             </div>
             <div>
-              <span class="block text-white font-display font-black text-xl sm:text-2xl text-accent-yellow">300+ GSM</span>
-              <span>Combed Cotton Terry</span>
+              <span id="hero-stat2-num-el" class="block text-white font-display font-black text-xl sm:text-2xl text-accent-yellow">300+ GSM</span>
+              <span id="hero-stat2-label-el" data-i18n="hero_stat2">Combed Cotton Terry</span>
             </div>
             <div>
-              <span class="block text-white font-display font-black text-xl sm:text-2xl text-white">48 HRS</span>
-              <span>Fast Dispatch</span>
+              <span id="hero-stat3-num-el" class="block text-white font-display font-black text-xl sm:text-2xl text-white">48 HRS</span>
+              <span id="hero-stat3-label-el" data-i18n="hero_stat3">Fast Dispatch</span>
             </div>
           </div>
         </div>
@@ -307,6 +505,7 @@
         <div class="lg:col-span-5 relative">
           <div class="relative mx-auto max-w-md lg:max-w-none border-4 border-black brutalist-shadow-red overflow-hidden bg-neutral-900 aspect-4-5 group">
             <img 
+              id="hero-main-image-el"
               src="/assets/images/shirt-front-model.jpg" 
               alt="AVANZO Streetwear Lookbook Model Shoot" 
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
@@ -315,11 +514,11 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-6">
               <div class="flex items-center justify-between">
                 <div>
-                  <span class="duct-tape px-2 py-0.5 font-mono text-[10px] font-black uppercase">FEATURED LOOK</span>
-                  <p class="font-display font-black text-lg text-white uppercase mt-1">"NEW YORK / PARIS" ZIP OVERSHIRT</p>
-                  <p class="font-mono text-xs text-accent-yellow font-bold">₹1,899 <span class="line-through text-neutral-400 font-normal">₹3,499</span></p>
+                  <span id="hero-featured-tag-el" class="duct-tape px-2 py-0.5 font-mono text-[10px] font-black uppercase" data-i18n="hero_featured_tag">FEATURED LOOK</span>
+                  <p id="hero-featured-name-el" class="font-display font-black text-lg text-white uppercase mt-1">"NEW YORK / PARIS" ZIP OVERSHIRT</p>
+                  <p class="font-mono text-xs text-accent-yellow font-bold"><span id="hero-featured-price-el">₹1,899</span> <span id="hero-featured-mrp-el" class="line-through text-neutral-400 font-normal">₹3,499</span></p>
                 </div>
-                <button data-product-id="4" class="quick-view-btn bg-white text-black p-3 font-mono font-black text-xs uppercase hover:bg-primary hover:text-white transition-colors brutalist-shadow">
+                <button id="hero-view-fit-btn-el" data-product-id="4" class="quick-view-btn bg-white text-black p-3 font-mono font-black text-xs uppercase hover:bg-primary hover:text-white transition-colors brutalist-shadow" data-i18n="hero_view_fit_btn">
                   VIEW FIT
                 </button>
               </div>
@@ -334,47 +533,47 @@
   <!-- ========================================================================= -->
   <!-- 4. BRAND USPs BAR (Jnorss Style) -->
   <!-- ========================================================================= -->
-  <section class="bg-surface-gray border-b-2 border-black py-6">
+  <section id="usps-section" class="bg-surface-gray border-b-2 border-black py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div id="usps-container" class="grid grid-cols-2 md:grid-cols-4 gap-6">
         
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
-            <span class="material-symbols-outlined text-xl text-accent-yellow">local_shipping</span>
+            <span id="usp1-icon-el" class="material-symbols-outlined text-xl text-accent-yellow">local_shipping</span>
           </div>
           <div>
-            <h4 class="font-mono font-black text-xs uppercase">FREE PAN-INDIA DELIVERY</h4>
-            <p class="text-[11px] text-text-muted">On all orders above ₹1,999</p>
+            <h4 id="usp1-title-el" class="font-mono font-black text-xs uppercase" data-i18n="usp_shipping_title">FREE PAN-INDIA DELIVERY</h4>
+            <p id="usp1-sub-el" class="text-[11px] text-text-muted" data-i18n="usp_shipping_sub">On all orders above ₹1,999</p>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
-            <span class="material-symbols-outlined text-xl text-primary">verified</span>
+            <span id="usp2-icon-el" class="material-symbols-outlined text-xl text-primary">verified</span>
           </div>
           <div>
-            <h4 class="font-mono font-black text-xs uppercase">300+ GSM HEAVY FABRIC</h4>
-            <p class="text-[11px] text-text-muted">14.5oz Japanese denim & cotton</p>
+            <h4 id="usp2-title-el" class="font-mono font-black text-xs uppercase" data-i18n="usp_fabric_title">300+ GSM HEAVY FABRIC</h4>
+            <p id="usp2-sub-el" class="text-[11px] text-text-muted" data-i18n="usp_fabric_sub">14.5oz Japanese denim & cotton</p>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
-            <span class="material-symbols-outlined text-xl text-accent-yellow">payments</span>
+            <span id="usp3-icon-el" class="material-symbols-outlined text-xl text-accent-yellow">payments</span>
           </div>
           <div>
-            <h4 class="font-mono font-black text-xs uppercase">COD & INSTANT UPI</h4>
-            <p class="text-[11px] text-text-muted">Extra 10% off on prepaid orders</p>
+            <h4 id="usp3-title-el" class="font-mono font-black text-xs uppercase" data-i18n="usp_payment_title">COD & INSTANT UPI</h4>
+            <p id="usp3-sub-el" class="text-[11px] text-text-muted" data-i18n="usp_payment_sub">Extra 10% off on prepaid orders</p>
           </div>
         </div>
 
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 bg-black text-white flex items-center justify-center border border-black flex-shrink-0">
-            <span class="material-symbols-outlined text-xl text-primary">sync_alt</span>
+            <span id="usp4-icon-el" class="material-symbols-outlined text-xl text-primary">sync_alt</span>
           </div>
           <div>
-            <h4 class="font-mono font-black text-xs uppercase">7-DAY EASY EXCHANGES</h4>
-            <p class="text-[11px] text-text-muted">Doorstep size pickup & exchange</p>
+            <h4 id="usp4-title-el" class="font-mono font-black text-xs uppercase" data-i18n="usp_exchange_title">7-DAY EASY EXCHANGES</h4>
+            <p id="usp4-sub-el" class="text-[11px] text-text-muted" data-i18n="usp_exchange_sub">Doorstep size pickup & exchange</p>
           </div>
         </div>
 
@@ -393,13 +592,22 @@
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="w-2.5 h-2.5 bg-primary animate-ping inline-block"></span>
-            <span class="font-mono text-xs font-black uppercase tracking-widest text-primary">CURRENT DROP ARCHIVES</span>
+            <span class="font-mono text-xs font-black uppercase tracking-widest text-primary" data-i18n="cat_badge">CURRENT DROP ARCHIVES</span>
           </div>
-          <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tighter uppercase">
+          <h2 class="font-display font-black text-3xl sm:text-5xl tracking-tighter uppercase" data-i18n="cat_heading">
             THE VAULT COLLECTION
           </h2>
         </div>
         <div class="flex items-center gap-3">
+          <!-- Desktop Carousel Navigation Buttons -->
+          <div id="products-carousel-nav" class="flex items-center gap-2 mr-2">
+            <button id="products-scroll-left" class="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors brutalist-shadow" title="Scroll Left / पीछे स्वाइप करें">
+              <span class="material-symbols-outlined text-lg">arrow_back</span>
+            </button>
+            <button id="products-scroll-right" class="w-9 h-9 bg-black text-white border-2 border-black flex items-center justify-center hover:bg-primary transition-colors brutalist-shadow" title="Scroll Right / आगे स्वाइप करें">
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+          </div>
           <span id="catalog-item-count" class="font-mono text-xs font-bold uppercase bg-black text-white px-3 py-1.5 border border-black">
             [ 9 SPECIMENS DETECTED ]
           </span>
@@ -407,20 +615,20 @@
       </div>
 
       <!-- Category Navigation Pills & Filters Toolbar -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
+      <div id="catalog-filters-toolbar" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
         
-        <!-- Category Buttons -->
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold uppercase">
-          <button data-cat="ALL" class="category-filter-btn px-4 py-2.5 bg-black text-white border-2 border-black transition-all brutalist-shadow">
+        <!-- Category Buttons (Swipeable on mobile) -->
+        <div id="category-pill-container" class="flex items-center gap-2 font-mono text-xs font-bold uppercase overflow-x-auto pb-2 sm:pb-0 hide-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+          <button data-cat="ALL" class="category-filter-btn px-4 py-2.5 bg-black text-white border-2 border-black transition-all brutalist-shadow flex-shrink-0" data-i18n="filter_all">
             ALL [9]
           </button>
-          <button data-cat="JEANS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+          <button data-cat="JEANS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all flex-shrink-0" data-i18n="filter_jeans">
             BAGGY JEANS [3]
           </button>
-          <button data-cat="T-SHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+          <button data-cat="T-SHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all flex-shrink-0" data-i18n="filter_tees">
             GRAPHIC TEES [5]
           </button>
-          <button data-cat="OVERSHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
+          <button data-cat="OVERSHIRTS" class="category-filter-btn px-4 py-2.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all flex-shrink-0" data-i18n="filter_overshirts">
             OVERSHIRTS [1]
           </button>
         </div>
@@ -430,35 +638,35 @@
           <!-- Wash Filter -->
           <div class="relative">
             <select id="wash-filter-select" class="font-mono text-xs font-bold uppercase bg-white border-2 border-black px-3 py-2 pr-8 focus:outline-none focus:border-primary">
-              <option value="">FILTER BY WASH (ALL)</option>
-              <option value="Vintage">VINTAGE WHISKERED</option>
-              <option value="Sky Blue">SKY BLUE STONE</option>
-              <option value="Olive">MINERAL OLIVE</option>
-              <option value="Black">DEEP CARBON BLACK</option>
-              <option value="Cream">RAW ECRU CREAM</option>
-              <option value="Red">RACER RED</option>
+              <option value="" data-i18n="opt_wash_all">FILTER BY WASH (ALL)</option>
+              <option value="Vintage" data-i18n="opt_wash_vintage">VINTAGE WHISKERED</option>
+              <option value="Sky Blue" data-i18n="opt_wash_skyblue">SKY BLUE STONE</option>
+              <option value="Olive" data-i18n="opt_wash_olive">MINERAL OLIVE</option>
+              <option value="Black" data-i18n="opt_wash_black">DEEP CARBON BLACK</option>
+              <option value="Cream" data-i18n="opt_wash_cream">RAW ECRU CREAM</option>
+              <option value="Red" data-i18n="opt_wash_red">RACER RED</option>
             </select>
           </div>
 
           <!-- Sort Select -->
           <div class="relative">
             <select id="sort-select" class="font-mono text-xs font-bold uppercase bg-white border-2 border-black px-3 py-2 pr-8 focus:outline-none focus:border-primary">
-              <option value="newest">SORT: NEWEST FIRST</option>
-              <option value="price-asc">PRICE: LOW TO HIGH</option>
-              <option value="price-desc">PRICE: HIGH TO LOW</option>
-              <option value="rating">HIGHEST RATED (5★)</option>
+              <option value="newest" data-i18n="opt_sort_newest">SORT: NEWEST FIRST</option>
+              <option value="price-asc" data-i18n="opt_sort_low">PRICE: LOW TO HIGH</option>
+              <option value="price-desc" data-i18n="opt_sort_high">PRICE: HIGH TO LOW</option>
+              <option value="rating" data-i18n="opt_sort_rating">HIGHEST RATED (5★)</option>
             </select>
           </div>
         </div>
 
       </div>
 
-      <!-- Dynamic Product Grid Container -->
+      <!-- Dynamic Product Grid / Swipe Carousel Container -->
       <div id="product-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         <!-- Products dynamically rendered here by app.js -->
         <div class="col-span-full py-20 text-center">
           <span class="inline-block animate-spin text-4xl text-primary font-mono font-black mb-3">⚙</span>
-          <p class="font-mono text-xs font-bold uppercase text-text-muted">INITIALIZING VAULT ARCHIVES...</p>
+          <p class="font-mono text-xs font-bold uppercase text-text-muted" data-i18n="catalog_init">INITIALIZING VAULT ARCHIVES...</p>
         </div>
       </div>
 
@@ -473,64 +681,74 @@
       
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 border-b border-neutral-800 pb-8">
         <div>
-          <span class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest">
+          <span id="lookbook-badge-el" class="duct-tape-red px-3 py-1 font-mono text-xs font-black uppercase tracking-widest" data-i18n="lb_badge">
             STREET EDITORIAL // TOKYO NIGHTS
           </span>
-          <h2 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase mt-3">
+          <h2 id="lookbook-title-el" class="font-display font-black text-3xl sm:text-5xl lg:text-6xl tracking-tighter uppercase mt-3" data-i18n="lb_heading">
             THE ARCHIVE LOOKBOOK
           </h2>
         </div>
-        <p class="font-body text-neutral-400 text-sm sm:text-base max-w-md">
-          Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.
-        </p>
+        <div class="flex items-center gap-4">
+          <p id="lookbook-desc-el" class="font-body text-neutral-400 text-sm sm:text-base max-w-md" data-i18n="lb_desc">
+            Captured raw in Tokyo backstreets. Unstructured drapes, extreme stacking over sneakers, and functional hardware.
+          </p>
+          <div class="hidden sm:flex items-center gap-2 flex-shrink-0">
+            <button id="lookbook-scroll-left" class="w-9 h-9 bg-neutral-900 text-white border border-neutral-700 flex items-center justify-center hover:bg-primary transition-colors" title="Previous Shot">
+              <span class="material-symbols-outlined text-lg">arrow_back</span>
+            </button>
+            <button id="lookbook-scroll-right" class="w-9 h-9 bg-neutral-900 text-white border border-neutral-700 flex items-center justify-center hover:bg-primary transition-colors" title="Next Shot">
+              <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <!-- Lookbook 4-Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Lookbook Swipeable Track / Grid -->
+      <div id="lookbook-track" class="swipe-carousel-track lg:grid lg:grid-cols-4 lg:gap-6 -mx-4 px-4 lg:mx-0 lg:px-0">
         
         <!-- Lookbook 1 -->
-        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
-          <img src="/assets/images/shirt-front-model.jpg" alt="Lookbook Shot 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        <div class="swipe-card-item lg:w-auto relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5 flex-shrink-0">
+          <img id="lb-img-1" src="/assets/images/shirt-front-model.jpg" alt="Lookbook Shot 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
             <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 01</span>
-            <h4 class="font-display font-bold text-sm uppercase text-white">"NEW YORK" ZIP OVERSHIRT + VINTAGE DENIM</h4>
-            <button data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+            <h4 id="lb-title-1" class="font-display font-bold text-sm uppercase text-white">"NEW YORK" ZIP OVERSHIRT + VINTAGE DENIM</h4>
+            <button id="lb-btn-1" data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start" data-i18n="btn_shop_fit">
               SHOP THIS FIT
             </button>
           </div>
         </div>
 
         <!-- Lookbook 2 -->
-        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
-          <img src="/assets/images/shirt-back-paris.jpg" alt="Lookbook Shot 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        <div class="swipe-card-item lg:w-auto relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5 flex-shrink-0">
+          <img id="lb-img-2" src="/assets/images/shirt-back-paris.jpg" alt="Lookbook Shot 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
             <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 02</span>
-            <h4 class="font-display font-bold text-sm uppercase text-white">"PARIS" BACK STATEMENT PRINT</h4>
-            <button data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+            <h4 id="lb-title-2" class="font-display font-bold text-sm uppercase text-white">"PARIS" BACK STATEMENT PRINT</h4>
+            <button id="lb-btn-2" data-product-id="4" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start" data-i18n="btn_shop_fit">
               SHOP THIS FIT
             </button>
           </div>
         </div>
 
         <!-- Lookbook 3 -->
-        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
-          <img src="/assets/images/shirt-model-sitting.jpg" alt="Lookbook Shot 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        <div class="swipe-card-item lg:w-auto relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5 flex-shrink-0">
+          <img id="lb-img-3" src="/assets/images/shirt-model-sitting.jpg" alt="Lookbook Shot 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
             <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 03</span>
-            <h4 class="font-display font-bold text-sm uppercase text-white">SKY BLUE BAGGY SKATER DENIM POOLING</h4>
-            <button data-product-id="2" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+            <h4 id="lb-title-3" class="font-display font-bold text-sm uppercase text-white">SKY BLUE BAGGY SKATER DENIM POOLING</h4>
+            <button id="lb-btn-3" data-product-id="2" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start" data-i18n="btn_shop_fit">
               SHOP THIS FIT
             </button>
           </div>
         </div>
 
         <!-- Lookbook 4 -->
-        <div class="relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5">
-          <img src="/assets/images/tee-dragon-flame.jpg" alt="Lookbook Shot 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
+        <div class="swipe-card-item lg:w-auto relative group border-2 border-neutral-800 brutalist-shadow-hover overflow-hidden bg-neutral-900 aspect-4-5 flex-shrink-0">
+          <img id="lb-img-4" src="/assets/images/tee-dragon-flame.jpg" alt="Lookbook Shot 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"/>
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-4">
             <span class="font-mono text-[10px] text-accent-yellow font-black uppercase">LOOK 04</span>
-            <h4 class="font-display font-bold text-sm uppercase text-white">300 GSM DRAGON FLAME CONTRAST TEE</h4>
-            <button data-product-id="5" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start">
+            <h4 id="lb-title-4" class="font-display font-bold text-sm uppercase text-white">300 GSM DRAGON FLAME CONTRAST TEE</h4>
+            <button id="lb-btn-4" data-product-id="5" class="quick-view-btn mt-2 bg-primary text-white font-mono text-[10px] font-black uppercase py-1.5 px-3 border border-white self-start" data-i18n="btn_shop_fit">
               SHOP THIS FIT
             </button>
           </div>
@@ -544,68 +762,78 @@
   <!-- ========================================================================= -->
   <!-- 7. CUSTOMER REVIEWS & SOCIAL PROOF -->
   <!-- ========================================================================= -->
-  <section class="py-16 sm:py-24 bg-surface-gray border-b-2 border-black">
+  <section id="reviews-section" class="py-16 sm:py-24 bg-surface-gray border-b-2 border-black">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-1 text-accent-yellow bg-black px-4 py-1.5 font-mono text-xs font-black uppercase border border-black mb-3">
-          <span>★★★★★</span> 4.9/5 RATED BY 480+ CUSTOMERS
+      <div class="flex flex-col sm:flex-row items-center justify-between max-w-7xl mx-auto mb-12 gap-4">
+        <div class="text-center sm:text-left">
+          <div id="reviews-badge-el" class="inline-flex items-center gap-1 text-accent-yellow bg-black px-4 py-1.5 font-mono text-xs font-black uppercase border border-black mb-3" data-i18n="reviews_rating">
+            <span>★★★★★</span> 4.9/5 RATED BY 480+ CUSTOMERS
+          </div>
+          <h2 id="reviews-heading-el" class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tighter" data-i18n="reviews_heading">
+            AUTHENTICATED STREET REPUTATION
+          </h2>
         </div>
-        <h2 class="font-display font-black text-3xl sm:text-4xl uppercase tracking-tighter">
-          AUTHENTICATED STREET REPUTATION
-        </h2>
+        <div class="hidden sm:flex items-center gap-2">
+          <button id="reviews-scroll-left" class="w-9 h-9 bg-white text-black border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-colors brutalist-shadow" title="Previous Review">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+          </button>
+          <button id="reviews-scroll-right" class="w-9 h-9 bg-black text-white border-2 border-black flex items-center justify-center hover:bg-primary transition-colors brutalist-shadow" title="Next Review">
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div id="reviews-track" class="swipe-carousel-track md:grid md:grid-cols-3 md:gap-6 -mx-4 px-4 md:mx-0 md:px-0">
         
         <!-- Review 1 -->
-        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+        <div class="swipe-card-item md:w-auto bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between flex-shrink-0">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-primary font-bold">★★★★★</span>
-              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full" data-i18n="review_verified">VERIFIED BUYER</span>
             </div>
-            <p class="font-body text-sm font-semibold mb-3">
+            <p id="review-quote-1" class="font-body text-sm font-semibold mb-3">
               "The weight of this Japanese denim is insane. The thigh whiskering looks straight out of an archive boutique. Fits baggy over my Dunk Lows exactly as pictured."
             </p>
           </div>
           <div class="border-t pt-3 font-mono text-xs">
-            <span class="font-black text-black">AARAV SHARMA</span>
-            <span class="text-text-muted block text-[11px]">Mumbai • Bought: Vintage Indigo Baggy (Size 32)</span>
+            <span id="review-author-1" class="font-black text-black">AARAV SHARMA</span>
+            <span id="review-loc-1" class="text-text-muted block text-[11px]">Mumbai • Bought: Vintage Indigo Baggy (Size 32)</span>
           </div>
         </div>
 
         <!-- Review 2 -->
-        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+        <div class="swipe-card-item md:w-auto bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between flex-shrink-0">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-primary font-bold">★★★★★</span>
-              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full" data-i18n="review_verified">VERIFIED BUYER</span>
             </div>
-            <p class="font-body text-sm font-semibold mb-3">
+            <p id="review-quote-2" class="font-body text-sm font-semibold mb-3">
               "The Dragon Flame Tee is thick! 300 GSM combed cotton feels super premium and the contrast red stitching on the shoulders is an absolute head-turner."
             </p>
           </div>
           <div class="border-t pt-3 font-mono text-xs">
-            <span class="font-black text-black">ROHAN VERMA</span>
-            <span class="text-text-muted block text-[11px]">Bengaluru • Bought: Dragon Flame Tee (Size XL)</span>
+            <span id="review-author-2" class="font-black text-black">ROHAN VERMA</span>
+            <span id="review-loc-2" class="text-text-muted block text-[11px]">Bengaluru • Bought: Dragon Flame Tee (Size XL)</span>
           </div>
         </div>
 
         <!-- Review 3 -->
-        <div class="bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between">
+        <div class="swipe-card-item md:w-auto bg-white p-6 border-2 border-black brutalist-shadow flex flex-col justify-between flex-shrink-0">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-primary font-bold">★★★★★</span>
-              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full">VERIFIED BUYER</span>
+              <span class="font-mono text-[10px] font-bold bg-green-100 text-green-800 px-2 py-0.5 rounded-full" data-i18n="review_verified">VERIFIED BUYER</span>
             </div>
-            <p class="font-body text-sm font-semibold mb-3">
+            <p id="review-quote-3" class="font-body text-sm font-semibold mb-3">
               "Got the NEW YORK zipper overshirt. The structured canvas and two-way zip make it the best layering piece I own. Dispatched in 24 hours too!"
             </p>
           </div>
           <div class="border-t pt-3 font-mono text-xs">
-            <span class="font-black text-black">KABIR MEHTA</span>
-            <span class="text-text-muted block text-[11px]">Delhi NCR • Bought: Zipper Overshirt (Size L)</span>
+            <span id="review-author-3" class="font-black text-black">KABIR MEHTA</span>
+            <span id="review-loc-3" class="text-text-muted block text-[11px]">Delhi NCR • Bought: Zipper Overshirt (Size L)</span>
           </div>
         </div>
 
@@ -617,15 +845,15 @@
   <!-- ========================================================================= -->
   <!-- 8. VIP DROP NEWSLETTER / SYNDICATE SIGNUP -->
   <!-- ========================================================================= -->
-  <section class="bg-primary text-white py-16 sm:py-20 border-b-2 border-black">
+  <section id="newsletter-section" class="bg-primary text-white py-16 sm:py-20 border-b-2 border-black">
     <div class="max-w-4xl mx-auto px-4 text-center">
-      <span class="duct-tape px-3 py-1 font-mono text-xs font-black uppercase tracking-widest inline-block mb-3">
+      <span id="newsletter-badge-el" class="duct-tape px-3 py-1 font-mono text-xs font-black uppercase tracking-widest inline-block mb-3" data-i18n="news_badge">
         VIP SYNDICATE ACCESS
       </span>
-      <h2 class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tighter mb-4">
+      <h2 id="newsletter-heading-el" class="font-display font-black text-3xl sm:text-5xl uppercase tracking-tighter mb-4" data-i18n="news_heading">
         NEVER MISS A LIMITED DROP
       </h2>
-      <p class="font-body text-white/90 text-base max-w-xl mx-auto mb-8">
+      <p id="newsletter-desc-el" class="font-body text-white/90 text-base max-w-xl mx-auto mb-8" data-i18n="news_desc">
         Subscribe to secret archive releases, private restocks, and get an instant <strong class="text-accent-yellow">₹200 DISCOUNT CODE</strong> on your first order.
       </p>
 
@@ -634,10 +862,11 @@
           type="email" 
           id="newsletter-email-input" 
           placeholder="ENTER YOUR EMAIL FOR ₹200 OFF..." 
+          data-i18n-placeholder="news_placeholder"
           required 
           class="w-full px-5 py-4 bg-white text-black font-mono text-xs font-bold uppercase placeholder:text-neutral-500 border-2 border-black focus:outline-none focus:ring-2 focus:ring-accent-yellow"
         />
-        <button type="submit" class="w-full sm:w-auto bg-black text-white font-mono text-xs font-black uppercase tracking-widest px-8 py-4 border-2 border-black hover:bg-white hover:text-black transition-all brutalist-shadow flex-shrink-0">
+        <button id="newsletter-submit-btn" type="submit" class="w-full sm:w-auto bg-black text-white font-mono text-xs font-black uppercase tracking-widest px-8 py-4 border-2 border-black hover:bg-white hover:text-black transition-all brutalist-shadow flex-shrink-0" data-i18n="news_claim_btn">
           CLAIM ₹200 OFF
         </button>
       </form>
@@ -648,7 +877,7 @@
   <!-- ========================================================================= -->
   <!-- 9. FOOTER (Complete & Brand Compliant) -->
   <!-- ========================================================================= -->
-  <footer class="bg-black text-white pt-16 pb-12">
+  <footer id="footer-section" class="bg-black text-white pt-16 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-800">
@@ -656,36 +885,36 @@
         <!-- Brand Manifesto -->
         <div class="md:col-span-5 flex flex-col gap-4">
           <span class="font-display font-black text-3xl tracking-tighter text-white">AVANZO</span>
-          <p class="font-body text-neutral-400 text-sm max-w-sm">
+          <p id="footer-manifesto-el" class="font-body text-neutral-400 text-sm max-w-sm" data-i18n="ft_manifesto">
             High-contrast brutalist streetwear conceived for the fearless generation. Engineered with 14.5oz raw Japanese denim, 300+ GSM terry cotton, and custom heavy hardware.
           </p>
-          <div class="flex items-center gap-3 font-mono text-xs text-neutral-400">
-            <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
-            <span>STORE STATUS: VAULT OPEN & DISPATCHING</span>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="w-2.5 h-2.5 bg-green-500 rounded-full animate-ping"></span>
+            <span id="footer-vault-status-el" class="font-mono text-xs font-bold text-neutral-300" data-i18n="ft_vault_status">STORE STATUS: VAULT OPEN &amp; DISPATCHING</span>
           </div>
         </div>
 
         <!-- Quick Links -->
         <div class="md:col-span-2 flex flex-col gap-3 font-mono text-xs uppercase">
-          <h4 class="text-primary font-black tracking-wider mb-1">COLLECTIONS</h4>
-          <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Baggy Jeans</a>
-          <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Graphic Tees</a>
-          <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors">Boxy Overshirts</a>
-          <a href="#lookbook-section" class="text-neutral-400 hover:text-white transition-colors">Archive Lookbook</a>
+          <h4 class="text-primary font-black tracking-wider mb-1" data-i18n="ft_collections_title">COLLECTIONS</h4>
+          <a href="#catalog-section" data-category="JEANS" class="category-nav-link text-neutral-400 hover:text-white transition-colors" data-i18n="nav_jeans">Baggy Jeans</a>
+          <a href="#catalog-section" data-category="T-SHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors" data-i18n="nav_tees">Graphic Tees</a>
+          <a href="#catalog-section" data-category="OVERSHIRTS" class="category-nav-link text-neutral-400 hover:text-white transition-colors" data-i18n="nav_overshirts">Boxy Overshirts</a>
+          <a href="#lookbook-section" class="text-neutral-400 hover:text-white transition-colors" data-i18n="nav_lookbook">Archive Lookbook</a>
         </div>
 
         <!-- Customer Care -->
         <div class="md:col-span-2 flex flex-col gap-3 font-mono text-xs uppercase">
-          <h4 class="text-primary font-black tracking-wider mb-1">CUSTOMER CARE</h4>
-          <button id="footer-track-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase">Track Order</button>
-          <button id="size-guide-footer-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase">Size Guide Chart</button>
-          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors">Exchange Policy</a>
-          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors">Shipping Terms</a>
+          <h4 class="text-primary font-black tracking-wider mb-1" data-i18n="ft_care_title">CUSTOMER CARE</h4>
+          <button id="footer-track-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase" data-i18n="nav_track_order">Track Order</button>
+          <button id="size-guide-footer-btn" class="text-left text-neutral-400 hover:text-white transition-colors uppercase" data-i18n="ft_size_guide">Size Guide Chart</button>
+          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors" data-i18n="ft_exchange_policy">Exchange Policy</a>
+          <a href="#catalog-section" class="text-neutral-400 hover:text-white transition-colors" data-i18n="ft_shipping_terms">Shipping Terms</a>
         </div>
 
         <!-- Payment & Socials -->
         <div class="md:col-span-3 flex flex-col gap-3 font-mono text-xs">
-          <h4 class="text-primary font-black tracking-wider uppercase mb-1">PAYMENTS ACCEPTED</h4>
+          <h4 class="text-primary font-black tracking-wider uppercase mb-1" data-i18n="ft_payments_title">PAYMENTS ACCEPTED</h4>
           <div class="flex flex-wrap gap-2 text-neutral-300">
             <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">UPI / QR</span>
             <span class="bg-neutral-900 border border-neutral-700 px-2.5 py-1 text-[11px]">PHONEPE / GPAY</span>
@@ -702,8 +931,8 @@
 
       <!-- Copyright -->
       <div class="flex flex-col sm:flex-row items-center justify-between pt-8 font-mono text-[11px] text-neutral-500 gap-4">
-        <span>© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.</span>
-        <span>DESIGNED FOR HIGH-FIDELITY STREET CULTURE.</span>
+        <span data-i18n="ft_copyright">© 2026 AVANZO STREETWEAR PVT LTD. ALL RIGHTS RESERVED.</span>
+        <span data-i18n="ft_tagline">DESIGNED FOR HIGH-FIDELITY STREET CULTURE.</span>
       </div>
 
     </div>
